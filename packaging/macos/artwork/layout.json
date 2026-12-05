@@ -1,0 +1,24 @@
+{
+  "content_size": [
+    720,
+    460
+  ],
+  "icon_size": 112,
+  "icon_centers": {
+    "NightExpress.app": [
+      200,
+      246
+    ],
+    "Applications": [
+      520,
+      246
+    ]
+  },
+  "background": ".background/background.tiff",
+  "view": "icon",
+  "arrange_by": "none",
+  "show_toolbar": false,
+  "show_statusbar": false,
+  "show_sidebar": false,
+  "text_size": 13
+}

@@ -16,6 +16,8 @@ from collections.abc import Sequence
 from pathlib import Path
 
 from nightexpress.i18n import _
+from nightexpress.services.cargo_workspace import WorkspaceError, manifest, workspace_root
+from nightexpress.services.process_runner import NO_WINDOW
 
 TIMEOUT_S = 10
 DEFAULT_EDITION = "2021"
@@ -38,6 +40,16 @@ def project_edition(project_dir: Path) -> str:
     except (OSError, tomllib.TOMLDecodeError):
         return DEFAULT_EDITION
     edition = data.get("package", {}).get("edition")
+    if isinstance(edition, dict) and edition.get("workspace") is True:
+        try:
+            root = workspace_root(project_dir)
+            edition = (
+                manifest(root).get("workspace", {}).get("package", {}).get("edition")
+                if root
+                else None
+            )
+        except WorkspaceError:
+            return DEFAULT_EDITION
     return str(edition) if isinstance(edition, str | int) else DEFAULT_EDITION
 
 
@@ -58,6 +70,7 @@ def format_rust(
             capture_output=True,
             timeout=TIMEOUT_S,
             check=False,
+            creationflags=NO_WINDOW,
         )
     except FileNotFoundError as exc:
         raise RustfmtError(

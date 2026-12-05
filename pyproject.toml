@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "nightexpress"
-version = "0.1.0b0"
+version = "0.1.1b0"
 description = "A simple IDE for comfortable work with Rust on STM32"
 readme = "README.md"
 license = "MIT AND 0BSD"  # the app; its project templates (see LICENSE)
@@ -28,6 +28,8 @@ dev = [
     "pytest-cov>=5.0",
     "ruff>=0.8",
     "Babel>=2.14",  # scripts/update_translations.py
+    "pyinstaller>=6.10; sys_platform == 'darwin' or sys_platform == 'win32'",  # scripts/build_*_app
+    "dmgbuild>=1.6; sys_platform == 'darwin'",  # scripts/build_macos_app.sh: the DMG window
 ]
 
 [project.scripts]

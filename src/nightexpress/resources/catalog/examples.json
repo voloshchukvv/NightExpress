@@ -9,7 +9,10 @@
         "en": "Blinks the on-board LED once a second.",
         "es": "Hace parpadear el LED de la placa una vez por segundo.",
         "fr": "Fait clignoter la LED de la carte une fois par seconde.",
-        "de": "Lässt die LED der Platine einmal pro Sekunde blinken."
+        "de": "Lässt die LED der Platine einmal pro Sekunde blinken.",
+        "pt_BR": "Pisca o LED da placa uma vez por segundo.",
+        "pl": "Miga diodą LED na płytce raz na sekundę.",
+        "zh_CN": "让开发板上的 LED 每秒闪烁一次。"
       },
       "template": "blink",
       "boards": [
@@ -17,11 +20,28 @@
         "stm32f103c8-bluepill",
         "stm32f411ce-blackpill",
         "stm32f401cc-blackpill",
+        "stm32f405rg-weact",
         "nucleo-f103rb",
         "nucleo-f401re",
         "nucleo-f411re",
         "nucleo-f446re",
-        "nucleo-l476rg"
+        "nucleo-l476rg",
+        "stm32f103cb-bluepill-plus",
+        "stm32f103c8-bluepill-plus",
+        "stm32f407ve-black",
+        "stm32f412re-weact",
+        "stm32f446re-weact",
+        "stm32g0b1cb-weact",
+        "stm32g431cb-weact",
+        "stm32g474ce-weact",
+        "stm32g474cb-weact",
+        "stm32h503cb-weact",
+        "stm32h523ce-weact",
+        "stm32h523cc-weact",
+        "stm32h562rg-weact",
+        "stm32u585ci-weact",
+        "stm32h743vi-weact",
+        "stm32h743ii-core"
       ]
     },
     {
@@ -32,7 +52,10 @@
         "en": "Sends “Hello” over UART every second and echoes back what it receives.",
         "es": "Envía «Hello» por UART cada segundo y devuelve lo que recibe.",
         "fr": "Envoie « Hello » par UART chaque seconde et renvoie ce qu’il reçoit.",
-        "de": "Sendet jede Sekunde „Hello“ über UART und schickt Empfangenes zurück."
+        "de": "Sendet jede Sekunde „Hello“ über UART und schickt Empfangenes zurück.",
+        "pt_BR": "Envia “Hello” pela UART a cada segundo e devolve o que recebe.",
+        "pl": "Co sekundę wysyła „Hello” przez UART i odsyła z powrotem to, co odbierze.",
+        "zh_CN": "每秒通过 UART 发送“Hello”，并把收到的内容原样发回。"
       },
       "template": "serial_hello",
       "boards": [
@@ -40,11 +63,28 @@
         "stm32f103c8-bluepill",
         "stm32f411ce-blackpill",
         "stm32f401cc-blackpill",
+        "stm32f405rg-weact",
         "nucleo-f103rb",
         "nucleo-f401re",
         "nucleo-f411re",
         "nucleo-f446re",
-        "nucleo-l476rg"
+        "nucleo-l476rg",
+        "stm32f103cb-bluepill-plus",
+        "stm32f103c8-bluepill-plus",
+        "stm32f407ve-black",
+        "stm32f412re-weact",
+        "stm32f446re-weact",
+        "stm32g0b1cb-weact",
+        "stm32g431cb-weact",
+        "stm32g474ce-weact",
+        "stm32g474cb-weact",
+        "stm32h503cb-weact",
+        "stm32h523ce-weact",
+        "stm32h523cc-weact",
+        "stm32h562rg-weact",
+        "stm32u585ci-weact",
+        "stm32h743vi-weact",
+        "stm32h743ii-core"
       ]
     },
     {
@@ -55,7 +95,10 @@
         "en": "The LED is on while the button is pressed.",
         "es": "El LED se enciende mientras se pulsa el botón.",
         "fr": "La LED s’allume tant que le bouton est appuyé.",
-        "de": "Die LED leuchtet, solange der Taster gedrückt ist."
+        "de": "Die LED leuchtet, solange der Taster gedrückt ist.",
+        "pt_BR": "O LED fica aceso enquanto o botão está pressionado.",
+        "pl": "Dioda LED świeci, dopóki przycisk jest wciśnięty.",
+        "zh_CN": "按住按键时 LED 点亮。"
       },
       "template": "button",
       "boards": [
@@ -63,11 +106,27 @@
         "stm32f103c8-bluepill",
         "stm32f411ce-blackpill",
         "stm32f401cc-blackpill",
+        "stm32f405rg-weact",
         "nucleo-f103rb",
         "nucleo-f401re",
         "nucleo-f411re",
         "nucleo-f446re",
-        "nucleo-l476rg"
+        "nucleo-l476rg",
+        "stm32f103cb-bluepill-plus",
+        "stm32f103c8-bluepill-plus",
+        "stm32f407ve-black",
+        "stm32f412re-weact",
+        "stm32f446re-weact",
+        "stm32g0b1cb-weact",
+        "stm32g431cb-weact",
+        "stm32g474ce-weact",
+        "stm32g474cb-weact",
+        "stm32h503cb-weact",
+        "stm32h523ce-weact",
+        "stm32h523cc-weact",
+        "stm32h562rg-weact",
+        "stm32u585ci-weact",
+        "stm32h743vi-weact"
       ]
     },
     {
@@ -78,7 +137,10 @@
         "en": "Logs messages through the ST-Link (defmt + RTT), no USB-TTL adapter needed.",
         "es": "Escribe mensajes en el registro a través del ST-Link (defmt + RTT), sin adaptador USB-TTL.",
         "fr": "Écrit des messages dans le journal via le ST-Link (defmt + RTT), sans adaptateur USB-TTL.",
-        "de": "Schreibt Meldungen über den ST-Link ins Protokoll (defmt + RTT), ohne USB-TTL-Adapter."
+        "de": "Schreibt Meldungen über den ST-Link ins Protokoll (defmt + RTT), ohne USB-TTL-Adapter.",
+        "pt_BR": "Registra mensagens pelo ST-Link (defmt + RTT), sem precisar de adaptador USB-TTL.",
+        "pl": "Wypisuje komunikaty przez ST-Link (defmt + RTT), bez adaptera USB-TTL.",
+        "zh_CN": "通过 ST-Link 输出日志（defmt + RTT），不需要 USB-TTL 适配器。"
       },
       "template": "rtt_hello",
       "boards": [
@@ -86,11 +148,28 @@
         "stm32f103c8-bluepill",
         "stm32f411ce-blackpill",
         "stm32f401cc-blackpill",
+        "stm32f405rg-weact",
         "nucleo-f103rb",
         "nucleo-f401re",
         "nucleo-f411re",
         "nucleo-f446re",
-        "nucleo-l476rg"
+        "nucleo-l476rg",
+        "stm32f103cb-bluepill-plus",
+        "stm32f103c8-bluepill-plus",
+        "stm32f407ve-black",
+        "stm32f412re-weact",
+        "stm32f446re-weact",
+        "stm32g0b1cb-weact",
+        "stm32g431cb-weact",
+        "stm32g474ce-weact",
+        "stm32g474cb-weact",
+        "stm32h503cb-weact",
+        "stm32h523ce-weact",
+        "stm32h523cc-weact",
+        "stm32h562rg-weact",
+        "stm32u585ci-weact",
+        "stm32h743vi-weact",
+        "stm32h743ii-core"
       ]
     }
   ]

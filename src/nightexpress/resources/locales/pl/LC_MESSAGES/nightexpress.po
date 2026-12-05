@@ -1,0 +1,3432 @@
+# pl: translation of the NightExpress interface.
+msgid ""
+msgstr ""
+"Project-Id-Version: NightExpress 0.1.0b0\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-11-16 22:45+0200\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: pl\n"
+"Language-Team: pl <LL@li.org>\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : "
+"2);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: src/nightexpress/controllers/app_controller.py src/nightexpress/views/settings_panel.py
+msgid "Тека для нових проєктів"
+msgstr "Folder nowych projektów"
+
+#: src/nightexpress/controllers/app_controller.py
+#, python-brace-format
+msgid "Розмір шрифту: {size} pt"
+msgstr "Rozmiar czcionki: {size} pt"
+
+#: src/nightexpress/controllers/app_controller.py
+#, python-brace-format
+msgid "Розмір шрифту ({area}): {size} pt"
+msgstr "Rozmiar czcionki ({area}): {size} pt"
+
+#: src/nightexpress/controllers/board_controller.py src/nightexpress/controllers/module_controller.py
+msgid "Спершу дочекайтеся кінця збірки чи прошивання або зупиніть їх"
+msgstr "Poczekaj na koniec kompilacji lub wgrywania albo najpierw je zatrzymaj"
+
+#: src/nightexpress/controllers/board_controller.py
+msgid "Іншої плати немає"
+msgstr "Brak innej płytki"
+
+#: src/nightexpress/controllers/board_controller.py
+msgid "У каталозі поки що лише плата цього проєкту — змінювати нема на що."
+msgstr "Katalog zawiera na razie tylko płytkę tego projektu — nie ma na co zmienić."
+
+#: src/nightexpress/controllers/board_controller.py
+#, python-brace-format
+msgid "Проєкт «{name}» буде перенесено на вибрану плату. Перед зміною покажу, що саме буде переписано."
+msgstr ""
+"Projekt „{name}” zostanie przeniesiony na wybraną płytkę. Zanim cokolwiek zmienię, pokażę, co "
+"zostanie przepisane."
+
+#: src/nightexpress/controllers/board_controller.py
+msgid "Це вже плата проєкту"
+msgstr "To już jest płytka tego projektu"
+
+#: src/nightexpress/controllers/board_controller.py
+msgid "Не вдалося змінити плату"
+msgstr "Nie udało się zmienić płytki"
+
+#: src/nightexpress/controllers/board_controller.py
+msgid "Змінити плату"
+msgstr "Zmień płytkę"
+
+#: src/nightexpress/controllers/board_controller.py
+#, python-brace-format
+msgid "Перенести проєкт «{name}» на плату «{board}»?"
+msgstr "Przenieść projekt „{name}” na płytkę „{board}”?"
+
+#: src/nightexpress/controllers/board_controller.py
+#, python-brace-format
+msgid "Плату змінено: {board} ({chip})."
+msgstr "Płytka zmieniona: {board} ({chip})."
+
+#: src/nightexpress/controllers/board_controller.py
+#, python-brace-format
+msgid "Створено {path}"
+msgstr "Utworzono {path}"
+
+#: src/nightexpress/controllers/board_controller.py
+#, python-brace-format
+msgid "Оновлено {path}"
+msgstr "Zaktualizowano {path}"
+
+#: src/nightexpress/controllers/board_controller.py
+#, python-brace-format
+msgid "Увага: {note}"
+msgstr "Uwaga: {note}"
+
+#: src/nightexpress/controllers/board_controller.py
+msgid "Перевірте в коді (застосунок його не змінював):"
+msgstr "Sprawdź w kodzie (aplikacja go nie zmieniła):"
+
+#: src/nightexpress/controllers/board_controller.py
+msgid "Наступна збірка буде повною: залежності збираються заново під цей чип."
+msgstr "Następna kompilacja będzie pełna: zależności zostaną zbudowane od nowa dla tego układu."
+
+#: src/nightexpress/controllers/board_controller.py
+msgid "Плату змінено"
+msgstr "Płytka zmieniona"
+
+#: src/nightexpress/controllers/board_controller.py
+#, python-brace-format
+msgid ""
+"{count} місце в коді з пінами попередньої плати — у «Проблемах». Вони зникнуть зі списку після "
+"наступної збірки."
+msgid_plural ""
+"{count} місць в коді з пінами попередньої плати — у «Проблемах». Вони зникнуть зі списку після "
+"наступної збірки."
+msgstr[0] ""
+"{count} miejsce w kodzie używa pinów poprzedniej płytki — zobacz „Problemy”. Zniknie z listy po "
+"następnej kompilacji."
+msgstr[1] ""
+"{count} miejsca w kodzie używają pinów poprzedniej płytki — zobacz „Problemy”. Znikną z listy po "
+"następnej kompilacji."
+msgstr[2] ""
+"{count} miejsc w kodzie używa pinów poprzedniej płytki — zobacz „Problemy”. Znikną z listy po "
+"następnej kompilacji."
+
+#: src/nightexpress/controllers/board_controller.py
+msgid "Згадок пінів попередньої плати в коді не знайдено. Подробиці — у журналі збірки."
+msgstr "W kodzie nie znaleziono odwołań do pinów poprzedniej płytki. Szczegóły są w logu kompilacji."
+
+#: src/nightexpress/controllers/board_controller.py
+#, python-brace-format
+msgid "Буде переписано: {names}."
+msgstr "Zostanie przepisane: {names}."
+
+#: src/nightexpress/controllers/board_controller.py
+#, python-brace-format
+msgid ""
+"Код у src/ не змінюється: {count} місце з пінами попередньої плати треба поправити вручну — вони "
+"з'являться у «Проблемах»."
+msgid_plural ""
+"Код у src/ не змінюється: {count} місць з пінами попередньої плати треба поправити вручну — вони "
+"з'являться у «Проблемах»."
+msgstr[0] ""
+"Kod w src/ nie jest zmieniany: {count} miejsce z pinami poprzedniej płytki trzeba poprawić "
+"ręcznie — pojawi się w „Problemach”."
+msgstr[1] ""
+"Kod w src/ nie jest zmieniany: {count} miejsca z pinami poprzedniej płytki trzeba poprawić "
+"ręcznie — pojawią się w „Problemach”."
+msgstr[2] ""
+"Kod w src/ nie jest zmieniany: {count} miejsc z pinami poprzedniej płytki trzeba poprawić ręcznie"
+" — pojawią się w „Problemach”."
+
+#: src/nightexpress/controllers/board_controller.py
+msgid "Код у src/ не змінюється."
+msgstr "Kod w src/ nie jest zmieniany."
+
+#: src/nightexpress/controllers/board_controller.py
+msgid "Наступна збірка буде повною (кілька хвилин)."
+msgstr "Następna kompilacja będzie pełna (kilka minut)."
+
+#: src/nightexpress/controllers/build_controller.py
+#, python-brace-format
+msgid "Запуск збірки проєкту «{name}» ({profile}) для {board}…"
+msgstr "Kompilacja projektu „{name}” ({profile}) dla {board}…"
+
+#: src/nightexpress/controllers/build_controller.py
+msgid ""
+"Перша збірка: rustup може завантажити toolchain і target, а cargo — залежності. Це займе кілька "
+"хвилин; наступні збірки — секунди."
+msgstr ""
+"Pierwsza kompilacja: rustup może pobrać toolchain i target, a cargo — zależności. To potrwa kilka"
+" minut; kolejne kompilacje trwają sekundy."
+
+#: src/nightexpress/controllers/build_controller.py
+msgid "Очищаю збірку (cargo clean)…"
+msgstr "Czyszczenie kompilacji (cargo clean)…"
+
+#: src/nightexpress/controllers/build_controller.py src/nightexpress/controllers/upload_controller.py
+msgid "Зупиняю…"
+msgstr "Zatrzymywanie…"
+
+#: src/nightexpress/controllers/build_controller.py
+#, python-brace-format
+msgid "{name} — файл поза проєктом, його не відкрито"
+msgstr "{name} jest poza projektem, więc nie został otwarty"
+
+#: src/nightexpress/controllers/build_controller.py
+#, python-brace-format
+msgid "Файл {file} не знайдено"
+msgstr "Nie znaleziono pliku {file}"
+
+#: src/nightexpress/controllers/build_controller.py src/nightexpress/controllers/upload_controller.py
+msgid "Немає проєкту"
+msgstr "Brak projektu"
+
+#: src/nightexpress/controllers/build_controller.py src/nightexpress/controllers/upload_controller.py
+msgid "Спочатку створіть або відкрийте проєкт."
+msgstr "Najpierw utwórz lub otwórz projekt."
+
+#: src/nightexpress/controllers/build_controller.py src/nightexpress/controllers/project_controller.py
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Невідома плата"
+msgstr "Nieznana płytka"
+
+#: src/nightexpress/controllers/build_controller.py
+#, python-brace-format
+msgid "Плата «{board_id}» невідома цій версії NightExpress."
+msgstr "Ta wersja NightExpress nie zna płytki „{board_id}”."
+
+#: src/nightexpress/controllers/build_controller.py
+msgid "Rust не знайдено"
+msgstr "Nie znaleziono Rusta"
+
+#: src/nightexpress/controllers/build_controller.py
+#, python-brace-format
+msgid "Не знайдено cargo. {hint}"
+msgstr "Nie znaleziono cargo. {hint}"
+
+#: src/nightexpress/controllers/build_controller.py
+msgid "Очищення зупинено"
+msgstr "Czyszczenie zatrzymane"
+
+#: src/nightexpress/controllers/build_controller.py
+msgid "Збірку зупинено"
+msgstr "Kompilacja zatrzymana"
+
+#: src/nightexpress/controllers/build_controller.py
+#, python-brace-format
+msgid "Не вдалося запустити cargo: {error}"
+msgstr "Nie udało się uruchomić cargo: {error}"
+
+#: src/nightexpress/controllers/build_controller.py
+msgid "Не вдалося запустити cargo"
+msgstr "Nie udało się uruchomić cargo"
+
+#: src/nightexpress/controllers/build_controller.py
+msgid "Збірку очищено."
+msgstr "Kompilacja wyczyszczona."
+
+#: src/nightexpress/controllers/build_controller.py
+msgid "cargo clean не вдався."
+msgstr "cargo clean nie powiodło się."
+
+#: src/nightexpress/controllers/build_controller.py
+msgid "Збірку очищено"
+msgstr "Kompilacja wyczyszczona"
+
+#: src/nightexpress/controllers/build_controller.py
+msgid "cargo clean не вдався"
+msgstr "cargo clean nie powiodło się"
+
+#: src/nightexpress/controllers/build_controller.py
+#, python-brace-format
+msgid "Збірку успішно завершено ({seconds} с)"
+msgstr "Kompilacja zakończona pomyślnie ({seconds} s)"
+
+#: src/nightexpress/controllers/build_controller.py
+#, python-brace-format
+msgid "Зібрано за {seconds} с"
+msgstr "Skompilowano w {seconds} s"
+
+#: src/nightexpress/controllers/build_controller.py
+msgid "Збірка не вдалася"
+msgstr "Kompilacja nie powiodła się"
+
+#: src/nightexpress/controllers/build_controller.py
+#, python-brace-format
+msgid "Збірка не вдалася: {count} помилка"
+msgid_plural "Збірка не вдалася: {count} помилок"
+msgstr[0] "Kompilacja nie powiodła się: {count} błąd"
+msgstr[1] "Kompilacja nie powiodła się: {count} błędy"
+msgstr[2] "Kompilacja nie powiodła się: {count} błędów"
+
+#: src/nightexpress/controllers/build_controller.py
+#, python-brace-format
+msgid "Не вдалося визначити розмір програми: {error}"
+msgstr "Nie udało się ustalić rozmiaru programu: {error}"
+
+#: src/nightexpress/controllers/build_controller.py
+msgid "⚠ Пам'ять майже заповнена — прошивка може перестати влазити або стеку забракне місця."
+msgstr "⚠ Pamięć jest prawie pełna — firmware może się nie zmieścić albo zabraknie miejsca na stos."
+
+#: src/nightexpress/controllers/build_controller.py
+msgid "Очищаю збірку…"
+msgstr "Czyszczenie kompilacji…"
+
+#: src/nightexpress/controllers/build_controller.py
+msgid "Збираю…"
+msgstr "Kompilacja…"
+
+#: src/nightexpress/controllers/debug_controller.py
+msgid "Прошиваю й запускаю налагодження…"
+msgstr "Wgrywanie i uruchamianie debugera…"
+
+#: src/nightexpress/controllers/debug_controller.py
+msgid "Налагодження недоступне"
+msgstr "Debugowanie niedostępne"
+
+#: src/nightexpress/controllers/debug_controller.py
+#, python-brace-format
+msgid "Плата «{board}» не підтримує SWD, а налагоджувати можна лише через ST-Link."
+msgstr "Płytka „{board}” nie obsługuje SWD, a debugowanie działa tylko przez ST-Link."
+
+#: src/nightexpress/controllers/debug_controller.py
+msgid "Для налагодження потрібен ST-Link"
+msgstr "Debugowanie wymaga ST-Linka"
+
+#: src/nightexpress/controllers/debug_controller.py
+msgid ""
+"Підключіть ST-Link до комп'ютера й плати та виберіть його в меню «Вибрати пристрій»: налагодження"
+" працює лише через нього (SWD)."
+msgstr ""
+"Podłącz ST-Link do komputera i płytki i wybierz go w menu „Wybierz urządzenie”: debugowanie "
+"działa tylko przez niego (SWD)."
+
+#: src/nightexpress/controllers/debug_controller.py src/nightexpress/controllers/upload_controller.py
+#: src/nightexpress/views/menu_spec.py
+msgid "Як підключити ST-Link"
+msgstr "Jak podłączyć ST-Link"
+
+#: src/nightexpress/controllers/debug_controller.py src/nightexpress/controllers/upload_controller.py
+msgid "probe-rs не знайдено"
+msgstr "Nie znaleziono probe-rs"
+
+#: src/nightexpress/controllers/debug_controller.py
+msgid "Налагодження: перевіряю чип…"
+msgstr "Debugowanie: sprawdzanie układu…"
+
+#: src/nightexpress/controllers/debug_controller.py
+msgid ""
+"Профіль release: компілятор оптимізує код, тож кроки можуть стрибати, а частина змінних — бути "
+"«optimized out». Для налагодження зручніший dev."
+msgstr ""
+"Profil release: kompilator optymalizuje kod, więc kroki mogą skakać, a część zmiennych może być "
+"„optimized out”. Do debugowania lepszy jest profil dev."
+
+#: src/nightexpress/controllers/debug_controller.py src/nightexpress/controllers/upload_controller.py
+msgid "нічого (0)"
+msgstr "nic (0)"
+
+#: src/nightexpress/controllers/debug_controller.py
+msgid "Налагодження скасовано: підключено інший чип"
+msgstr "Debugowanie anulowane: podłączono inny układ"
+
+#: src/nightexpress/controllers/debug_controller.py src/nightexpress/controllers/upload_controller.py
+#, python-brace-format
+msgid ""
+"Проєкт зібрано для {chip} (DEV_ID 0x{dev_id:03X}), а підключено: {found}. Перевірте плату або "
+"виберіть іншу плату для проєкту."
+msgstr ""
+"Projekt skompilowano dla {chip} (DEV_ID 0x{dev_id:03X}), a podłączony układ to: {found}. Sprawdź "
+"płytkę albo wybierz inną płytkę dla projektu."
+
+#: src/nightexpress/controllers/debug_controller.py
+#, python-brace-format
+msgid "Чип: {chip} ✓. probe-rs прошиває плату й ставить точки зупинки…"
+msgstr "Układ: {chip} ✓. probe-rs wgrywa program i ustawia punkty przerwania…"
+
+#: src/nightexpress/controllers/debug_controller.py
+msgid "Налагодження завершено"
+msgstr "Debugowanie zakończone"
+
+#: src/nightexpress/controllers/debug_controller.py
+msgid "Налагодження зупинилося"
+msgstr "Debugowanie zatrzymane"
+
+#: src/nightexpress/controllers/debug_controller.py
+msgid "Налагодження: програма виконується"
+msgstr "Debugowanie: program działa"
+
+#: src/nightexpress/controllers/debug_controller.py
+#, python-brace-format
+msgid "Налагодження: зупинено в {file}:{line}"
+msgstr "Debugowanie: zatrzymano w {file}:{line}"
+
+#: src/nightexpress/controllers/debug_controller.py
+msgid "Налагодження: зупинено"
+msgstr "Debugowanie: zatrzymano"
+
+#: src/nightexpress/controllers/document_manager.py
+msgid "Не вдалося відкрити файл"
+msgstr "Nie udało się otworzyć pliku"
+
+#: src/nightexpress/controllers/document_manager.py
+msgid "Не вдалося зберегти"
+msgstr "Nie udało się zapisać"
+
+#: src/nightexpress/controllers/external_change_watcher.py
+#, python-brace-format
+msgid "{name} оновлено з диска"
+msgstr "Wczytano {name} ponownie z dysku"
+
+#: src/nightexpress/controllers/external_change_watcher.py
+msgid "Файл змінено на диску"
+msgstr "Plik zmienił się na dysku"
+
+#: src/nightexpress/controllers/external_change_watcher.py
+#, python-brace-format
+msgid "{path} змінила інша програма, а тут є незбережені зміни. Збереження замінить версію з диска."
+msgstr ""
+"{path} został zmieniony przez inny program, a tutaj są niezapisane zmiany. Zapisanie zastąpi "
+"wersję na dysku."
+
+#: src/nightexpress/controllers/external_change_watcher.py
+msgid "Перечитати з диска"
+msgstr "Wczytaj ponownie z dysku"
+
+#: src/nightexpress/controllers/language_controller.py src/nightexpress/controllers/theme_controller.py
+msgid "Як у системі"
+msgstr "Jak w systemie"
+
+#: src/nightexpress/controllers/module_controller.py
+#, python-brace-format
+msgid "Не вдалося додати {name}"
+msgstr "Nie udało się dodać {name}"
+
+#: src/nightexpress/controllers/module_controller.py
+#, python-brace-format
+msgid ""
+"Підключіть модуль ({wiring}) і натисніть «Зібрати й прошити» через ST-Link: зображення з'явиться "
+"на екрані модуля."
+msgstr ""
+"Podłącz moduł ({wiring}) i naciśnij „Kompiluj i wgraj” z ST-Linkiem: obraz pojawi się na ekranie "
+"modułu."
+
+#: src/nightexpress/controllers/module_controller.py
+#, python-brace-format
+msgid ""
+"Підключіть модуль ({wiring}) і натисніть «Зібрати й прошити» через ST-Link: світлодіоди модуля "
+"засвітяться."
+msgstr "Podłącz moduł ({wiring}) i naciśnij „Kompiluj i wgraj” z ST-Linkiem: diody modułu się zaświecą."
+
+#: src/nightexpress/controllers/module_controller.py
+#, python-brace-format
+msgid ""
+"Підключіть модуль ({wiring}) і натисніть «Зібрати й прошити» через ST-Link: значення з'являться у"
+" вкладці RTT."
+msgstr ""
+"Podłącz moduł ({wiring}) i naciśnij „Kompiluj i wgraj” z ST-Linkiem: wartości pojawią się na "
+"karcie RTT."
+
+#: src/nightexpress/controllers/module_controller.py
+#, python-brace-format
+msgid "{name} додано"
+msgstr "Dodano {name}"
+
+#: src/nightexpress/controllers/module_controller.py
+#, python-brace-format
+msgid "{name} додано, але код треба вставити вручну"
+msgstr "Dodano {name}, ale kod trzeba wkleić ręcznie"
+
+#: src/nightexpress/controllers/module_controller.py
+msgid ""
+"У main.rs немає embassy_stm32::init або циклу loop, тож код налаштування й читання не вставлено. "
+"Скопіюйте його й вставте у main()."
+msgstr ""
+"main.rs nie zawiera embassy_stm32::init albo pętli, więc kod konfiguracji i odczytu nie został "
+"wstawiony. Skopiuj go i wklej do main()."
+
+#: src/nightexpress/controllers/module_controller.py
+msgid "Скопіювати код"
+msgstr "Kopiuj kod"
+
+#: src/nightexpress/controllers/ports_controller.py
+#, python-brace-format
+msgid "Знайдено: {device}"
+msgstr "Znaleziono: {device}"
+
+#: src/nightexpress/controllers/ports_controller.py
+msgid "Використати цей пристрій для прошивання?"
+msgstr "Użyć tego urządzenia do wgrywania?"
+
+#: src/nightexpress/controllers/ports_controller.py
+msgid "Використати"
+msgstr "Użyj"
+
+#: src/nightexpress/controllers/ports_controller.py
+#, python-brace-format
+msgid "Знайдено пристроїв: {count}"
+msgstr "Znalezione urządzenia: {count}"
+
+#: src/nightexpress/controllers/ports_controller.py
+msgid "Виберіть, через який прошивати плату."
+msgstr "Wybierz, którym wgrać program na płytkę."
+
+#: src/nightexpress/controllers/ports_controller.py src/nightexpress/views/toolbar_view.py
+msgid "Вибрати пристрій"
+msgstr "Wybierz urządzenie"
+
+#: src/nightexpress/controllers/ports_controller.py
+msgid "Назва пристрою"
+msgstr "Nazwa urządzenia"
+
+#: src/nightexpress/controllers/ports_controller.py
+msgid "Як називати цей пристрій:"
+msgstr "Jak nazwać to urządzenie:"
+
+#: src/nightexpress/controllers/project_controller.py
+msgid "Проєкт не знайдено"
+msgstr "Nie znaleziono projektu"
+
+#: src/nightexpress/controllers/project_controller.py
+#, python-brace-format
+msgid "Теки {path} більше немає."
+msgstr "Folder {path} już nie istnieje."
+
+#: src/nightexpress/controllers/project_controller.py
+msgid "Не вдалося відкрити проєкт"
+msgstr "Nie udało się otworzyć projektu"
+
+#: src/nightexpress/controllers/project_controller.py src/nightexpress/views/main_window.py
+msgid "Пакет workspace"
+msgstr "Pakiet workspace"
+
+#: src/nightexpress/controllers/project_controller.py
+#, python-brace-format
+msgid ""
+"{reason}\n"
+"\n"
+"Це запишеться в Cargo.toml у розділ [package.metadata.nightexpress]."
+msgstr ""
+"{reason}\n"
+"\n"
+"Zostanie to zapisane w Cargo.toml, w sekcji [package.metadata.nightexpress]."
+
+#: src/nightexpress/controllers/project_controller.py
+#, python-brace-format
+msgid ""
+"Плата «{board_id}» з Cargo.toml невідома цій версії NightExpress. Редагувати код можна, але "
+"зібрати й прошити — ні."
+msgstr ""
+"Ta wersja NightExpress nie zna płytki „{board_id}” z Cargo.toml. Możesz edytować kod, ale nie "
+"kompilować ani wgrywać."
+
+#: src/nightexpress/controllers/project_controller.py
+msgid "Шлях відносно теки проєкту:"
+msgstr "Ścieżka względem folderu projektu:"
+
+#: src/nightexpress/controllers/project_controller.py
+msgid "Назва має вказувати на місце всередині теки проєкту."
+msgstr "Nazwa musi wskazywać miejsce wewnątrz folderu projektu."
+
+#: src/nightexpress/controllers/project_controller.py src/nightexpress/services/file_service.py
+#, python-brace-format
+msgid "{name} уже існує."
+msgstr "{name} już istnieje."
+
+#: src/nightexpress/controllers/project_controller.py src/nightexpress/views/main_window.py
+msgid "Новий файл"
+msgstr "Nowy plik"
+
+#: src/nightexpress/controllers/project_controller.py
+msgid "Нова тека"
+msgstr "Nowy folder"
+
+#: src/nightexpress/controllers/project_controller.py
+msgid "Не вдалося перейменувати"
+msgstr "Nie udało się zmienić nazwy"
+
+#: src/nightexpress/controllers/project_controller.py
+msgid "Його можна буде відновити з кошика."
+msgstr "Można go przywrócić z kosza."
+
+#: src/nightexpress/controllers/project_controller.py
+msgid "Її з усім вмістом можна буде відновити з кошика."
+msgstr "Można go przywrócić z kosza razem z całą zawartością."
+
+#: src/nightexpress/controllers/project_controller.py
+msgid " Незбережені зміни буде втрачено."
+msgstr " Niezapisane zmiany zostaną utracone."
+
+#: src/nightexpress/controllers/project_controller.py
+msgid "Видалення"
+msgstr "Usuń"
+
+#: src/nightexpress/controllers/project_controller.py
+#, python-brace-format
+msgid "Видалити теку «{path}»?"
+msgstr "Usunąć folder „{path}”?"
+
+#: src/nightexpress/controllers/project_controller.py
+#, python-brace-format
+msgid "Видалити файл «{path}»?"
+msgstr "Usunąć plik „{path}”?"
+
+#: src/nightexpress/controllers/project_controller.py src/nightexpress/views/file_tree_view.py
+msgid "Видалити"
+msgstr "Usuń"
+
+#: src/nightexpress/controllers/project_controller.py
+msgid "Не вдалося видалити"
+msgstr "Nie udało się usunąć"
+
+#: src/nightexpress/controllers/project_controller.py
+msgid "Форматування — лише для файлів .rs"
+msgstr "Formatowanie działa tylko dla plików .rs"
+
+#: src/nightexpress/controllers/project_controller.py src/nightexpress/services/rustfmt.py
+msgid "Не знайдено rustfmt. Встановіть: rustup component add rustfmt"
+msgstr "Nie znaleziono rustfmt. Zainstaluj go: rustup component add rustfmt"
+
+#: src/nightexpress/controllers/project_controller.py
+msgid "Форматування"
+msgstr "Formatowanie"
+
+#: src/nightexpress/controllers/project_controller.py
+msgid "Є незбережені зміни — збирається версія з диска"
+msgstr "Są niezapisane zmiany — kompilowana jest wersja z dysku"
+
+#: src/nightexpress/controllers/project_search_controller.py
+msgid "Пошук зупинено."
+msgstr "Wyszukiwanie zatrzymane."
+
+#: src/nightexpress/controllers/project_search_controller.py
+msgid "Введіть текст для пошуку."
+msgstr "Wpisz tekst do wyszukania."
+
+#: src/nightexpress/controllers/project_search_controller.py
+msgid "Пошук…"
+msgstr "Wyszukiwanie…"
+
+#: src/nightexpress/controllers/project_search_controller.py
+msgid "Вкладки змінилися. Запустіть пошук знову."
+msgstr "Karty się zmieniły. Wyszukaj ponownie."
+
+#: src/nightexpress/controllers/project_search_controller.py
+msgid "Заміна в проєкті"
+msgstr "Zamień w projekcie"
+
+#: src/nightexpress/controllers/project_search_controller.py
+#, python-brace-format
+msgid "Замінити {matches} збігів у {files} файлах?"
+msgstr "Zamienić {matches} wystąpień w {files} plikach?"
+
+#: src/nightexpress/controllers/project_search_controller.py
+#: src/nightexpress/views/dialogs/project_search_dialog.py
+msgid "Замінити все"
+msgstr "Zamień wszystko"
+
+#: src/nightexpress/controllers/project_search_controller.py
+msgid "Відкриті вкладки залишаться незбереженими; інші файли буде записано на диск."
+msgstr "Otwarte karty pozostaną niezapisane; pozostałe pliki zostaną zapisane na dysku."
+
+#: src/nightexpress/controllers/project_search_controller.py
+msgid "Заміна…"
+msgstr "Zamienianie…"
+
+#: src/nightexpress/controllers/project_search_controller.py
+msgid "Заміна в попередньому проєкті"
+msgstr "Zamiana w poprzednim projekcie"
+
+#: src/nightexpress/controllers/project_search_controller.py
+#, python-brace-format
+msgid "Записано файлів: {files}."
+msgstr "Zapisane pliki: {files}."
+
+#: src/nightexpress/controllers/project_search_controller.py
+#, python-brace-format
+msgid "Замінено збігів: {matches}; файлів: {files}."
+msgstr "Zamienione wystąpienia: {matches}; pliki: {files}."
+
+#: src/nightexpress/controllers/project_search_controller.py
+msgid "Заміни зупинено."
+msgstr "Zamiana zatrzymana."
+
+#: src/nightexpress/controllers/rtt_controller.py
+msgid "Програма не пише в RTT. Додайте до проєкту defmt і defmt-rtt — як у прикладі «RTT Hello»."
+msgstr "Program nie pisze do RTT. Dodaj do projektu defmt i defmt-rtt, jak w przykładzie „RTT Hello”."
+
+#: src/nightexpress/controllers/rtt_controller.py
+#, python-brace-format
+msgid "Підключаюся до {chip} через {probe}…"
+msgstr "Łączenie z {chip} przez {probe}…"
+
+#: src/nightexpress/controllers/rtt_controller.py
+#, python-brace-format
+msgid "Підключено: {chip} через {probe}"
+msgstr "Połączono: {chip} przez {probe}"
+
+#: src/nightexpress/controllers/rtt_controller.py
+#: src/nightexpress/controllers/serial_monitor_controller.py
+msgid "Відключено"
+msgstr "Rozłączono"
+
+#: src/nightexpress/controllers/rtt_controller.py
+#, python-brace-format
+msgid "RTT відключено: {reason}"
+msgstr "RTT rozłączone: {reason}"
+
+#: src/nightexpress/controllers/serial_monitor_controller.py
+msgid "Виберіть USB-TTL адаптер у списку ліворуч."
+msgstr "Wybierz adapter USB-TTL z listy po lewej."
+
+#: src/nightexpress/controllers/serial_monitor_controller.py
+#, python-brace-format
+msgid "Не вдалося відкрити {label}: {error}"
+msgstr "Nie udało się otworzyć {label}: {error}"
+
+#: src/nightexpress/controllers/serial_monitor_controller.py
+#, python-brace-format
+msgid "Підключено: {label}, {baud_rate} 8N1"
+msgstr "Połączono: {label}, {baud_rate} 8N1"
+
+#: src/nightexpress/controllers/serial_monitor_controller.py
+msgid "Зберегти вивід UART"
+msgstr "Zapisz wyjście UART"
+
+#: src/nightexpress/controllers/serial_monitor_controller.py
+msgid "Журнал (*.log *.txt)"
+msgstr "Log (*.log *.txt)"
+
+#: src/nightexpress/controllers/serial_monitor_controller.py
+#, python-brace-format
+msgid "Вивід UART збережено: {name}"
+msgstr "Wyjście UART zapisane: {name}"
+
+#: src/nightexpress/controllers/serial_monitor_controller.py
+#, python-brace-format
+msgid "Не вдалося надіслати: {error}"
+msgstr "Nie udało się wysłać: {error}"
+
+#: src/nightexpress/controllers/serial_monitor_controller.py
+#, python-brace-format
+msgid "Адаптер відключено ({reason})"
+msgstr "Adapter rozłączony ({reason})"
+
+#: src/nightexpress/controllers/serial_monitor_controller.py
+msgid "Порт звільнено на час прошивки…"
+msgstr "Port jest zwolniony na czas wgrywania…"
+
+#: src/nightexpress/controllers/serial_monitor_controller.py
+msgid "порт звільнено на час прошивання"
+msgstr "port zwolniony na czas wgrywania"
+
+#: src/nightexpress/controllers/serial_monitor_controller.py
+msgid "перепідключено після прошивання"
+msgstr "połączono ponownie po wgraniu"
+
+#: src/nightexpress/controllers/terminal_controller.py
+#, python-brace-format
+msgid "Процес завершено (код {code}). Натисніть Enter, щоб запустити термінал знову."
+msgstr "Proces zakończony (kod {code}). Naciśnij Enter, aby ponownie uruchomić terminal."
+
+#: src/nightexpress/controllers/toolchain_controller.py
+msgid "Rust: перевірка не вдалася"
+msgstr "Rust: sprawdzanie nie powiodło się"
+
+#: src/nightexpress/controllers/toolchain_controller.py
+#, python-brace-format
+msgid "Rust: не знайдено {missing}"
+msgstr "Rust: nie znaleziono {missing}"
+
+#: src/nightexpress/controllers/toolchain_controller.py
+#, python-brace-format
+msgid "Rust: не працює {broken}"
+msgstr "Rust: {broken} nie działa"
+
+#: src/nightexpress/controllers/toolchain_controller.py
+msgid "Rust: готовий"
+msgstr "Rust: gotowy"
+
+#: src/nightexpress/controllers/toolchain_controller.py
+msgid "Команду скопійовано"
+msgstr "Polecenie skopiowane"
+
+#: src/nightexpress/controllers/toolchain_controller.py src/nightexpress/views/status_bar_view.py
+msgid "Rust: перевірка…"
+msgstr "Rust: sprawdzanie…"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Прошивання не вдалося: ST-Link не знайдено"
+msgstr "Wgrywanie nie powiodło się: nie znaleziono ST-Linka"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Прошивання не вдалося: ST-Link зайнятий"
+msgstr "Wgrywanie nie powiodło się: ST-Link jest zajęty"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Прошивання не вдалося: чип не відповідає"
+msgstr "Wgrywanie nie powiodło się: układ nie odpowiada"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Прошивання не вдалося: probe-rs не знає чипа"
+msgstr "Wgrywanie nie powiodło się: probe-rs nie zna tego układu"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Прошивання не вдалося: перевірка не пройшла"
+msgstr "Wgrywanie nie powiodło się: weryfikacja nie powiodła się"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Прошивання скасовано: підключено інший чип"
+msgstr "Wgrywanie anulowane: podłączono inny układ"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Прошивання не вдалося: probe-rs не встановлено"
+msgstr "Wgrywanie nie powiodło się: probe-rs nie jest zainstalowany"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Прошивання зупинено"
+msgstr "Wgrywanie zatrzymane"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Прошивання не вдалося: probe-rs не відповідає"
+msgstr "Wgrywanie nie powiodło się: probe-rs nie odpowiada"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Прошивання не вдалося"
+msgstr "Wgrywanie nie powiodło się"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Прошивання не вдалося: порт недоступний"
+msgstr "Wgrywanie nie powiodło się: port jest niedostępny"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Прошивання не вдалося: бутлоадер не відповідає"
+msgstr "Wgrywanie nie powiodło się: bootloader nie odpowiada"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Прошивання не вдалося: бутлоадер відхилив команду"
+msgstr "Wgrywanie nie powiodło się: bootloader odrzucił polecenie"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Прошивання не вдалося: flash захищена"
+msgstr "Wgrywanie nie powiodło się: pamięć flash jest zabezpieczona"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Прошивання скасовано: прошивка завелика"
+msgstr "Wgrywanie anulowane: firmware jest za duży"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Прошивання скасовано: прошивка не для цієї flash"
+msgstr "Wgrywanie anulowane: firmware nie jest dla tej pamięci flash"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Прошивання не вдалося: dfu-util не встановлено"
+msgstr "Wgrywanie nie powiodło się: dfu-util nie jest zainstalowany"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Прошивання не вдалося: плату в режимі DFU не знайдено"
+msgstr "Wgrywanie nie powiodło się: nie znaleziono płytki w trybie DFU"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Прошивання не вдалося: немає доступу до USB"
+msgstr "Wgrywanie nie powiodło się: brak dostępu do USB"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Прошивання не вдалося: dfu-util не відповідає"
+msgstr "Wgrywanie nie powiodło się: dfu-util nie odpowiada"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Чекаю на бутлоадер…"
+msgstr "Oczekiwanie na bootloader…"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Підключаюся до бутлоадера…"
+msgstr "Łączenie z bootloaderem…"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Перевіряю чип…"
+msgstr "Sprawdzanie układu…"
+
+#: src/nightexpress/controllers/upload_controller.py src/nightexpress/services/serial_bootloader.py
+msgid "Стираю flash…"
+msgstr "Kasowanie pamięci flash…"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Записую"
+msgstr "Zapis"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Перевіряю записане"
+msgstr "Weryfikacja"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Запускаю програму…"
+msgstr "Uruchamianie programu…"
+
+#: src/nightexpress/controllers/upload_controller.py
+#, python-brace-format
+msgid "Плата «{board_id}» невідома."
+msgstr "Płytka „{board_id}” jest nieznana."
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Виберіть пристрій для прошивання"
+msgstr "Wybierz urządzenie do wgrywania"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Пристрій не знайдено"
+msgstr "Nie znaleziono urządzenia"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid ""
+"Підключіть ST-Link або плату через USB у режимі DFU: затисніть BOOT0, натисніть і відпустіть "
+"Reset, відпустіть BOOT0."
+msgstr ""
+"Podłącz ST-Link albo płytkę przez USB w trybie DFU: przytrzymaj BOOT0, naciśnij i puść Reset, "
+"puść BOOT0."
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Як прошити через USB"
+msgstr "Jak wgrać przez USB"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid ""
+"Підключіть ST-Link (або USB-TTL адаптер) до комп'ютера й плати — він з'явиться в меню «Вибрати "
+"пристрій»."
+msgstr ""
+"Podłącz ST-Link (lub adapter USB-TTL) do komputera i płytki — pojawi się w menu „Wybierz "
+"urządzenie”."
+
+#: src/nightexpress/controllers/upload_controller.py
+#, python-brace-format
+msgid "Плата «{board}» не підтримує прошивку через USB DFU."
+msgstr "Płytka „{board}” nie obsługuje wgrywania przez USB DFU."
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "dfu-util не знайдено"
+msgstr "Nie znaleziono dfu-util"
+
+#: src/nightexpress/controllers/upload_controller.py
+#, python-brace-format
+msgid "Плата «{board}» не підтримує прошивку через UART."
+msgstr "Płytka „{board}” nie obsługuje wgrywania przez UART."
+
+#: src/nightexpress/controllers/upload_controller.py
+#, python-brace-format
+msgid "Плата «{board}» не підтримує SWD."
+msgstr "Płytka „{board}” nie obsługuje SWD."
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Без dfu-util плату в режимі DFU не видно. Встановіть його або підключіть ST-Link."
+msgstr "Bez dfu-util płytka w trybie DFU nie jest widoczna. Zainstaluj go lub podłącz ST-Link."
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Встановіть dfu-util"
+msgstr "Zainstaluj dfu-util"
+
+#: src/nightexpress/controllers/upload_controller.py src/nightexpress/views/dialogs/toolchain_dialog.py
+msgid "Скопіювати команду"
+msgstr "Kopiuj polecenie"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid ""
+"Збірка не створила виконуваного файлу: у проєкті немає програми (src/main.rs або [[bin]]), тож "
+"прошивати нічого."
+msgstr ""
+"Kompilacja nie dała pliku wykonywalnego: projekt nie ma programu (src/main.rs lub [[bin]]), więc "
+"nie ma czego wgrać."
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Прошивання скасовано: немає виконуваного файлу"
+msgstr "Wgrywanie anulowane: brak pliku wykonywalnego"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Збірка не вдалася — прошивання скасовано. Див. «Проблеми»."
+msgstr "Kompilacja nie powiodła się — wgrywanie anulowane. Zobacz „Problemy”."
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Прошивання скасовано: помилка збірки"
+msgstr "Wgrywanie anulowane: błąd kompilacji"
+
+#: src/nightexpress/controllers/upload_controller.py
+#, python-brace-format
+msgid "Програматор: {name} ({selector})"
+msgstr "Programator: {name} ({selector})"
+
+#: src/nightexpress/controllers/upload_controller.py
+#, python-brace-format
+msgid "Перевіряю чип {chip} (DBGMCU_IDCODE)…"
+msgstr "Sprawdzanie układu {chip} (DBGMCU_IDCODE)…"
+
+#: src/nightexpress/controllers/upload_controller.py
+#, python-brace-format
+msgid "Чип: {chip}, IDCODE 0x{idcode:08X} ✓"
+msgstr "Układ: {chip}, IDCODE 0x{idcode:08X} ✓"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Прошиваю й перевіряю записане (probe-rs download --verify)…"
+msgstr "Wgrywanie i weryfikacja (probe-rs download --verify)…"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Плату перезапущено — програма працює."
+msgstr "Płytka została zresetowana — program działa."
+
+#: src/nightexpress/controllers/upload_controller.py
+#, python-brace-format
+msgid "Прошивку завершено й перевірено ({seconds} с)"
+msgstr "Wgrywanie zakończone i zweryfikowane ({seconds} s)"
+
+#: src/nightexpress/controllers/upload_controller.py
+#, python-brace-format
+msgid "Не вдалося підготувати образ: {error}"
+msgstr "Nie udało się przygotować obrazu: {error}"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Прошивання скасовано"
+msgstr "Wgrywanie anulowane"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Монітор UART тимчасово відключено від цього порту."
+msgstr "Monitor UART jest tymczasowo odłączony od tego portu."
+
+#: src/nightexpress/controllers/upload_controller.py
+#, python-brace-format
+msgid "Порт: {port_text} (UART-бутлоадер, 115200 8E1)"
+msgstr "Port: {port_text} (bootloader UART, 115200 8E1)"
+
+#: src/nightexpress/controllers/upload_controller.py
+#, python-brace-format
+msgid "Образ: {count} байт з адреси 0x{address:08X}"
+msgstr "Obraz: {count} bajtów od adresu 0x{address:08X}"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid ""
+"Щоб запустити програму, поверніть BOOT0 = 0 і натисніть Reset. Поки BOOT0 = 1, плата після Reset "
+"вмикає бутлоадер, а не програму."
+msgstr ""
+"Aby uruchomić program, ustaw z powrotem BOOT0 = 0 i naciśnij Reset. Gdy BOOT0 = 1, po resecie "
+"płytka uruchamia bootloader, a nie program."
+
+#: src/nightexpress/controllers/upload_controller.py
+#, python-brace-format
+msgid "Пристрій: {device} {serial}"
+msgstr "Urządzenie: {device} {serial}"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Записане збігається з прошивкою ✓"
+msgstr "Zapisane dane zgadzają się z firmware ✓"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Плата вийшла з бутлоадера — програма працює."
+msgstr "Płytka opuściła bootloader — program działa."
+
+#: src/nightexpress/controllers/upload_controller.py
+#, python-brace-format
+msgid "Прошито за {seconds} с"
+msgstr "Wgrano w {seconds} s"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "о %H:%M"
+msgstr "o %H:%M"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Прошиваю…"
+msgstr "Wgrywanie…"
+
+#: src/nightexpress/models/entities/project.py
+msgid "Введіть назву проєкту."
+msgstr "Wpisz nazwę projektu."
+
+#: src/nightexpress/models/entities/project.py
+#, python-brace-format
+msgid "Назва задовга (максимум {limit} символи)."
+msgstr "Nazwa jest za długa (maksymalnie {limit} znaków)."
+
+#: src/nightexpress/models/entities/project.py
+msgid "Назва має починатися з латинської літери й містити лише латинські літери, цифри, «_» або «-»."
+msgstr ""
+"Nazwa musi zaczynać się od litery łacińskiej i zawierać tylko litery łacińskie, cyfry, „_” lub "
+"„-”."
+
+#: src/nightexpress/models/entities/project.py
+#, python-brace-format
+msgid "«{name}» — зарезервоване слово Rust/Cargo, виберіть іншу назву."
+msgstr "„{name}” to słowo zastrzeżone w Rust/Cargo, wybierz inną nazwę."
+
+#: src/nightexpress/models/entities/project.py src/nightexpress/services/file_service.py
+#, python-brace-format
+msgid "«{name}» — назва, зарезервована у Windows, виберіть іншу."
+msgstr "„{name}” to nazwa zastrzeżona przez Windows; wybierz inną."
+
+#: src/nightexpress/models/qt_models/diagnostics_tree_model.py
+msgid "помилка"
+msgstr "błąd"
+
+#: src/nightexpress/models/qt_models/diagnostics_tree_model.py
+msgid "попередження"
+msgstr "ostrzeżenie"
+
+#: src/nightexpress/models/qt_models/diagnostics_tree_model.py
+msgid "примітка"
+msgstr "uwaga"
+
+#: src/nightexpress/models/qt_models/diagnostics_tree_model.py
+msgid "порада"
+msgstr "pomoc"
+
+#: src/nightexpress/models/qt_models/diagnostics_tree_model.py
+msgid "Повідомлення"
+msgstr "Komunikat"
+
+#: src/nightexpress/models/qt_models/diagnostics_tree_model.py
+msgid "Код"
+msgstr "Kod"
+
+#: src/nightexpress/models/qt_models/diagnostics_tree_model.py
+msgid "Рядок"
+msgstr "Wiersz"
+
+#: src/nightexpress/models/qt_models/diagnostics_tree_model.py
+msgid "Проєкт загалом"
+msgstr "Cały projekt"
+
+#: src/nightexpress/models/qt_models/diagnostics_tree_model.py
+#, python-brace-format
+msgid ""
+"{message}\n"
+"порада: {hint}"
+msgstr ""
+"{message}\n"
+"pomoc: {hint}"
+
+#: src/nightexpress/models/qt_models/diagnostics_tree_model.py
+msgid "Відкрити пояснення в браузері"
+msgstr "Otwórz wyjaśnienie w przeglądarce"
+
+#: src/nightexpress/services/board_migration.py
+msgid "Попередня плата невідома: піни в коді перевірте самостійно."
+msgstr "Poprzednia płytka jest nieznana: sprawdź piny w kodzie samodzielnie."
+
+#: src/nightexpress/services/board_migration.py
+#, python-brace-format
+msgid ""
+"У Cargo.toml немає залежності {crate} зі списком features: чип ({feature}) у залежностях вкажіть "
+"самостійно."
+msgstr ""
+"Cargo.toml nie ma zależności {crate} z listą features: ustaw układ ({feature}) w zależnościach "
+"samodzielnie."
+
+#: src/nightexpress/services/board_migration.py
+#, python-brace-format
+msgid "Не вдалося змінити плату: {error}"
+msgstr "Nie udało się zmienić płytki: {error}"
+
+#: src/nightexpress/services/board_migration.py
+#, python-brace-format
+msgid "{name} містить помилку: {error}"
+msgstr "{name} zawiera błąd: {error}"
+
+#: src/nightexpress/services/board_migration.py
+msgid "світлодіод"
+msgstr "dioda LED"
+
+#: src/nightexpress/services/board_migration.py
+msgid "світлодіода"
+msgstr "diody LED"
+
+#: src/nightexpress/services/board_migration.py
+msgid "кнопка"
+msgstr "przycisk"
+
+#: src/nightexpress/services/board_migration.py
+msgid "кнопки"
+msgstr "przycisku"
+
+#: src/nightexpress/services/board_migration.py
+#, python-brace-format
+msgid "на платі «{board}» це {new_name}"
+msgstr "na płytce „{board}” to {new_name}"
+
+#: src/nightexpress/services/board_migration.py
+#, python-brace-format
+msgid "на платі «{board}» {genitive} немає"
+msgstr "płytka „{board}” nie ma {genitive}"
+
+#: src/nightexpress/services/board_migration.py
+#, python-brace-format
+msgid "{old_name} — {role} попередньої плати; {advice}"
+msgstr "{old_name} to {role} poprzedniej płytki; {advice}"
+
+#: src/nightexpress/services/board_migration.py
+#, python-brace-format
+msgid ""
+"Інше сімейство чипа ({old_family} → {new_family}): назви периферії та її налаштування в {crate} "
+"можуть відрізнятися."
+msgstr ""
+"Inna rodzina układów ({old_family} → {new_family}): nazwy peryferiów i ich ustawienia w {crate} "
+"mogą się różnić."
+
+#: src/nightexpress/services/board_migration.py
+#, python-brace-format
+msgid ""
+"Інша частота ядра після старту ({old_mhz} → {new_mhz} МГц): затримки, пораховані в циклах, "
+"триватимуть інакше."
+msgstr ""
+"Inne taktowanie rdzenia po starcie ({old_mhz} → {new_mhz} MHz): opóźnienia liczone w cyklach będą"
+" trwać inaczej."
+
+#: src/nightexpress/services/board_migration.py
+#, python-brace-format
+msgid "Світлодіод на {pin} тепер вмикається рівнем {level}."
+msgstr "Dioda LED na {pin} jest teraz włączana poziomem {level}."
+
+#: src/nightexpress/services/board_migration.py
+#, python-brace-format
+msgid "У нового чипа менше пам'яті ({flash_kb} KB flash, {ram_kb} KB RAM): програма може не вміститися."
+msgstr "Nowy układ ma mniej pamięci ({flash_kb} KB flash, {ram_kb} KB RAM): program może się nie zmieścić."
+
+#: src/nightexpress/services/cargo_workspace.py
+#, python-brace-format
+msgid "Не вдалося прочитати {path}: {error}"
+msgstr "Nie udało się odczytać {path}: {error}"
+
+#: src/nightexpress/services/cargo_workspace.py
+#, python-brace-format
+msgid "{path} не описує Cargo workspace."
+msgstr "{path} nie definiuje workspace Cargo."
+
+#: src/nightexpress/services/cargo_workspace.py
+#, python-brace-format
+msgid "Пакет workspace не знайдено: {path}"
+msgstr "Nie znaleziono pakietu workspace: {path}"
+
+#: src/nightexpress/services/cargo_workspace.py
+#, python-brace-format
+msgid "У {path} немає пакета Cargo."
+msgstr "Brak pakietu Cargo w {path}."
+
+#: src/nightexpress/services/cargo_workspace.py
+msgid "Cargo workspace не містить пакетів."
+msgstr "Workspace Cargo nie zawiera pakietów."
+
+#: src/nightexpress/services/dfu_util.py src/nightexpress/services/probe_rs.py
+#: src/nightexpress/services/serial_bootloader.py
+msgid "Прошивання зупинено."
+msgstr "Wgrywanie zatrzymane."
+
+#: src/nightexpress/services/dfu_util.py
+msgid "dfu-util не відповідає."
+msgstr "dfu-util nie odpowiada."
+
+#: src/nightexpress/services/dfu_util.py
+msgid "Не вдалося запустити dfu-util."
+msgstr "Nie udało się uruchomić dfu-util."
+
+#: src/nightexpress/services/dfu_util.py
+msgid ""
+"Плату в режимі DFU не знайдено. Затисніть BOOT0, натисніть і відпустіть Reset (NRST), потім "
+"відпустіть BOOT0."
+msgstr ""
+"Nie znaleziono płytki w trybie DFU. Przytrzymaj BOOT0, naciśnij i puść Reset (NRST), a potem puść"
+" BOOT0."
+
+#: src/nightexpress/services/dfu_util.py
+msgid ""
+"Немає доступу до USB-пристрою. Linux: додайте правило udev для 0483:df11; Windows: поставте "
+"драйвер WinUSB (Zadig)."
+msgstr ""
+"Brak dostępu do urządzenia USB. Linux: dodaj regułę udev dla 0483:df11; Windows: zainstaluj "
+"sterownik WinUSB (Zadig)."
+
+#: src/nightexpress/services/dfu_util.py
+msgid "dfu-util завершився з помилкою."
+msgstr "dfu-util zakończył się błędem."
+
+#: src/nightexpress/services/dfu_util.py
+#, python-brace-format
+msgid "Записую {count} байт з адреси 0x{address:08X} (dfu-util)…"
+msgstr "Zapisywanie {count} bajtów od adresu 0x{address:08X} (dfu-util)…"
+
+#: src/nightexpress/services/dfu_util.py
+msgid "Перевіряю записане й запускаю програму…"
+msgstr "Weryfikacja zapisu i uruchamianie programu…"
+
+#: src/nightexpress/services/dfu_util.py
+#, python-brace-format
+msgid "Записане не збігається з прошивкою (адреса 0x{address:08X})."
+msgstr "Zapisane dane nie zgadzają się z firmware (adres 0x{address:08X})."
+
+#: src/nightexpress/services/file_service.py
+#, python-brace-format
+msgid "{path} — це тека, а не файл."
+msgstr "{path} to folder, a nie plik."
+
+#: src/nightexpress/services/file_service.py
+#, python-brace-format
+msgid "Файл {name} завеликий для редактора ({size_kb} KB)."
+msgstr "Plik {name} jest za duży dla edytora ({size_kb} KB)."
+
+#: src/nightexpress/services/file_service.py
+#, python-brace-format
+msgid "Файл {path} не знайдено."
+msgstr "Nie znaleziono pliku {path}."
+
+#: src/nightexpress/services/file_service.py
+#, python-brace-format
+msgid "Не вдалося прочитати {path}: {reason}"
+msgstr "Nie udało się odczytać {path}: {reason}"
+
+#: src/nightexpress/services/file_service.py
+#, python-brace-format
+msgid "Файл {name} не є текстом у кодуванні UTF-8 і не може бути відкритий."
+msgstr "Plik {name} nie jest tekstem UTF-8 i nie można go otworzyć."
+
+#: src/nightexpress/services/file_service.py
+#, python-brace-format
+msgid "Не вдалося зберегти {path}: {error}"
+msgstr "Nie udało się zapisać {path}: {error}"
+
+#: src/nightexpress/services/file_service.py
+#, python-brace-format
+msgid "Не вдалося зберегти {path}: {reason}"
+msgstr "Nie udało się zapisać {path}: {reason}"
+
+#: src/nightexpress/services/file_service.py
+msgid "Назва не може бути порожньою."
+msgstr "Nazwa nie może być pusta."
+
+#: src/nightexpress/services/file_service.py
+#, python-brace-format
+msgid "Назва не може містити: {bad}"
+msgstr "Nazwa nie może zawierać: {bad}"
+
+#: src/nightexpress/services/file_service.py
+msgid "Назва не може закінчуватися крапкою чи пробілом."
+msgstr "Nazwa nie może kończyć się kropką ani spacją."
+
+#: src/nightexpress/services/file_service.py
+#, python-brace-format
+msgid "Не вдалося створити теку {path}: {reason}"
+msgstr "Nie udało się utworzyć folderu {path}: {reason}"
+
+#: src/nightexpress/services/file_service.py
+#, python-brace-format
+msgid "Не вдалося перейменувати {name}: {reason}"
+msgstr "Nie udało się zmienić nazwy {name}: {reason}"
+
+#: src/nightexpress/services/file_service.py
+#, python-brace-format
+msgid "Не вдалося перемістити {name} у кошик."
+msgstr "Nie udało się przenieść {name} do kosza."
+
+#: src/nightexpress/services/modules.py
+#, python-brace-format
+msgid "На платі «{board}» не лишилося вільних виводів для {name}."
+msgstr "Na płytce „{board}” nie zostało wolnych wyprowadzeń dla {name}."
+
+#: src/nightexpress/services/modules.py
+#, python-brace-format
+msgid "На платі «{board}» не описано шину SPI."
+msgstr "Płytka „{board}” nie ma opisanej magistrali SPI."
+
+#: src/nightexpress/services/modules.py
+#, python-brace-format
+msgid "На платі «{board}» не описано шину I2C."
+msgstr "Płytka „{board}” nie ma opisanej magistrali I2C."
+
+#: src/nightexpress/services/modules.py
+#, python-brace-format
+msgid "{name} уже є в проєкті: {path}."
+msgstr "{name} jest już w projekcie: {path}."
+
+#: src/nightexpress/services/modules.py
+#, python-brace-format
+msgid "{name} уже додано до проєкту."
+msgstr "{name} został już dodany do projektu."
+
+#: src/nightexpress/services/modules.py
+#, python-brace-format
+msgid "Шина {bus} на цьому чипі не має виводу MISO, а модулю він потрібен."
+msgstr "{bus} nie ma na tym układzie wyprowadzenia MISO, a moduł go potrzebuje."
+
+#: src/nightexpress/services/modules.py
+#, python-brace-format
+msgid "Кожен вивід модуля має бути окремим: {pins}."
+msgstr "Każdy pin modułu musi być inny: {pins}."
+
+#: src/nightexpress/services/modules.py
+#, python-brace-format
+msgid "У main.rs уже використано {taken}: модуль не можна підключити до них удруге. Виберіть інші виводи."
+msgstr "main.rs już używa {taken}: modułu nie można podłączyć do nich drugi raz. Wybierz inne piny."
+
+#: src/nightexpress/services/modules.py
+#, python-brace-format
+msgid ""
+"{bus} уже підключено до {scl}/{sda}. Виберіть ці виводи, щоб модуль став на ту саму шину, або "
+"іншу шину I2C."
+msgstr ""
+"{bus} jest już podłączona do {scl}/{sda}. Wybierz te piny, aby podłączyć moduł do tej samej "
+"magistrali, albo inną magistralę I2C."
+
+#: src/nightexpress/services/modules.py
+#, python-brace-format
+msgid "У main.rs уже використано {bus} або виводи {scl}/{sda}: модуль не можна підключити до них удруге."
+msgstr "main.rs już używa {bus} albo pinów {scl}/{sda}: modułu nie można podłączyć do nich drugi raz."
+
+#: src/nightexpress/services/modules.py
+msgid "на початку циклу loop:"
+msgstr "na początku pętli:"
+
+#: src/nightexpress/services/modules.py
+#, python-brace-format
+msgid "У проєкті немає файлу {path}."
+msgstr "Projekt nie ma pliku {path}."
+
+#: src/nightexpress/services/modules.py
+#, python-brace-format
+msgid "{path} містить помилку: {error}"
+msgstr "{path} zawiera błąd: {error}"
+
+#: src/nightexpress/services/modules.py
+msgid "У .cargo/config.toml не вказано build.target."
+msgstr "W .cargo/config.toml nie ustawiono build.target."
+
+#: src/nightexpress/services/probe_rs.py
+msgid "ST-Link не знайдено. Перевірте USB-кабель і виберіть програматор у меню кнопки підключення."
+msgstr "Nie znaleziono ST-Linka. Sprawdź kabel USB i wybierz programator w menu przycisku połączenia."
+
+#: src/nightexpress/services/probe_rs.py
+msgid ""
+"ST-Link зайнятий іншою програмою (STM32CubeIDE, OpenOCD, інший probe-rs) або немає доступу до "
+"USB. Закрийте інші програми; на Linux додайте правила udev."
+msgstr ""
+"ST-Link jest używany przez inny program (STM32CubeIDE, OpenOCD, inny probe-rs) albo nie ma "
+"dostępu do USB. Zamknij inne programy; w Linuksie dodaj reguły udev."
+
+#: src/nightexpress/services/probe_rs.py
+msgid ""
+"Чип не відповідає. Перевірте дроти SWDIO/SWCLK/GND, живлення плати й перемичку BOOT0 = 0. Якщо "
+"прошивка вимикає SWD, спробуйте ще раз, утримуючи Reset."
+msgstr ""
+"Układ nie odpowiada. Sprawdź przewody SWDIO/SWCLK/GND, zasilanie płytki i zworkę BOOT0 = 0. Jeśli"
+" firmware wyłącza SWD, spróbuj ponownie, trzymając Reset."
+
+#: src/nightexpress/services/probe_rs.py
+msgid "probe-rs не знає цього чипа: оновіть probe-rs."
+msgstr "probe-rs nie zna tego układu: zaktualizuj probe-rs."
+
+#: src/nightexpress/services/probe_rs.py
+msgid ""
+"Записане не збігається з прошивкою. Спробуйте ще раз; якщо повторюється — можливо, flash захищена"
+" від запису або чип пошкоджений."
+msgstr ""
+"Zapisane dane nie zgadzają się z firmware. Spróbuj ponownie; jeśli to się powtarza, pamięć flash "
+"może być zabezpieczona przed zapisem albo układ uszkodzony."
+
+#: src/nightexpress/services/probe_rs.py
+msgid "Підключено не той чип, для якого зібрано проєкт."
+msgstr "Podłączony układ nie jest tym, dla którego skompilowano projekt."
+
+#: src/nightexpress/services/probe_rs.py
+msgid "probe-rs не встановлено."
+msgstr "probe-rs nie jest zainstalowany."
+
+#: src/nightexpress/services/probe_rs.py
+msgid "probe-rs не відповідає занадто довго."
+msgstr "probe-rs zbyt długo nie odpowiada."
+
+#: src/nightexpress/services/probe_rs.py
+msgid "probe-rs повідомив про помилку — подробиці в журналі."
+msgstr "probe-rs zgłosił błąd — szczegóły są w logu."
+
+#: src/nightexpress/services/probe_rs.py
+#, python-brace-format
+msgid "невідомий чип (DEV_ID 0x{dev_id:03X})"
+msgstr "nieznany układ (DEV_ID 0x{dev_id:03X})"
+
+#: src/nightexpress/services/project_config_repository.py
+#, python-brace-format
+msgid "У теці {path} немає Cargo.toml — це не Rust-проєкт."
+msgstr "Folder {path} nie ma pliku Cargo.toml — to nie jest projekt Rust."
+
+#: src/nightexpress/services/project_config_repository.py
+#, python-brace-format
+msgid "Cargo.toml містить помилку: {error}"
+msgstr "Cargo.toml zawiera błąd: {error}"
+
+#: src/nightexpress/services/project_config_repository.py
+msgid "Вибраний пакет більше не входить до workspace."
+msgstr "Wybrany pakiet nie należy już do workspace."
+
+#: src/nightexpress/services/project_config_repository.py
+msgid "Cargo.toml не описує пакет ([package] з полем name) або Cargo workspace."
+msgstr "Cargo.toml nie definiuje pakietu ([package] z nazwą) ani workspace Cargo."
+
+#: src/nightexpress/services/project_config_repository.py
+#, python-brace-format
+msgid "Проєкт «{name}» ще не налаштовано для NightExpress: виберіть плату."
+msgstr "Projekt „{name}” nie jest jeszcze skonfigurowany dla NightExpress: wybierz płytkę."
+
+#: src/nightexpress/services/project_config_repository.py
+#, python-brace-format
+msgid "Проєкт «{name}» створено новішою версією NightExpress (schema {schema})."
+msgstr "Projekt „{name}” został utworzony przez nowszą wersję NightExpress (schema {schema})."
+
+#: src/nightexpress/services/project_config_repository.py
+#, python-brace-format
+msgid "У проєкті «{name}» не вказано плату."
+msgstr "Projekt „{name}” nie ma wskazanej płytki."
+
+#: src/nightexpress/services/project_config_repository.py
+#, python-brace-format
+msgid "Невідомий спосіб прошивання «{method}» у Cargo.toml."
+msgstr "Nieznana metoda wgrywania „{method}” w Cargo.toml."
+
+#: src/nightexpress/services/project_config_repository.py
+msgid "Cargo.toml не містить розділу [package]."
+msgstr "Cargo.toml nie ma sekcji [package]."
+
+#: src/nightexpress/services/project_config_repository.py
+msgid "У Cargo.toml поле package.metadata має бути таблицею."
+msgstr "W Cargo.toml pole package.metadata musi być tabelą."
+
+#: src/nightexpress/services/project_config_repository.py
+#, python-brace-format
+msgid "Не вдалося оновити Cargo.toml: {error}"
+msgstr "Nie udało się zaktualizować Cargo.toml: {error}"
+
+#: src/nightexpress/services/project_generator.py
+#, python-brace-format
+msgid "Небезпечний шлях у шаблоні: {relative}"
+msgstr "Niebezpieczna ścieżka w szablonie: {relative}"
+
+#: src/nightexpress/services/project_generator.py
+#, python-brace-format
+msgid "Приклад «{title}» потребує світлодіода, а для плати «{board}» він не описаний."
+msgstr "Przykład „{title}” wymaga diody LED, a płytka „{board}” nie ma jej opisanej."
+
+#: src/nightexpress/services/project_generator.py
+#, python-brace-format
+msgid "Приклад «{title}» потребує кнопки, а для плати «{board}» він не описаний."
+msgstr "Przykład „{title}” wymaga przycisku, a płytka „{board}” nie ma go opisanego."
+
+#: src/nightexpress/services/project_generator.py
+#, python-brace-format
+msgid "Приклад «{title}» потребує UART, а для плати «{board}» він не описаний."
+msgstr "Przykład „{title}” wymaga UART, a płytka „{board}” nie ma go opisanego."
+
+#: src/nightexpress/services/project_generator.py
+#, python-brace-format
+msgid "Шаблон {name}: невідома вимога «{requirement}» у {file}."
+msgstr "Szablon {name}: nieznane wymaganie „{requirement}” w {file}."
+
+#: src/nightexpress/services/project_generator.py
+#, python-brace-format
+msgid "Помилка в шаблоні {name}/{relative}: {error}"
+msgstr "Błąd w szablonie {name}/{relative}: {error}"
+
+#: src/nightexpress/services/project_generator.py
+#, python-brace-format
+msgid "Не вдалося створити проєкт: {error}"
+msgstr "Nie udało się utworzyć projektu: {error}"
+
+#: src/nightexpress/services/project_generator.py
+#, python-brace-format
+msgid "Тека {destination} уже існує й не порожня."
+msgstr "Folder {destination} już istnieje i nie jest pusty."
+
+#: src/nightexpress/services/project_generator.py
+#, python-brace-format
+msgid "Невідомий шаблон «{name}»."
+msgstr "Nieznany szablon „{name}”."
+
+#: src/nightexpress/services/project_search.py
+#, python-brace-format
+msgid "{path} змінився після пошуку. Запустіть пошук знову."
+msgstr "{path} zmienił się od czasu wyszukiwania. Wyszukaj ponownie."
+
+#: src/nightexpress/services/pty_session.py
+#, python-brace-format
+msgid "Не знайдено оболонку «{program}»."
+msgstr "Nie znaleziono powłoki „{program}”."
+
+#: src/nightexpress/services/pty_session.py
+#, python-brace-format
+msgid "Не вдається запустити оболонку «{program}»."
+msgstr "Nie można uruchomić powłoki „{program}”."
+
+#: src/nightexpress/services/pty_session.py
+msgid "Для термінала у Windows потрібен пакет pywinpty."
+msgstr "Terminal w Windows wymaga pakietu pywinpty."
+
+#: src/nightexpress/services/pty_session.py
+#, python-brace-format
+msgid "Теки {path} немає."
+msgstr "Folder {path} nie istnieje."
+
+#: src/nightexpress/services/pty_session.py
+#, python-brace-format
+msgid "Не вдалося запустити термінал: {error}"
+msgstr "Nie udało się uruchomić terminala: {error}"
+
+#: src/nightexpress/services/rustfmt.py
+#, python-brace-format
+msgid "rustfmt не відповів за {seconds:g} с."
+msgstr "rustfmt nie odpowiedział w ciągu {seconds:g} s."
+
+#: src/nightexpress/services/rustfmt.py
+msgid "Для цього toolchain не встановлено rustfmt: rustup component add rustfmt"
+msgstr "rustfmt nie jest zainstalowany dla tego toolchaina: rustup component add rustfmt"
+
+#: src/nightexpress/services/rustfmt.py
+msgid "невідома помилка"
+msgstr "nieznany błąd"
+
+#: src/nightexpress/services/rustfmt.py
+#, python-brace-format
+msgid "Не вдалося відформатувати (рядок {line}): {error}"
+msgstr "Nie udało się sformatować (wiersz {line}): {error}"
+
+#: src/nightexpress/services/rustfmt.py
+#, python-brace-format
+msgid "Не вдалося відформатувати: {error}"
+msgstr "Nie udało się sformatować: {error}"
+
+#: src/nightexpress/services/serial_bootloader.py
+msgid ""
+"Не вдалося відкрити порт: його зайняла інша програма (монітор порту, термінал) або адаптер "
+"відключено."
+msgstr ""
+"Nie udało się otworzyć portu: używa go inny program (monitor portu, terminal) albo adapter jest "
+"odłączony."
+
+#: src/nightexpress/services/serial_bootloader.py
+msgid ""
+"Бутлоадер не відповідає. Перевірте: BOOT0 = 1 і натиснуто Reset; TX адаптера → RX бутлоадера, RX "
+"→ TX (на STM32F1 це PA10 і PA9); спільний GND; рівень 3.3 V."
+msgstr ""
+"Bootloader nie odpowiada. Sprawdź: BOOT0 = 1 i naciśnięty Reset; TX adaptera → RX bootloadera, RX"
+" → TX (w STM32F1 to PA10 i PA9); wspólna masa GND; logika 3,3 V."
+
+#: src/nightexpress/services/serial_bootloader.py
+msgid "Бутлоадер відхилив команду. Натисніть Reset і спробуйте ще раз."
+msgstr "Bootloader odrzucił polecenie. Naciśnij Reset i spróbuj ponownie."
+
+#: src/nightexpress/services/serial_bootloader.py
+msgid ""
+"Flash захищена від читання/запису (Read-out protection). Зніміть захист через ST-Link або "
+"STM32CubeProgrammer — це зітре чип."
+msgstr ""
+"Pamięć flash jest zabezpieczona przed odczytem/zapisem (Read-out protection). Zdejmij "
+"zabezpieczenie ST-Linkiem lub w STM32CubeProgrammer — to skasuje układ."
+
+#: src/nightexpress/services/serial_bootloader.py
+msgid "Відповів інший чип, ніж той, для якого зібрано проєкт."
+msgstr "Odpowiedział inny układ niż ten, dla którego skompilowano projekt."
+
+#: src/nightexpress/services/serial_bootloader.py
+msgid "Прошивка більша за flash цього чипа."
+msgstr "Firmware jest większy niż pamięć flash tego układu."
+
+#: src/nightexpress/services/serial_bootloader.py
+msgid ""
+"Прошивка зібрана не для адрес flash цього чипа: перевірте чип у Cargo.toml (feature embassy-"
+"stm32) або власний memory.x проєкту."
+msgstr ""
+"Firmware zbudowano dla innych adresów flash niż ma ten układ: sprawdź układ w Cargo.toml (feature"
+" embassy-stm32) lub własny memory.x projektu."
+
+#: src/nightexpress/services/serial_bootloader.py
+msgid "Записане не збігається з прошивкою. Спробуйте ще раз."
+msgstr "Zapisane dane nie zgadzają się z firmware. Spróbuj ponownie."
+
+#: src/nightexpress/services/serial_bootloader.py
+#, python-brace-format
+msgid "немає відповіді: {what}"
+msgstr "brak odpowiedzi: {what}"
+
+#: src/nightexpress/services/serial_bootloader.py
+#, python-brace-format
+msgid "неочікувана відповідь 0x{reply:02X}: {what}"
+msgstr "nieoczekiwana odpowiedź 0x{reply:02X}: {what}"
+
+#: src/nightexpress/services/serial_bootloader.py
+#, python-brace-format
+msgid "{name}: адреса 0x{address:08X}"
+msgstr "{name}: adres 0x{address:08X}"
+
+#: src/nightexpress/services/serial_bootloader.py
+msgid "немає відповіді на 0x7F"
+msgstr "brak odpowiedzi na 0x7F"
+
+#: src/nightexpress/services/serial_bootloader.py
+msgid "стирання flash"
+msgstr "kasowanie pamięci flash"
+
+#: src/nightexpress/services/serial_bootloader.py
+#, python-brace-format
+msgid "запис 0x{address:08X}"
+msgstr "zapis 0x{address:08X}"
+
+#: src/nightexpress/services/serial_bootloader.py
+msgid "READ MEMORY: довжина"
+msgstr "READ MEMORY: długość"
+
+#: src/nightexpress/services/serial_bootloader.py
+#, python-brace-format
+msgid "читання 0x{address:08X}"
+msgstr "odczyt 0x{address:08X}"
+
+#: src/nightexpress/services/serial_bootloader.py
+#, python-brace-format
+msgid "{count} байт > {flash_bytes} байт flash"
+msgstr "{count} bajtów > {flash_bytes} bajtów pamięci flash"
+
+#: src/nightexpress/services/serial_bootloader.py
+#, python-brace-format
+msgid "образ 0x{start:08X}–0x{end:08X} не вміщується у flash 0x{base:08X}–0x{limit:08X}"
+msgstr "obraz 0x{start:08X}–0x{end:08X} nie mieści się we flash 0x{base:08X}–0x{limit:08X}"
+
+#: src/nightexpress/services/serial_bootloader.py
+#, python-brace-format
+msgid "Бутлоадер v{version}, команди: {commands}"
+msgstr "Bootloader v{version}, polecenia: {commands}"
+
+#: src/nightexpress/services/serial_bootloader.py
+#, python-brace-format
+msgid "PID чипа: 0x{pid:03X}"
+msgstr "PID układu: 0x{pid:03X}"
+
+#: src/nightexpress/services/serial_bootloader.py
+#, python-brace-format
+msgid "очікувався PID 0x{expected_pid:03X}, отримано 0x{pid:03X}"
+msgstr "oczekiwano PID 0x{expected_pid:03X}, otrzymano 0x{pid:03X}"
+
+#: src/nightexpress/services/serial_bootloader.py
+#, python-brace-format
+msgid "Записую {count} байт ({blocks} блоків по {block_size})…"
+msgstr "Zapisywanie {count} bajtów ({blocks} bloków po {block_size})…"
+
+#: src/nightexpress/services/serial_bootloader.py
+msgid "Перевіряю записане…"
+msgstr "Weryfikacja…"
+
+#: src/nightexpress/services/serial_bootloader.py
+#, python-brace-format
+msgid "розбіжність у блоці з адреси 0x{address:08X}"
+msgstr "niezgodność w bloku pod adresem 0x{address:08X}"
+
+#: src/nightexpress/services/serial_bootloader.py
+#, python-brace-format
+msgid "Запускаю програму з 0x{address:08X} (GO)…"
+msgstr "Uruchamianie programu od 0x{address:08X} (GO)…"
+
+#: src/nightexpress/services/serial_flash_service.py
+#, python-brace-format
+msgid "Внутрішня помилка: {error}"
+msgstr "Błąd wewnętrzny: {error}"
+
+#: src/nightexpress/services/toolchain_probe.py
+#, python-brace-format
+msgid "Встановіть rust-analyzer: {command}"
+msgstr "Zainstaluj rust-analyzer: {command}"
+
+#: src/nightexpress/services/toolchain_probe.py
+#, python-brace-format
+msgid "Для прошивки через USB DFU завантажте dfu-util з {url} і поставте драйвер WinUSB (Zadig)"
+msgstr "Aby wgrywać przez USB DFU, pobierz dfu-util z {url} i zainstaluj sterownik WinUSB (Zadig)"
+
+#: src/nightexpress/services/toolchain_probe.py
+#, python-brace-format
+msgid "Для прошивки через USB DFU встановіть dfu-util: {command}"
+msgstr "Aby wgrywać przez USB DFU, zainstaluj dfu-util: {command}"
+
+#: src/nightexpress/services/toolchain_probe.py
+#, python-brace-format
+msgid "Для ST-Link встановіть probe-rs: {command} і додайте правила udev ({url})"
+msgstr "Dla ST-Linka zainstaluj probe-rs: {command} i dodaj reguły udev ({url})"
+
+#: src/nightexpress/services/toolchain_probe.py
+#, python-brace-format
+msgid "Для ST-Link встановіть probe-rs: {command}"
+msgstr "Dla ST-Linka zainstaluj probe-rs: {command}"
+
+#: src/nightexpress/services/toolchain_probe.py
+#, python-brace-format
+msgid "Встановіть Rust: завантажте rustup-init.exe з {url}"
+msgstr "Zainstaluj Rusta: pobierz rustup-init.exe z {url}"
+
+#: src/nightexpress/services/toolchain_probe.py
+#, python-brace-format
+msgid "Встановіть Rust: {command}"
+msgstr "Zainstaluj Rusta: {command}"
+
+#: src/nightexpress/services/toolchain_probe.py
+#, python-brace-format
+msgid "{name} знайдено, але він не працює: {detail}"
+msgstr "Znaleziono {name}, ale nie działa: {detail}"
+
+#: src/nightexpress/services/toolchain_probe.py
+#, python-brace-format
+msgid "{message}. Спробуйте: {command}"
+msgstr "{message}. Spróbuj: {command}"
+
+#: src/nightexpress/views/board_picker.py
+#, python-brace-format
+msgid "SPI-флеш {value}"
+msgstr "Flash SPI {value}"
+
+#: src/nightexpress/views/board_picker.py
+#, python-brace-format
+msgid "QSPI-флеш {value}"
+msgstr "Flash QSPI {value}"
+
+#: src/nightexpress/views/board_picker.py
+#, python-brace-format
+msgid "Зовнішній флеш {value}"
+msgstr "Zewnętrzna pamięć flash {value}"
+
+#: src/nightexpress/views/board_picker.py
+#, python-brace-format
+msgid "SDRAM {value}"
+msgstr "SDRAM {value}"
+
+#: src/nightexpress/views/board_picker.py
+#, python-brace-format
+msgid "Дисплей {value}"
+msgstr "Wyświetlacz {value}"
+
+#: src/nightexpress/views/board_picker.py
+msgid "Слот microSD"
+msgstr "Gniazdo microSD"
+
+#: src/nightexpress/views/board_picker.py
+#, python-brace-format
+msgid "USB: {value}"
+msgstr "USB: {value}"
+
+#: src/nightexpress/views/board_picker.py
+#, python-brace-format
+msgid "Кварц {value} МГц"
+msgstr "Kwarc {value} MHz"
+
+#: src/nightexpress/views/board_picker.py
+msgid "Вбудований ST-Link"
+msgstr "ST-Link na płytce"
+
+#: src/nightexpress/views/board_picker.py
+#, python-brace-format
+msgid "Радіо: {value}"
+msgstr "Radio: {value}"
+
+#: src/nightexpress/views/board_picker.py
+msgid "Батарейка для годинника (RTC)"
+msgstr "Bateria zegara (RTC)"
+
+#: src/nightexpress/views/board_picker.py
+msgid "Роз'єм для LCD"
+msgstr "Złącze LCD"
+
+#: src/nightexpress/views/board_picker.py
+msgid "Чип"
+msgstr "Układ"
+
+#: src/nightexpress/views/board_picker.py
+msgid "Виводи"
+msgstr "Piny"
+
+#: src/nightexpress/views/board_picker.py
+msgid "Ядро"
+msgstr "Rdzeń"
+
+#: src/nightexpress/views/board_picker.py
+#, python-brace-format
+msgid "{core}, до {mhz} МГц"
+msgstr "{core}, do {mhz} MHz"
+
+#: src/nightexpress/views/board_picker.py
+msgid "Флеш (ROM)"
+msgstr "Flash (ROM)"
+
+#: src/nightexpress/views/board_picker.py
+msgid "На платі"
+msgstr "Na płytce"
+
+#: src/nightexpress/views/board_picker.py
+msgid "Плата ще не перевірена на залізі."
+msgstr "Płytka nie została jeszcze sprawdzona na sprzęcie."
+
+#: src/nightexpress/views/board_picker.py
+msgid "Пошук: назва плати або маркування чипа (STM32F103C6T6A)"
+msgstr "Szukaj: nazwa płytki lub oznaczenie układu (STM32F103C6T6A)"
+
+#: src/nightexpress/views/board_picker.py
+msgid "Плату не знайдено. Перевірте маркування на чипі."
+msgstr "Nie znaleziono płytki. Sprawdź oznaczenie na układzie."
+
+#: src/nightexpress/views/bottom_panel_view.py src/nightexpress/views/menu_spec.py
+msgid "Проблеми"
+msgstr "Problemy"
+
+#: src/nightexpress/views/bottom_panel_view.py src/nightexpress/views/menu_spec.py
+msgid "Збірка"
+msgstr "Kompilacja"
+
+#: src/nightexpress/views/bottom_panel_view.py src/nightexpress/views/menu_spec.py
+msgid "Прошивання"
+msgstr "Wgrywanie"
+
+#: src/nightexpress/views/bottom_panel_view.py src/nightexpress/views/menu_spec.py
+msgid "Налагодження"
+msgstr "Debugowanie"
+
+#: src/nightexpress/views/bottom_panel_view.py src/nightexpress/views/main_window.py
+#: src/nightexpress/views/menu_spec.py src/nightexpress/views/settings_panel.py
+msgid "Термінал"
+msgstr "Terminal"
+
+#: src/nightexpress/views/bottom_panel_view.py
+msgid "Журнал скопійовано"
+msgstr "Log skopiowany"
+
+#: src/nightexpress/views/bottom_panel_view.py
+#, python-brace-format
+msgid "Проблеми ({count})"
+msgstr "Problemy ({count})"
+
+#: src/nightexpress/views/dialogs/about_dialog.py
+msgid "Проста IDE для зручної роботи з Rust на STM32."
+msgstr "Proste IDE do wygodnej pracy z Rustem na STM32."
+
+#: src/nightexpress/views/dialogs/about_dialog.py
+msgid "© 2026 Vadym Voloshchuk. Поширюється за ліцензією MIT."
+msgstr "© 2026 Vadym Voloshchuk. Rozpowszechniane na licencji MIT."
+
+#: src/nightexpress/views/dialogs/about_dialog.py
+msgid ""
+"Код, який NightExpress створює з шаблонів для ваших проєктів, поширюється за ліцензією 0BSD: "
+"використовуйте його у своїх проєктах за будь-якою ліцензією, не зберігаючи наш копірайт."
+msgstr ""
+"Kod, który NightExpress generuje z szablonów dla Twoich projektów, jest na licencji 0BSD: używaj "
+"go we własnych projektach na dowolnej licencji, bez zachowywania naszej informacji o prawach "
+"autorskich."
+
+#: src/nightexpress/views/dialogs/about_dialog.py
+msgid ""
+"Повні тексти ліцензій — у файлах LICENSE і THIRD-PARTY-NOTICES.md та поруч із вбудованими "
+"компонентами."
+msgstr ""
+"Pełne teksty licencji są w plikach LICENSE i THIRD-PARTY-NOTICES.md oraz obok dołączonych "
+"komponentów."
+
+#: src/nightexpress/views/dialogs/about_dialog.py
+msgid "Входять до складу програми"
+msgstr "Dołączone do aplikacji"
+
+#: src/nightexpress/views/dialogs/about_dialog.py
+msgid "The Qt Company Ltd. та інші; Qt WebEngine містить Chromium"
+msgstr "The Qt Company Ltd. i inni; Qt WebEngine zawiera Chromium"
+
+#: src/nightexpress/views/dialogs/about_dialog.py
+msgid "Lucide (іконки)"
+msgstr "Lucide (ikony)"
+
+#: src/nightexpress/views/dialogs/about_dialog.py
+msgid "Lucide Icons and Contributors; Cole Bemis (Feather, частина іконок — MIT)"
+msgstr "Lucide Icons and Contributors; Cole Bemis (Feather, część ikon — MIT)"
+
+#: src/nightexpress/views/dialogs/about_dialog.py
+msgid "Логотип Rust із Simple Icons"
+msgstr "Logo Rusta z Simple Icons"
+
+#: src/nightexpress/views/dialogs/about_dialog.py
+msgid "торговельна марка Rust Foundation"
+msgstr "znak towarowy Rust Foundation"
+
+#: src/nightexpress/views/dialogs/about_dialog.py
+msgid "суспільне надбання"
+msgstr "domena publiczna"
+
+#: src/nightexpress/views/dialogs/about_dialog.py
+msgid "pywinpty (лише Windows)"
+msgstr "pywinpty (tylko Windows)"
+
+#: src/nightexpress/views/dialogs/about_dialog.py
+msgid "Викликаються окремо, до складу не входять"
+msgstr "Uruchamiane osobno, niedołączone"
+
+#: src/nightexpress/views/dialogs/about_dialog.py
+msgid "embassy-stm32, cortex-m та інші крейти"
+msgstr "embassy-stm32, cortex-m i inne crate’y"
+
+#: src/nightexpress/views/dialogs/about_dialog.py
+msgid "автори крейтів, які завантажує Cargo для ваших проєктів"
+msgstr "autorzy crate’ów, które Cargo pobiera dla Twoich projektów"
+
+#: src/nightexpress/views/dialogs/about_dialog.py
+msgid ""
+"Qt використовується як окрема бібліотека з динамічним підключенням, без змін, за умовами "
+"LGPL-3.0. Вихідний код Qt: <a href=\"https://code.qt.io\">code.qt.io</a>, текст ліцензії: <a "
+"href=\"https://www.gnu.org/licenses/lgpl-3.0.html\">gnu.org/licenses/lgpl-3.0</a>."
+msgstr ""
+"Qt jest używane jako osobna, dynamicznie linkowana biblioteka, bez modyfikacji, na warunkach "
+"LGPL-3.0. Kod źródłowy Qt: <a href=\"https://code.qt.io\">code.qt.io</a>, tekst licencji: <a "
+"href=\"https://www.gnu.org/licenses/lgpl-3.0.html\">gnu.org/licenses/lgpl-3.0</a>."
+
+#: src/nightexpress/views/dialogs/about_dialog.py
+msgid ""
+"NightExpress — незалежний проєкт. Він не пов'язаний зі STMicroelectronics, Rust Foundation, "
+"Microsoft чи The Qt Company і не схвалений ними. STM32 і ST-LINK — торговельні марки "
+"STMicroelectronics; Rust, Cargo і логотип Rust — торговельні марки Rust Foundation; Qt — "
+"торговельна марка The Qt Company Ltd. Інші назви належать їхнім власникам."
+msgstr ""
+"NightExpress to niezależny projekt. Nie jest powiązany ze STMicroelectronics, Rust Foundation, "
+"Microsoft ani The Qt Company ani przez nie popierany. STM32 i ST-LINK są znakami towarowymi "
+"STMicroelectronics; Rust, Cargo i logo Rusta są znakami towarowymi Rust Foundation; Qt jest "
+"znakiem towarowym The Qt Company Ltd. Pozostałe nazwy należą do ich właścicieli."
+
+#: src/nightexpress/views/dialogs/about_dialog.py
+#, python-brace-format
+msgid "Версія {version}"
+msgstr "Wersja {version}"
+
+#: src/nightexpress/views/dialogs/about_dialog.py
+msgid "Ліцензії й торговельні марки"
+msgstr "Licencje i znaki towarowe"
+
+#: src/nightexpress/views/dialogs/board_chooser.py
+msgid "Виберіть плату"
+msgstr "Wybierz płytkę"
+
+#: src/nightexpress/views/dialogs/board_chooser.py
+msgid "Вибрати"
+msgstr "Wybierz"
+
+#: src/nightexpress/views/dialogs/boot_mode_dialog.py
+msgid "Режим бутлоадера"
+msgstr "Tryb bootloadera"
+
+#: src/nightexpress/views/dialogs/boot_mode_dialog.py
+msgid "Переведіть плату в режим бутлоадера"
+msgstr "Wprowadź płytkę w tryb bootloadera"
+
+#: src/nightexpress/views/dialogs/boot_mode_dialog.py
+#, python-brace-format
+msgid "Прошивка піде через порт: {port}"
+msgstr "Firmware zostanie przesłany przez port: {port}"
+
+#: src/nightexpress/views/dialogs/boot_mode_dialog.py
+msgid "Поставте перемичку <b>BOOT0 = 1</b> (BOOT1 = 0)."
+msgstr "Ustaw zworkę <b>BOOT0 = 1</b> (BOOT1 = 0)."
+
+#: src/nightexpress/views/dialogs/boot_mode_dialog.py
+msgid "Натисніть кнопку <b>Reset</b> на платі."
+msgstr "Naciśnij przycisk <b>Reset</b> na płytce."
+
+#: src/nightexpress/views/dialogs/boot_mode_dialog.py
+msgid "Натисніть «Прошити»."
+msgstr "Naciśnij „Wgraj”."
+
+#: src/nightexpress/views/dialogs/boot_mode_dialog.py
+#, python-brace-format
+msgid ""
+"Підключення: TX адаптера → {rx_pin}, RX адаптера → {tx_pin}, спільний GND, логіка 3.3 V. Після "
+"прошивки поверніть BOOT0 = 0 і натисніть Reset — тоді запуститься програма."
+msgstr ""
+"Połączenia: TX adaptera → {rx_pin}, RX adaptera → {tx_pin}, wspólna masa GND, logika 3,3 V. Po "
+"wgraniu ustaw z powrotem BOOT0 = 0 i naciśnij Reset — wtedy program się uruchomi."
+
+#: src/nightexpress/views/dialogs/boot_mode_dialog.py
+msgid "Більше не показувати цю підказку"
+msgstr "Nie pokazuj więcej tej wskazówki"
+
+#: src/nightexpress/views/dialogs/boot_mode_dialog.py
+msgid "Прошити"
+msgstr "Wgraj"
+
+#: src/nightexpress/views/dialogs/help_dialog.py
+msgid "Пошук у довідці"
+msgstr "Szukaj w pomocy"
+
+#: src/nightexpress/views/dialogs/help_dialog.py src/nightexpress/views/dialogs/quick_open.py
+#: src/nightexpress/views/dialogs/shortcuts_dialog.py
+msgid "Нічого не знайдено"
+msgstr "Nic nie znaleziono"
+
+#: src/nightexpress/views/dialogs/module_dialog.py
+msgid "Додати модуль"
+msgstr "Dodaj moduł"
+
+#: src/nightexpress/views/dialogs/module_dialog.py src/nightexpress/views/panels/target_panel.py
+msgid "Підключення"
+msgstr "Połączenie"
+
+#: src/nightexpress/views/dialogs/module_dialog.py
+msgid "Що зміниться в проєкті"
+msgstr "Co zmieni się w projekcie"
+
+#: src/nightexpress/views/dialogs/module_dialog.py
+msgid "Додати"
+msgstr "Dodaj"
+
+#: src/nightexpress/views/dialogs/module_dialog.py
+#, python-brace-format
+msgid "Новий файл: {path}"
+msgstr "Nowy plik: {path}"
+
+#: src/nightexpress/views/dialogs/module_dialog.py
+#, python-brace-format
+msgid "Зміниться: {path}"
+msgstr "Zmiany: {path}"
+
+#: src/nightexpress/views/dialogs/new_project_wizard.py
+msgid "Огляд…"
+msgstr "Przeglądaj…"
+
+#: src/nightexpress/views/dialogs/new_project_wizard.py
+msgid "Проєкт — це звичайний Cargo-проєкт у новій теці."
+msgstr "Projekt to zwykły projekt Cargo w nowym folderze."
+
+#: src/nightexpress/views/dialogs/new_project_wizard.py
+msgid "Назва й розташування"
+msgstr "Nazwa i położenie"
+
+#: src/nightexpress/views/dialogs/new_project_wizard.py
+msgid "Назва:"
+msgstr "Nazwa:"
+
+#: src/nightexpress/views/dialogs/new_project_wizard.py
+msgid "Тека:"
+msgstr "Folder:"
+
+#: src/nightexpress/views/dialogs/new_project_wizard.py
+msgid "Тека для проєктів"
+msgstr "Folder projektów"
+
+#: src/nightexpress/views/dialogs/new_project_wizard.py
+msgid "Виберіть теку."
+msgstr "Wybierz folder."
+
+#: src/nightexpress/views/dialogs/new_project_wizard.py
+#, python-brace-format
+msgid "Теку {path} не знайдено."
+msgstr "Nie znaleziono folderu {path}."
+
+#: src/nightexpress/views/dialogs/new_project_wizard.py
+#, python-brace-format
+msgid "Тека {path} недоступна."
+msgstr "Folder {path} jest niedostępny."
+
+#: src/nightexpress/views/dialogs/new_project_wizard.py
+#, python-brace-format
+msgid "Тека {path} уже існує й не порожня."
+msgstr "Folder {path} już istnieje i nie jest pusty."
+
+#: src/nightexpress/views/dialogs/new_project_wizard.py
+#, python-brace-format
+msgid "Буде створено: {path}"
+msgstr "Zostanie utworzony: {path}"
+
+#: src/nightexpress/views/dialogs/new_project_wizard.py
+msgid "Знайдіть свою плату за назвою або маркуванням на чипі."
+msgstr "Znajdź swoją płytkę po nazwie lub oznaczeniu na układzie."
+
+#: src/nightexpress/views/dialogs/new_project_wizard.py
+#: src/nightexpress/views/dialogs/settings_dialog.py src/nightexpress/views/panels/target_panel.py
+msgid "Плата"
+msgstr "Płytka"
+
+#: src/nightexpress/views/dialogs/new_project_wizard.py
+msgid "Почніть із порожнього проєкту або виберіть приклад."
+msgstr "Zacznij od pustego projektu albo wybierz przykład."
+
+#: src/nightexpress/views/dialogs/new_project_wizard.py
+msgid "Шаблон"
+msgstr "Szablon"
+
+#: src/nightexpress/views/dialogs/new_project_wizard.py
+msgid "Створити .gitignore"
+msgstr "Utwórz .gitignore"
+
+#: src/nightexpress/views/dialogs/new_project_wizard.py
+msgid "Файл для git: не додавати до репозиторію теку збірки target/ і файли *.bin"
+msgstr "Plik dla gita: folder kompilacji target/ i pliki *.bin nie trafią do repozytorium"
+
+#: src/nightexpress/views/dialogs/new_project_wizard.py
+msgid "Мінімальний Cargo-проєкт для вибраної плати зі стартовим main.rs."
+msgstr "Minimalny projekt Cargo dla wybranej płytki z początkowym main.rs."
+
+#: src/nightexpress/views/dialogs/new_project_wizard.py
+#, python-brace-format
+msgid "Буде створено в {folder}:"
+msgstr "Zostanie utworzone w {folder}:"
+
+#: src/nightexpress/views/dialogs/new_project_wizard.py
+msgid "Створити"
+msgstr "Utwórz"
+
+#: src/nightexpress/views/dialogs/new_project_wizard.py
+msgid "Назад"
+msgstr "Wstecz"
+
+#: src/nightexpress/views/dialogs/project_search_dialog.py
+msgid "Пошук у проєкті"
+msgstr "Szukaj w projekcie"
+
+#: src/nightexpress/views/dialogs/project_search_dialog.py
+msgid "Текст для пошуку…"
+msgstr "Szukany tekst…"
+
+#: src/nightexpress/views/dialogs/project_search_dialog.py
+msgid "Замінити на…"
+msgstr "Zamień na…"
+
+#: src/nightexpress/views/dialogs/project_search_dialog.py
+msgid "Враховувати регістр"
+msgstr "Uwzględniaj wielkość liter"
+
+#: src/nightexpress/views/dialogs/project_search_dialog.py
+msgid "Лише цілі слова"
+msgstr "Tylko całe słowa"
+
+#: src/nightexpress/views/dialogs/project_search_dialog.py
+msgid "Шукати у файлах: *.rs, *.toml"
+msgstr "Uwzględnij pliki: *.rs, *.toml"
+
+#: src/nightexpress/views/dialogs/project_search_dialog.py
+msgid "Виключити: Cargo.lock, generated/*"
+msgstr "Wyklucz: Cargo.lock, generated/*"
+
+#: src/nightexpress/views/dialogs/project_search_dialog.py
+msgid "Пошук враховує незбережені вкладки. Теки збірки й службові теки пропускаються."
+msgstr "Wyszukiwanie obejmuje niezapisane karty. Foldery kompilacji i systemowe są pomijane."
+
+#: src/nightexpress/views/dialogs/project_search_dialog.py
+msgid "Замінити збіг"
+msgstr "Zamień wystąpienie"
+
+#: src/nightexpress/views/dialogs/project_search_dialog.py
+#, python-brace-format
+msgid "Збігів: {matches}; файлів: {files}; пропущено: {skipped}."
+msgstr "Wystąpienia: {matches}; pliki: {files}; pominięte: {skipped}."
+
+#: src/nightexpress/views/dialogs/project_search_dialog.py
+msgid "Досягнуто ліміт пошуку. Звузьте запит перед заміною всіх збігів."
+msgstr "Osiągnięto limit wyszukiwania. Zawęź wyszukiwanie, zanim zamienisz wszystkie wystąpienia."
+
+#: src/nightexpress/views/dialogs/quick_open.py
+msgid "Назва файлу…"
+msgstr "Nazwa pliku…"
+
+#: src/nightexpress/views/dialogs/settings_dialog.py
+msgid "Ціль компіляції"
+msgstr "Target kompilacji"
+
+#: src/nightexpress/views/dialogs/settings_dialog.py
+msgid "Застосунок"
+msgstr "Aplikacja"
+
+#: src/nightexpress/views/dialogs/settings_dialog.py
+msgid "Готово"
+msgstr "Gotowe"
+
+#: src/nightexpress/views/dialogs/shortcuts_dialog.py
+msgid "Пошук команди або клавіші"
+msgstr "Szukaj polecenia lub klawisza"
+
+#: src/nightexpress/views/dialogs/toolchain_dialog.py
+msgid "Встановлює Rust і компоненти для STM32 (target, llvm-tools)."
+msgstr "Instaluje Rusta i komponenty dla STM32 (target, llvm-tools)."
+
+#: src/nightexpress/views/dialogs/toolchain_dialog.py
+msgid "Збирає проєкт — без нього не працює «Зібрати»."
+msgstr "Kompiluje projekt — bez niego „Kompiluj” nie działa."
+
+#: src/nightexpress/views/dialogs/toolchain_dialog.py
+msgid "Компілятор Rust."
+msgstr "Kompilator Rusta."
+
+#: src/nightexpress/views/dialogs/toolchain_dialog.py
+msgid "Прошивання через ST-Link. Для прошивання через USB-TTL не потрібен."
+msgstr "Wgrywanie przez ST-Link. Niepotrzebne przy wgrywaniu przez USB-TTL."
+
+#: src/nightexpress/views/dialogs/toolchain_dialog.py
+msgid "Необов'язково: прошивання через USB плати (DFU), напр. Black Pill."
+msgstr "Opcjonalnie: wgrywanie przez USB płytki (DFU), np. Black Pill."
+
+#: src/nightexpress/views/dialogs/toolchain_dialog.py
+msgid "Необов'язково: підказки в редакторі (з'являться після MVP)."
+msgstr "Opcjonalnie: podpowiedzi w edytorze (pojawią się po MVP)."
+
+#: src/nightexpress/views/dialogs/toolchain_dialog.py
+msgid "не встановлено"
+msgstr "niezainstalowane"
+
+#: src/nightexpress/views/dialogs/toolchain_dialog.py
+msgid "Інструкція  ↗"
+msgstr "Instrukcja  ↗"
+
+#: src/nightexpress/views/dialogs/toolchain_dialog.py
+#, python-brace-format
+msgid "Встановиться разом із {tool} — команда вище."
+msgstr "Instalowane razem z {tool} — polecenie powyżej."
+
+#: src/nightexpress/views/dialogs/toolchain_dialog.py
+msgid "Інструменти Rust"
+msgstr "Narzędzia Rusta"
+
+#: src/nightexpress/views/dialogs/toolchain_dialog.py
+msgid "Перевіряю інструменти…"
+msgstr "Sprawdzanie narzędzi…"
+
+#: src/nightexpress/views/dialogs/toolchain_dialog.py
+msgid "Це займає кілька секунд."
+msgstr "To potrwa kilka sekund."
+
+#: src/nightexpress/views/dialogs/toolchain_dialog.py
+#, python-brace-format
+msgid ""
+"Без {tools} проєкт не збереться. Скопіюйте команду, виконайте її в терміналі й натисніть "
+"«Перевірити знову»."
+msgstr ""
+"Projekt nie skompiluje się bez {tools}. Skopiuj polecenie, uruchom je w terminalu i naciśnij "
+"„Sprawdź ponownie”."
+
+#: src/nightexpress/views/dialogs/toolchain_dialog.py
+#, python-brace-format
+msgid "Можна збирати й прошивати. Необов'язкові: {tools}."
+msgstr "Możesz kompilować i wgrywać. Opcjonalnie: {tools}."
+
+#: src/nightexpress/views/dialogs/toolchain_dialog.py
+msgid "Усі інструменти на місці."
+msgstr "Wszystkie narzędzia są na miejscu."
+
+#: src/nightexpress/views/editor/editor_tabs.py
+msgid "Відкрити файл"
+msgstr "Otwórz plik"
+
+#: src/nightexpress/views/editor/editor_tabs.py
+msgid "Закрити файл"
+msgstr "Zamknij plik"
+
+#: src/nightexpress/views/editor/editor_tabs.py
+msgid "Є незбережені зміни"
+msgstr "Są niezapisane zmiany"
+
+#: src/nightexpress/views/editor/editor_tabs.py
+#, python-brace-format
+msgid "Закрити ({shortcut})"
+msgstr "Zamknij ({shortcut})"
+
+#: src/nightexpress/views/editor/editor_tabs.py
+msgid "Форматований Markdown"
+msgstr "Podgląd Markdown"
+
+#: src/nightexpress/views/editor/editor_tabs.py
+msgid "Закрити інші"
+msgstr "Zamknij pozostałe"
+
+#: src/nightexpress/views/editor/editor_tabs.py
+msgid "Закрити всі"
+msgstr "Zamknij wszystkie"
+
+#: src/nightexpress/views/editor/editor_tabs.py
+msgid "Показати в дереві"
+msgstr "Pokaż w drzewie"
+
+#: src/nightexpress/views/editor/monaco_editor.py
+#, python-brace-format
+msgid "Редактор не встановлено: виконайте {command}."
+msgstr "Edytor nie jest zainstalowany: uruchom {command}."
+
+#: src/nightexpress/views/file_tree_view.py src/nightexpress/views/menu_spec.py
+msgid "Новий файл…"
+msgstr "Nowy plik…"
+
+#: src/nightexpress/views/file_tree_view.py
+msgid "Нова тека…"
+msgstr "Nowy folder…"
+
+#: src/nightexpress/views/file_tree_view.py
+msgid "Перейменувати"
+msgstr "Zmień nazwę"
+
+#: src/nightexpress/views/editor/editor_tabs.py src/nightexpress/views/file_tree_view.py
+msgid "Скопіювати шлях"
+msgstr "Kopiuj ścieżkę"
+
+#: src/nightexpress/views/file_tree_view.py
+msgid "Скопіювати відносний шлях"
+msgstr "Kopiuj ścieżkę względną"
+
+#: src/nightexpress/views/formatting.py
+msgid "Показати у Finder"
+msgstr "Pokaż w Finderze"
+
+#: src/nightexpress/views/formatting.py
+msgid "Показати у Провіднику"
+msgstr "Pokaż w Eksploratorze"
+
+#: src/nightexpress/views/formatting.py
+msgid "Показати у файловому менеджері"
+msgstr "Pokaż w menedżerze plików"
+
+#. a share in per cent; {value} is a number or "<1". Ukrainian puts a space before %.
+#: src/nightexpress/views/formatting.py
+#, python-brace-format
+msgid "{value} %"
+msgstr "{value}%"
+
+#: src/nightexpress/views/formatting.py
+#, python-brace-format
+msgid "{count} байт"
+msgid_plural "{count} байтів"
+msgstr[0] "{count} bajt"
+msgstr[1] "{count} bajty"
+msgstr[2] "{count} bajtów"
+
+#: src/nightexpress/views/formatting.py
+#, python-brace-format
+msgid "Програма займає {used} ({percent}%) flash. Максимум — {total}."
+msgstr "Program zajmuje {used} ({percent}%) pamięci flash. Maksimum to {total}."
+
+#: src/nightexpress/views/formatting.py
+#, python-brace-format
+msgid "Змінні займають {used} ({percent}%) RAM, для стека лишається {free}."
+msgstr "Zmienne zajmują {used} ({percent}%) RAM, zostawiając {free} na stos."
+
+#: src/nightexpress/views/formatting.py
+msgid "відкрито сьогодні"
+msgstr "otwarto dziś"
+
+#: src/nightexpress/views/formatting.py
+msgid "учора"
+msgstr "wczoraj"
+
+#. a Qt date format: d is the day, MMMM the name of the month.
+#: src/nightexpress/views/formatting.py
+msgid "d MMMM"
+msgstr "d MMMM"
+
+#. a Qt date format: d is the day, MMMM the name of the month, yyyy the year.
+#: src/nightexpress/views/formatting.py
+msgid "d MMMM yyyy"
+msgstr "d MMMM yyyy"
+
+#: src/nightexpress/views/header_bar.py
+#, python-brace-format
+msgid "{app} — Початковий екран"
+msgstr "{app} — Witaj"
+
+#: src/nightexpress/views/header_bar.py src/nightexpress/views/menu_spec.py
+msgid "Початковий екран"
+msgstr "Witaj"
+
+#: src/nightexpress/views/dialogs/project_search_dialog.py src/nightexpress/views/main_window.py
+msgid "Знайти"
+msgstr "Znajdź"
+
+#: src/nightexpress/views/main_window.py
+msgid "Замінити"
+msgstr "Zamień"
+
+#: src/nightexpress/views/main_window.py
+msgid "Перейти до рядка"
+msgstr "Przejdź do wiersza"
+
+#: src/nightexpress/views/main_window.py src/nightexpress/views/menu_spec.py
+msgid "Закоментувати рядок"
+msgstr "Zakomentuj wiersz"
+
+#: src/nightexpress/views/main_window.py
+msgid "Наступне таке саме слово"
+msgstr "Następne wystąpienie słowa"
+
+#: src/nightexpress/views/main_window.py
+msgid "Перемістити рядок вгору / вниз"
+msgstr "Przesuń wiersz w górę / w dół"
+
+#: src/nightexpress/views/main_window.py
+msgid "Палітра команд"
+msgstr "Paleta poleceń"
+
+#: src/nightexpress/views/main_window.py
+msgid "Перервати команду"
+msgstr "Przerwij polecenie"
+
+#: src/nightexpress/views/main_window.py
+msgid "Копіювати виділене"
+msgstr "Kopiuj zaznaczenie"
+
+#: src/nightexpress/views/main_window.py src/nightexpress/views/menu_spec.py
+msgid "Вставити"
+msgstr "Wklej"
+
+#: src/nightexpress/views/main_window.py src/nightexpress/views/panels/log_toolbar.py
+#: src/nightexpress/views/panels/uart_panel.py
+msgid "Очистити"
+msgstr "Wyczyść"
+
+#: src/nightexpress/views/dialogs/settings_dialog.py src/nightexpress/views/main_window.py
+#: src/nightexpress/views/toolbar_view.py
+msgid "Проєкт"
+msgstr "Projekt"
+
+#: src/nightexpress/views/main_window.py src/nightexpress/views/welcome_view.py
+msgid "Відкрити проєкт"
+msgstr "Otwórz projekt"
+
+#: src/nightexpress/views/main_window.py
+msgid "Ще"
+msgstr "Więcej"
+
+#: src/nightexpress/views/main_window.py
+msgid "Показати службові файли"
+msgstr "Pokaż ukryte pliki"
+
+#: src/nightexpress/views/main_window.py
+msgid "Показати теку збірки (target)"
+msgstr "Pokaż folder kompilacji (target)"
+
+#: src/nightexpress/views/main_window.py
+msgid "Результати збірки Cargo: файли .elf, .bin та проміжні"
+msgstr "Wyniki kompilacji Cargo: pliki .elf, .bin i pośrednie"
+
+#: src/nightexpress/views/main_window.py
+msgid "Згорнути все"
+msgstr "Zwiń wszystko"
+
+#: src/nightexpress/views/main_window.py
+#, python-brace-format
+msgid "Скопійовано: {text}"
+msgstr "Skopiowano: {text}"
+
+#: src/nightexpress/views/main_window.py
+msgid "Ціль"
+msgstr "Cel"
+
+#: src/nightexpress/views/main_window.py
+msgid "Скопійовано"
+msgstr "Skopiowano"
+
+#: src/nightexpress/views/main_window.py
+msgid "Продовжити"
+msgstr "Kontynuuj"
+
+#: src/nightexpress/views/main_window.py src/nightexpress/views/menu_spec.py
+msgid "Почати налагодження"
+msgstr "Rozpocznij debugowanie"
+
+#: src/nightexpress/views/main_window.py
+#, python-brace-format
+msgid "Пакет workspace: {name}…"
+msgstr "Pakiet workspace: {name}…"
+
+#: src/nightexpress/views/main_window.py
+msgid "Виберіть пакет для збірки й прошивання:"
+msgstr "Wybierz pakiet do kompilacji i wgrania:"
+
+#: src/nightexpress/views/main_window.py
+#, python-brace-format
+msgid "Для плати: {board}"
+msgstr "Dla płytki: {board}"
+
+#: src/nightexpress/views/main_window.py
+msgid "Для цієї плати ще немає прикладів"
+msgstr "Dla tej płytki nie ma jeszcze przykładów"
+
+#: src/nightexpress/views/main_window.py src/nightexpress/views/panels/problems_panel.py
+msgid "Проблем немає"
+msgstr "Brak problemów"
+
+#: src/nightexpress/views/main_window.py src/nightexpress/views/settings_panel.py
+msgid "Редактор"
+msgstr "Edytor"
+
+#: src/nightexpress/views/main_window.py
+msgid "Виберіть пристрій"
+msgstr "Wybierz urządzenie"
+
+#: src/nightexpress/views/main_window.py
+msgid "Підключіть ST-Link або USB-TTL адаптер і виберіть його тут — через нього піде прошивка."
+msgstr "Podłącz ST-Link lub adapter USB-TTL i wybierz go tutaj — przez niego zostanie wgrany firmware."
+
+#: src/nightexpress/views/editor/editor_tabs.py src/nightexpress/views/main_window.py
+#: src/nightexpress/views/menu_spec.py src/nightexpress/views/toolbar_view.py
+msgid "Зібрати й прошити"
+msgstr "Kompiluj i wgraj"
+
+#: src/nightexpress/views/main_window.py
+#, python-brace-format
+msgid "Одна кнопка: збірка, прошивання й запуск програми на платі ({shortcut})."
+msgstr "Jeden przycisk: kompilacja, wgranie i uruchomienie programu na płytce ({shortcut})."
+
+#: src/nightexpress/views/main_window.py
+msgid "Вивід плати — у вкладці UART"
+msgstr "Wyjście płytki jest na karcie UART"
+
+#: src/nightexpress/views/main_window.py
+msgid "Те, що програма надсилає через UART (як приклад Serial Hello), з'являється тут."
+msgstr "Tutaj pojawi się to, co program wysyła przez UART (jak w przykładzie Serial Hello)."
+
+#: src/nightexpress/views/dialogs/board_chooser.py src/nightexpress/views/dialogs/boot_mode_dialog.py
+#: src/nightexpress/views/dialogs/module_dialog.py src/nightexpress/views/dialogs/new_project_wizard.py
+#: src/nightexpress/views/main_window.py
+msgid "Скасувати"
+msgstr "Anuluj"
+
+#: src/nightexpress/views/main_window.py
+msgid "Незбережені зміни"
+msgstr "Niezapisane zmiany"
+
+#: src/nightexpress/views/main_window.py
+msgid "Зберегти зміни перед закриттям?"
+msgstr "Zapisać zmiany przed zamknięciem?"
+
+#: src/nightexpress/views/main_window.py src/nightexpress/views/menu_spec.py
+msgid "Зберегти"
+msgstr "Zapisz"
+
+#: src/nightexpress/views/main_window.py
+msgid "Не зберігати"
+msgstr "Nie zapisuj"
+
+#: src/nightexpress/views/main_window.py
+msgid "Не вдалося відкрити системний термінал."
+msgstr "Nie udało się otworzyć terminala systemowego."
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Файл"
+msgstr "Plik"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Новий проєкт…"
+msgstr "Nowy projekt…"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Відкрити проєкт…"
+msgstr "Otwórz projekt…"
+
+#: src/nightexpress/views/menu_spec.py src/nightexpress/views/welcome_view.py
+msgid "Недавні проєкти"
+msgstr "Ostatnie projekty"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Приклади"
+msgstr "Przykłady"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Перейти до файлу…"
+msgstr "Przejdź do pliku…"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Зберегти все"
+msgstr "Zapisz wszystko"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Закрити вкладку"
+msgstr "Zamknij kartę"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Закрити проєкт"
+msgstr "Zamknij projekt"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Налаштування…"
+msgstr "Ustawienia…"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Вихід"
+msgstr "Zakończ"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Правка"
+msgstr "Edycja"
+
+#: src/nightexpress/views/menu_spec.py
+msgctxt "undo"
+msgid "Скасувати"
+msgstr "Cofnij"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Повторити"
+msgstr "Ponów"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Вирізати"
+msgstr "Wytnij"
+
+#: src/nightexpress/views/editor/markdown_preview.py src/nightexpress/views/menu_spec.py
+msgid "Копіювати"
+msgstr "Kopiuj"
+
+#: src/nightexpress/views/editor/markdown_preview.py src/nightexpress/views/menu_spec.py
+msgid "Виділити все"
+msgstr "Zaznacz wszystko"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Знайти…"
+msgstr "Znajdź…"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Замінити…"
+msgstr "Zamień…"
+
+#: src/nightexpress/views/menu_spec.py src/nightexpress/views/status_bar_view.py
+msgid "Перейти до рядка…"
+msgstr "Przejdź do wiersza…"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Палітра команд…"
+msgstr "Paleta poleceń…"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Знайти в проєкті…"
+msgstr "Znajdź w projekcie…"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Замінити в проєкті…"
+msgstr "Zamień w projekcie…"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Форматувати документ"
+msgstr "Formatuj dokument"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Перегляд"
+msgstr "Widok"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Перейти до дерева файлів"
+msgstr "Przejdź do drzewa plików"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Панель «Проєкт»"
+msgstr "Panel „Projekt”"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Панель «Ціль»"
+msgstr "Panel „Cel”"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Нижня панель"
+msgstr "Dolny panel"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Наступна вкладка"
+msgstr "Następna karta"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Попередня вкладка"
+msgstr "Poprzednia karta"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Наступна проблема"
+msgstr "Następny problem"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Попередня проблема"
+msgstr "Poprzedni problem"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Збільшити шрифт"
+msgstr "Zwiększ czcionkę"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Зменшити шрифт"
+msgstr "Zmniejsz czcionkę"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Звичайний розмір шрифту"
+msgstr "Domyślny rozmiar czcionki"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Пакет workspace…"
+msgstr "Pakiet workspace…"
+
+#: src/nightexpress/views/editor/editor_tabs.py src/nightexpress/views/menu_spec.py
+#: src/nightexpress/views/toolbar_view.py
+msgid "Зібрати"
+msgstr "Kompiluj"
+
+#: src/nightexpress/views/dialogs/project_search_dialog.py src/nightexpress/views/menu_spec.py
+#: src/nightexpress/views/toolbar_view.py
+msgid "Зупинити"
+msgstr "Zatrzymaj"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Очистити збірку"
+msgstr "Wyczyść kompilację"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Змінити плату…"
+msgstr "Zmień płytkę…"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Додати модуль…"
+msgstr "Dodaj moduł…"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Відкрити теку проєкту"
+msgstr "Otwórz folder projektu"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Відкрити в системному терміналі"
+msgstr "Otwórz w terminalu systemowym"
+
+#: src/nightexpress/views/menu_spec.py src/nightexpress/views/panels/uart_panel.py
+msgid "Пауза"
+msgstr "Wstrzymaj"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Крок через рядок"
+msgstr "Krok nad"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Крок у функцію"
+msgstr "Krok do wnętrza"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Крок назовні"
+msgstr "Krok na zewnątrz"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Перезапустити"
+msgstr "Uruchom ponownie"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Зупинити налагодження"
+msgstr "Zatrzymaj debugowanie"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Поставити або зняти точку зупинки"
+msgstr "Ustaw lub usuń punkt przerwania"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Прибрати всі точки зупинки"
+msgstr "Usuń wszystkie punkty przerwania"
+
+#: src/nightexpress/views/editor/editor_tabs.py src/nightexpress/views/menu_spec.py
+msgid "Монітор UART"
+msgstr "Monitor UART"
+
+#: src/nightexpress/views/dialogs/help_dialog.py src/nightexpress/views/menu_spec.py
+msgid "Довідка"
+msgstr "Pomoc"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Статті довідки…"
+msgstr "Artykuły pomocy…"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Як підключити USB-TTL"
+msgstr "Jak podłączyć adapter USB-TTL"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Як прошити через USB (DFU)"
+msgstr "Jak wgrać przez USB (DFU)"
+
+#: src/nightexpress/views/dialogs/shortcuts_dialog.py src/nightexpress/views/menu_spec.py
+msgid "Гарячі клавіші"
+msgstr "Skróty klawiszowe"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Перевірити інструменти Rust…"
+msgstr "Sprawdź narzędzia Rusta…"
+
+#: src/nightexpress/views/dialogs/about_dialog.py src/nightexpress/views/menu_spec.py
+msgid "Про програму"
+msgstr "O programie"
+
+#: src/nightexpress/views/panels/debug_panel.py
+msgid ""
+"Поставте точку зупинки кліком біля номера рядка й натисніть F5 — програма зупиниться на ній, а "
+"тут з'являться стек викликів і змінні."
+msgstr ""
+"Ustaw punkt przerwania kliknięciem obok numeru wiersza i naciśnij F5: program się tam zatrzyma, a"
+" tutaj pojawią się stos wywołań i zmienne."
+
+#: src/nightexpress/views/panels/debug_panel.py
+msgid "Програма виконується. Пауза — F6."
+msgstr "Program działa. Wstrzymanie: F6."
+
+#: src/nightexpress/views/panels/debug_panel.py
+msgid "Назва"
+msgstr "Nazwa"
+
+#: src/nightexpress/views/panels/debug_panel.py
+msgid "Значення"
+msgstr "Wartość"
+
+#: src/nightexpress/views/panels/debug_panel.py
+msgid "Тип"
+msgstr "Typ"
+
+#: src/nightexpress/views/panels/log_toolbar.py
+msgid "Пошук у журналі"
+msgstr "Szukaj w logu"
+
+#: src/nightexpress/views/panels/log_toolbar.py
+msgid "Попередній збіг (Shift+Enter)"
+msgstr "Poprzednie wystąpienie (Shift+Enter)"
+
+#: src/nightexpress/views/panels/log_toolbar.py
+msgid "Наступний збіг (Enter)"
+msgstr "Następne wystąpienie (Enter)"
+
+#: src/nightexpress/views/panels/log_toolbar.py
+msgid "Переносити довгі рядки"
+msgstr "Zawijaj długie wiersze"
+
+#: src/nightexpress/views/panels/log_toolbar.py
+msgid "Скопіювати все"
+msgstr "Kopiuj wszystko"
+
+#: src/nightexpress/views/panels/log_toolbar.py
+msgctxt "search"
+msgid "немає"
+msgstr "brak"
+
+#: src/nightexpress/views/panels/output_panel.py
+msgid "Відкрити в редакторі"
+msgstr "Otwórz w edytorze"
+
+#: src/nightexpress/views/panels/problems_panel.py
+msgid "Помилки й попередження компілятора з'являться тут після збірки."
+msgstr "Tutaj po kompilacji pojawią się błędy i ostrzeżenia kompilatora."
+
+#: src/nightexpress/views/panels/rtt_panel.py
+msgid "Не підключено. Прошийте через ST-Link проєкт із defmt (приклад «RTT Hello») — вивід з'явиться тут."
+msgstr ""
+"Nie połączono. Wgraj przez ST-Link projekt z defmt (przykład „RTT Hello”), a jego wyjście pojawi "
+"się tutaj."
+
+#: src/nightexpress/views/panels/rtt_panel.py src/nightexpress/views/panels/uart_panel.py
+msgid "Відключити"
+msgstr "Rozłącz"
+
+#: src/nightexpress/views/panels/rtt_panel.py src/nightexpress/views/panels/uart_panel.py
+msgid "Підключити"
+msgstr "Połącz"
+
+#: src/nightexpress/views/panels/target_panel.py
+msgid "З'явиться після збірки"
+msgstr "Pojawi się po kompilacji"
+
+#: src/nightexpress/views/panels/target_panel.py
+msgid "USB-TTL (UART-бутлоадер)"
+msgstr "USB-TTL (bootloader UART)"
+
+#: src/nightexpress/views/panels/target_panel.py
+msgid "USB плати (DFU)"
+msgstr "USB płytki (DFU)"
+
+#: src/nightexpress/views/panels/target_panel.py
+#, python-brace-format
+msgid "{used} / {total} байт ({percent})"
+msgstr "{used} / {total} bajtów ({percent})"
+
+#: src/nightexpress/views/panels/target_panel.py
+msgid "Ядро:"
+msgstr "Rdzeń:"
+
+#: src/nightexpress/views/panels/target_panel.py
+msgid "Flash:"
+msgstr "Flash:"
+
+#: src/nightexpress/views/panels/target_panel.py
+msgid "RAM:"
+msgstr "RAM:"
+
+#: src/nightexpress/views/panels/target_panel.py
+msgid "Пробник:"
+msgstr "Programator:"
+
+#: src/nightexpress/views/panels/target_panel.py
+msgid "Ціль (target):"
+msgstr "Target:"
+
+#: src/nightexpress/views/panels/target_panel.py
+msgid "Докладніше  ›"
+msgstr "Szczegóły  ›"
+
+#: src/nightexpress/views/panels/target_panel.py
+msgid "Світлодіод:"
+msgstr "LED:"
+
+#: src/nightexpress/views/panels/target_panel.py
+msgid "Кнопка:"
+msgstr "Przycisk:"
+
+#: src/nightexpress/views/panels/target_panel.py
+msgid "UART:"
+msgstr "UART:"
+
+#: src/nightexpress/views/panels/target_panel.py
+msgid "Остання прошивка"
+msgstr "Ostatnie wgrywanie"
+
+#: src/nightexpress/views/panels/target_panel.py
+msgid "Пам'ять"
+msgstr "Pamięć"
+
+#: src/nightexpress/views/panels/target_panel.py
+msgid "не вибрано"
+msgstr "nie wybrano"
+
+#: src/nightexpress/views/panels/target_panel.py
+msgid "немає"
+msgstr "brak"
+
+#: src/nightexpress/views/panels/target_panel.py
+#, python-brace-format
+msgid "{pin} · світить при низькому рівні"
+msgstr "{pin} · świeci przy stanie niskim"
+
+#: src/nightexpress/views/panels/target_panel.py
+#, python-brace-format
+msgid "{pin} · світить при високому рівні"
+msgstr "{pin} · świeci przy stanie wysokim"
+
+#: src/nightexpress/views/panels/target_panel.py
+#, python-brace-format
+msgid "{pin} · на платі"
+msgstr "{pin} · na płytce"
+
+#: src/nightexpress/views/panels/target_panel.py
+#, python-brace-format
+msgid "Клацніть, щоб скопіювати «{pin}»"
+msgstr "Kliknij, aby skopiować „{pin}”"
+
+#: src/nightexpress/views/panels/target_panel.py
+msgid "Пристрій не вибрано — показано типовий спосіб для цієї плати."
+msgstr "Nie wybrano urządzenia — pokazano zwykłą metodę dla tej płytki."
+
+#: src/nightexpress/views/panels/target_panel.py
+msgid "Перемичка BOOT0 = 0."
+msgstr "Zworka BOOT0 = 0."
+
+#: src/nightexpress/views/panels/target_panel.py
+msgid "Перед прошиванням: BOOT0 = 1 і Reset. Після — поверніть BOOT0 = 0."
+msgstr "Przed wgraniem: BOOT0 = 1 i Reset. Potem ustaw z powrotem BOOT0 = 0."
+
+#: src/nightexpress/views/panels/target_panel.py
+msgid "Перед прошиванням: затисніть BOOT0, натисніть Reset, відпустіть BOOT0."
+msgstr "Przed wgraniem: przytrzymaj BOOT0, naciśnij Reset, puść BOOT0."
+
+#: src/nightexpress/views/panels/terminal_panel.py
+#, python-brace-format
+msgid "Термінал не встановлено: виконайте {command}."
+msgstr "Terminal nie jest zainstalowany: uruchom {command}."
+
+#: src/nightexpress/views/panels/uart_panel.py
+msgid "Виберіть адаптер"
+msgstr "Wybierz adapter"
+
+#: src/nightexpress/views/panels/uart_panel.py
+msgid "Адаптерів не знайдено"
+msgstr "Nie znaleziono adapterów"
+
+#: src/nightexpress/views/panels/uart_panel.py
+msgid "Без закінчення"
+msgstr "Bez końca wiersza"
+
+#: src/nightexpress/views/panels/uart_panel.py
+msgid "UART-адаптер"
+msgstr "Adapter UART"
+
+#: src/nightexpress/views/panels/uart_panel.py
+msgid "Текст"
+msgstr "Tekst"
+
+#: src/nightexpress/views/panels/uart_panel.py
+msgid "Час"
+msgstr "Czas"
+
+#: src/nightexpress/views/panels/uart_panel.py
+msgid "Автопрокрутка"
+msgstr "Autoprzewijanie"
+
+#: src/nightexpress/views/panels/uart_panel.py
+msgid "Пауза: не показувати нові дані, доки не зняти"
+msgstr "Wstrzymaj: nie pokazuj nowych danych do wznowienia"
+
+#: src/nightexpress/views/panels/uart_panel.py
+msgid "Зберегти вивід у файл…"
+msgstr "Zapisz wyjście do pliku…"
+
+#: src/nightexpress/views/panels/uart_panel.py
+msgid "Надіслати на плату…  (↑ ↓ — попередні рядки)"
+msgstr "Wyślij do płytki…  (↑ ↓ — poprzednie wiersze)"
+
+#: src/nightexpress/views/panels/uart_panel.py
+msgid "Надіслати"
+msgstr "Wyślij"
+
+#: src/nightexpress/views/panels/uart_panel.py
+#, python-brace-format
+msgid "{baud} бод"
+msgstr "{baud} bodów"
+
+#: src/nightexpress/views/panels/uart_panel.py
+msgid "Продовжити показ"
+msgstr "Wznów"
+
+#: src/nightexpress/views/settings_panel.py
+msgid "Форматувати файли .rs під час збереження (rustfmt)"
+msgstr "Formatuj pliki .rs przy zapisie (rustfmt)"
+
+#: src/nightexpress/views/settings_panel.py
+msgid "Показувати напрямні парних дужок"
+msgstr "Pokazuj prowadnice par nawiasów"
+
+#: src/nightexpress/views/settings_panel.py
+msgid "Показувати мінікарту коду праворуч"
+msgstr "Pokazuj minimapę kodu po prawej"
+
+#: src/nightexpress/views/settings_panel.py
+msgid "Зберігати змінені файли перед збіркою"
+msgstr "Zapisuj zmienione pliki przed kompilacją"
+
+#: src/nightexpress/views/settings_panel.py
+msgid "Відкривати останній проєкт під час запуску"
+msgstr "Otwieraj ostatni projekt przy starcie"
+
+#: src/nightexpress/views/settings_panel.py
+msgid "Журнали збірки й прошивання"
+msgstr "Logi kompilacji i wgrywania"
+
+#: src/nightexpress/views/settings_panel.py
+msgid "Шрифт редактора:"
+msgstr "Czcionka edytora:"
+
+#: src/nightexpress/views/settings_panel.py
+msgid "Шрифт термінала:"
+msgstr "Czcionka terminala:"
+
+#: src/nightexpress/views/settings_panel.py
+msgid "Шрифт UART:"
+msgstr "Czcionka UART:"
+
+#: src/nightexpress/views/settings_panel.py
+msgid "Шрифт журналів збірки:"
+msgstr "Czcionka logu kompilacji:"
+
+#: src/nightexpress/views/settings_panel.py
+msgid "Один розмір для редактора, термінала, UART і журналів"
+msgstr "Jeden rozmiar dla edytora, terminala, UART i logów"
+
+#: src/nightexpress/views/settings_panel.py
+msgid "Змінити…"
+msgstr "Zmień…"
+
+#: src/nightexpress/views/settings_panel.py
+msgid "Вигляд"
+msgstr "Wygląd"
+
+#: src/nightexpress/views/settings_panel.py
+msgid "Тема:"
+msgstr "Motyw:"
+
+#: src/nightexpress/views/settings_panel.py
+msgid "Мова:"
+msgstr "Język:"
+
+#: src/nightexpress/views/settings_panel.py
+msgid "Робота з проєктом"
+msgstr "Praca z projektem"
+
+#: src/nightexpress/views/dialogs/toolchain_dialog.py src/nightexpress/views/settings_panel.py
+msgid "Інструменти"
+msgstr "Narzędzia"
+
+#: src/nightexpress/views/dialogs/toolchain_dialog.py src/nightexpress/views/settings_panel.py
+msgid "Перевірити знову"
+msgstr "Sprawdź ponownie"
+
+#: src/nightexpress/views/dialogs/settings_dialog.py src/nightexpress/views/settings_panel.py
+#: src/nightexpress/views/welcome_view.py
+msgid "Налаштування"
+msgstr "Ustawienia"
+
+#: src/nightexpress/views/settings_panel.py
+msgid "Розмір шрифту:"
+msgstr "Rozmiar czcionki:"
+
+#: src/nightexpress/views/dialogs/toolchain_dialog.py src/nightexpress/views/settings_panel.py
+msgid "не працює"
+msgstr "nie działa"
+
+#: src/nightexpress/views/dialogs/toolchain_dialog.py src/nightexpress/views/settings_panel.py
+#: src/nightexpress/views/welcome_view.py
+msgid "не знайдено"
+msgstr "nie znaleziono"
+
+#: src/nightexpress/views/status_bar_view.py
+msgid "Показати стан інструментів Rust"
+msgstr "Pokaż stan narzędzi Rusta"
+
+#: src/nightexpress/views/status_bar_view.py
+msgid "Вибрати пристрій для прошивання"
+msgstr "Wybierz urządzenie do wgrywania"
+
+#: src/nightexpress/views/status_bar_view.py
+msgid "0 помилок"
+msgstr "0 błędów"
+
+#: src/nightexpress/views/status_bar_view.py
+msgid "Показати вкладку «Проблеми»"
+msgstr "Pokaż kartę „Problemy”"
+
+#: src/nightexpress/views/status_bar_view.py
+msgid "Показати подробиці"
+msgstr "Pokaż szczegóły"
+
+#: src/nightexpress/views/status_bar_view.py
+#, python-brace-format
+msgid "Ряд {line}, Стовп {column}"
+msgstr "Wiersz {line}, kol. {column}"
+
+#: src/nightexpress/views/status_bar_view.py
+msgid "не підключено"
+msgstr "nie połączono"
+
+#: src/nightexpress/views/status_bar_view.py
+#, python-brace-format
+msgid "{count} помилка"
+msgid_plural "{count} помилок"
+msgstr[0] "{count} błąd"
+msgstr[1] "{count} błędy"
+msgstr[2] "{count} błędów"
+
+#: src/nightexpress/views/status_bar_view.py
+#, python-brace-format
+msgid "{count} попередження"
+msgid_plural "{count} попереджень"
+msgstr[0] "{count} ostrzeżenie"
+msgstr[1] "{count} ostrzeżenia"
+msgstr[2] "{count} ostrzeżeń"
+
+#: src/nightexpress/views/tips.py
+msgid "Пропустити"
+msgstr "Pomiń"
+
+#: src/nightexpress/views/dialogs/new_project_wizard.py src/nightexpress/views/tips.py
+msgid "Далі"
+msgstr "Dalej"
+
+#: src/nightexpress/views/panels/log_toolbar.py src/nightexpress/views/tips.py
+#, python-brace-format
+msgid "{current} з {total}"
+msgstr "{current} z {total}"
+
+#: src/nightexpress/views/tips.py
+msgid "Зрозуміло"
+msgstr "Rozumiem"
+
+#: src/nightexpress/views/dialogs/about_dialog.py src/nightexpress/views/dialogs/help_dialog.py
+#: src/nightexpress/views/dialogs/project_search_dialog.py
+#: src/nightexpress/views/dialogs/shortcuts_dialog.py
+#: src/nightexpress/views/dialogs/toolchain_dialog.py src/nightexpress/views/editor/editor_tabs.py
+#: src/nightexpress/views/toast.py
+msgid "Закрити"
+msgstr "Zamknij"
+
+#. {key} is the keyboard shortcut as the system writes it: ⌘B on macOS, Ctrl+B on Windows.
+#: src/nightexpress/views/toolbar_view.py
+#, python-brace-format
+msgid "Зібрати проєкт ({key})"
+msgstr "Kompiluj projekt ({key})"
+
+#. {key} is the keyboard shortcut as the system writes it: ⌘U on macOS, Ctrl+U on Windows.
+#: src/nightexpress/views/toolbar_view.py
+#, python-brace-format
+msgid "Зібрати й прошити плату ({key})"
+msgstr "Kompiluj i wgraj na płytkę ({key})"
+
+#. {key} is the keyboard shortcut as the system writes it: ⌘. on macOS, Ctrl+. on Windows.
+#: src/nightexpress/views/toolbar_view.py
+#, python-brace-format
+msgid "Зупинити поточну операцію ({key})"
+msgstr "Zatrzymaj bieżącą operację ({key})"
+
+#: src/nightexpress/views/toolbar_view.py
+msgid "Програматори"
+msgstr "Programatory"
+
+#: src/nightexpress/views/toolbar_view.py
+msgid "USB-TTL адаптери"
+msgstr "Adaptery USB-TTL"
+
+#: src/nightexpress/views/toolbar_view.py
+msgid "Плати в режимі DFU (USB)"
+msgstr "Płytki w trybie DFU (USB)"
+
+#: src/nightexpress/views/toolbar_view.py
+msgid "Плата (чип)"
+msgstr "Płytka (układ)"
+
+#: src/nightexpress/views/toolbar_view.py
+msgid "Ціль компіляції: визначається чипом"
+msgstr "Target kompilacji: zależy od układu"
+
+#: src/nightexpress/views/dialogs/settings_dialog.py src/nightexpress/views/toolbar_view.py
+msgid "Профіль збірки"
+msgstr "Profil kompilacji"
+
+#: src/nightexpress/views/toolbar_view.py
+msgid "Вибрати програматор або адаптер для прошивання"
+msgstr "Wybierz programator lub adapter do wgrywania"
+
+#: src/nightexpress/views/toolbar_view.py
+msgid "Пауза (F6)"
+msgstr "Wstrzymaj (F6)"
+
+#: src/nightexpress/views/toolbar_view.py
+msgid "Продовжити (F5)"
+msgstr "Kontynuuj (F5)"
+
+#: src/nightexpress/views/toolbar_view.py
+msgid "Крок через рядок (F10)"
+msgstr "Krok nad (F10)"
+
+#: src/nightexpress/views/toolbar_view.py
+msgid "Крок у функцію (F11)"
+msgstr "Krok do wnętrza (F11)"
+
+#. {key} is the keyboard shortcut as the system writes it: ⇧F11 on macOS.
+#: src/nightexpress/views/toolbar_view.py
+#, python-brace-format
+msgid "Крок назовні ({key})"
+msgstr "Krok na zewnątrz ({key})"
+
+#: src/nightexpress/views/toolbar_view.py
+msgid "Перезапустити налагодження"
+msgstr "Uruchom debugowanie ponownie"
+
+#. {key} is the keyboard shortcut as the system writes it: ⇧F5 on macOS.
+#: src/nightexpress/views/toolbar_view.py
+#, python-brace-format
+msgid "Зупинити налагодження ({key})"
+msgstr "Zatrzymaj debugowanie ({key})"
+
+#: src/nightexpress/views/toolbar_view.py
+msgid "Налагодити (F5): зібрати, прошити через ST-Link і зупинитися на точках зупинки"
+msgstr "Debuguj (F5): kompilacja, wgranie przez ST-Link i zatrzymanie w punktach przerwania"
+
+#: src/nightexpress/views/toolbar_view.py
+msgid "Налагодити"
+msgstr "Debuguj"
+
+#: src/nightexpress/views/toolbar_view.py src/nightexpress/views/welcome_view.py
+msgid "Відкрити…"
+msgstr "Otwórz…"
+
+#: src/nightexpress/views/toolbar_view.py
+#, python-brace-format
+msgid "{device} підключено"
+msgstr "Podłączono {device}"
+
+#: src/nightexpress/views/toolbar_view.py
+msgid "Пристроїв не знайдено"
+msgstr "Nie znaleziono urządzeń"
+
+#: src/nightexpress/views/toolbar_view.py
+msgid "Назвати пристрій…"
+msgstr "Nazwij urządzenie…"
+
+#: src/nightexpress/views/toolbar_view.py
+msgid "Від'єднати"
+msgstr "Rozłącz"
+
+#: src/nightexpress/views/welcome_view.py
+msgid "необов'язково"
+msgstr "opcjonalne"
+
+#: src/nightexpress/views/welcome_view.py
+#, python-brace-format
+msgid "Теки {path} більше немає. Клацніть правою кнопкою, щоб прибрати проєкт зі списку."
+msgstr "Folder {path} już nie istnieje. Kliknij prawym przyciskiem, aby usunąć projekt z listy."
+
+#: src/nightexpress/views/welcome_view.py
+msgid "Відкрити"
+msgstr "Otwórz"
+
+#: src/nightexpress/views/welcome_view.py
+msgid "Прибрати зі списку"
+msgstr "Usuń z listy"
+
+#: src/nightexpress/views/welcome_view.py
+#, python-brace-format
+msgid "Створити проєкт із прикладу «{title}»"
+msgstr "Utwórz projekt z przykładu „{title}”"
+
+#: src/nightexpress/views/welcome_view.py
+msgid "Перевіряю середовище…"
+msgstr "Sprawdzanie środowiska…"
+
+#: src/nightexpress/views/welcome_view.py
+msgid "Перевірити налаштування  ›"
+msgstr "Sprawdź konfigurację  ›"
+
+#: src/nightexpress/views/welcome_view.py
+msgid "Поки не потрібен: підказки в редакторі з'являться після MVP."
+msgstr "Na razie niepotrzebne: podpowiedzi w edytorze pojawią się po MVP."
+
+#: src/nightexpress/views/welcome_view.py
+msgid "не перевірено"
+msgstr "nie sprawdzono"
+
+#: src/nightexpress/views/dialogs/toolchain_dialog.py src/nightexpress/views/welcome_view.py
+msgid "Потрібне налаштування"
+msgstr "Wymagana konfiguracja"
+
+#: src/nightexpress/views/dialogs/toolchain_dialog.py src/nightexpress/views/welcome_view.py
+msgid "Середовище готове"
+msgstr "Środowisko jest gotowe"
+
+#: src/nightexpress/views/welcome_view.py
+msgid "Вітаємо у NightExpress"
+msgstr "Witaj w NightExpress"
+
+#: src/nightexpress/views/welcome_view.py
+msgid "Rust для STM32 — почніть із нового проєкту або продовжте роботу"
+msgstr "Rust dla STM32 — zacznij nowy projekt albo kontynuuj pracę"
+
+#: src/nightexpress/views/dialogs/new_project_wizard.py src/nightexpress/views/welcome_view.py
+msgid "Новий проєкт"
+msgstr "Nowy projekt"
+
+#: src/nightexpress/views/welcome_view.py
+msgid "Створити Cargo-проєкт для STM32"
+msgstr "Utwórz projekt Cargo dla STM32"
+
+#: src/nightexpress/views/welcome_view.py
+msgid "Відкрити наявну теку Cargo"
+msgstr "Otwórz istniejący folder Cargo"
+
+#: src/nightexpress/views/welcome_view.py
+msgid "Поки порожньо. Створіть перший проєкт кнопкою «Новий проєкт» вище або почніть із прикладу нижче."
+msgstr ""
+"Na razie nic tu nie ma. Utwórz pierwszy projekt przyciskiem „Nowy projekt” powyżej albo zacznij "
+"od przykładu poniżej."
+
+#: src/nightexpress/views/welcome_view.py
+msgid "Почати з прикладу"
+msgstr "Zacznij od przykładu"
+
+#: src/nightexpress/views/welcome_view.py
+msgid "Проєкти"
+msgstr "Projekty"
+
+#: src/nightexpress/views/welcome_view.py
+msgid "Проєктів поки немає — створіть перший."
+msgstr "Nie ma jeszcze projektów — utwórz pierwszy."
+
+#: src/nightexpress/views/welcome_view.py
+msgid "Початок"
+msgstr "Start"
+

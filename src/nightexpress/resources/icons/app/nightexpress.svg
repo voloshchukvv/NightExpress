@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
+  <title id="title">NightExpress — Nightline</title>
+  <desc id="desc">A forward-leaning mint N with a warm orange folded diagonal on a midnight tile.</desc>
+  <defs><linearGradient id="tile" gradientUnits="userSpaceOnUse" x1="152" y1="80" x2="812" y2="944"><stop stop-color="#253A3E"/><stop offset=".52" stop-color="#152126"/><stop offset="1" stop-color="#0A1118"/></linearGradient>
+<radialGradient id="light" gradientUnits="userSpaceOnUse" cx="240" cy="128" r="780"><stop stop-color="#A9F6DF" stop-opacity=".1"/><stop offset="1" stop-color="#A9F6DF" stop-opacity="0"/></radialGradient>
+<linearGradient id="mint" gradientUnits="userSpaceOnUse" x1="360" y1="280" x2="640" y2="744"><stop stop-color="#D5FFF0"/><stop offset="1" stop-color="#81DEC4"/></linearGradient>
+<linearGradient id="ember" gradientUnits="userSpaceOnUse" x1="380" y1="288" x2="650" y2="736"><stop stop-color="#FFB176"/><stop offset=".5" stop-color="#FF8A51"/><stop offset="1" stop-color="#F56638"/></linearGradient></defs>
+  
+<rect x="64" y="64" width="896" height="896" rx="208" fill="url(#tile)"/>
+<rect x="64" y="64" width="896" height="896" rx="208" fill="url(#light)"/>
+<rect x="65.5" y="65.5" width="893" height="893" rx="206.5" fill="none" stroke="#C1F4E5" stroke-opacity=".14" stroke-width="3"/>
+<g transform="translate(512 512) scale(1.1) translate(-512 -512)">
+  <path d="M249 736 312 288H416L631 576 672 288H776L713 736H609L394 448 353 736Z" fill="url(#mint)"/>
+  <path d="M312 288H416L718.94 693.79 713 736H609L394 448 306.06 330.21Z" fill="url(#ember)"/>
+</g>
+</svg>

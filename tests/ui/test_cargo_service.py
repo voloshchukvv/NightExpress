@@ -47,6 +47,35 @@ def test_build_spec() -> None:
     assert "--release" not in dev.args
 
 
+def test_workspace_build_selects_only_the_requested_firmware(qtbot, tmp_path):
+    tool = ToolchainProbe().find("cargo")
+    if tool is None:
+        pytest.skip("Cargo not installed")
+    (tmp_path / "Cargo.toml").write_text(
+        '[workspace]\nmembers = ["firmware", "other"]\nresolver = "2"\n'
+    )
+    for name in ("firmware", "other"):
+        directory = tmp_path / name
+        (directory / "src").mkdir(parents=True)
+        (directory / "Cargo.toml").write_text(
+            f'[package]\nname = "{name}"\nversion = "0.1.0"\nedition = "2021"\n'
+            + ('[[bin]]\nname = "device"\npath = "src/main.rs"\n' if name == "firmware" else "")
+        )
+        (directory / "src/main.rs").write_text("fn main() { let unused = 1; }\n")
+    service = CargoService((str(tool),))
+    firmware = tmp_path / "firmware"
+    spec = service.build_spec(firmware, BuildProfile.DEV, "firmware")
+    assert spec.cwd == firmware and spec.args[-2:] == ("--package", "firmware")
+    with qtbot.waitSignal(service.finished, timeout=60_000) as blocker:
+        service.build(firmware, BuildProfile.DEV, package="firmware", workspace_root=tmp_path)
+    result = blocker.args[0]
+    assert result.success, result
+    assert result.elf_path.name in {"device", "device.exe"}
+    assert result.elf_path.parent == tmp_path / "target/debug"
+    assert not (tmp_path / "target/debug/other").exists()
+    assert result.diagnostics[0].file == firmware / "src/main.rs"
+
+
 def test_success(qtbot, tmp_path: Path) -> None:
     result, logs, diags = run_build(qtbot, fake("success"), tmp_path)
     assert result.success and result.outcome is ProcessOutcome.FINISHED

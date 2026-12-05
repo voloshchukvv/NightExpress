@@ -8,41 +8,14 @@ from nightexpress.controllers.build_controller import BuildController
 from nightexpress.controllers.project_controller import ProjectController
 from nightexpress.controllers.toolchain_controller import ToolchainController
 from nightexpress.controllers.upload_controller import UploadController
-from nightexpress.i18n import N_, _
+from nightexpress.i18n import _
 from nightexpress.models.entities.font import DEFAULT_FONT_SIZE, FontArea
 from nightexpress.models.state import AppModel, Screen
 from nightexpress.services.board_catalog import BoardCatalog
 from nightexpress.services.settings_store import SettingsStore
 from nightexpress.views.main_window import MainWindow
 from nightexpress.views.settings_panel import FONT_AREA_NAMES, OPTIONS, AppSettingsPanel
-from nightexpress.views.toast import ToastKind
 from nightexpress.views.welcome_view import SETTINGS
-
-HELP_TOPICS = {
-    "stlink": (
-        N_("Як підключити ST-Link"),
-        N_(
-            "SWDIO → SWDIO (PA13), SWCLK → SWCLK (PA14), GND → GND, 3.3V → 3.3V. "
-            "Перемичка BOOT0 = 0. Потім виберіть ST-Link у меню «Вибрати пристрій»."
-        ),
-    ),
-    "usb_ttl": (
-        N_("Як підключити USB-TTL"),
-        N_(
-            "Для STM32F1: TX адаптера → PA10, RX адаптера → PA9, GND → GND, рівень 3.3 V. "
-            "Перед прошиванням: BOOT0 = 1 і натиснути Reset; після — повернути BOOT0 = 0."
-        ),
-    ),
-    "usb_dfu": (
-        N_("Як прошити через USB (DFU)"),
-        N_(
-            "Для Black Pill (STM32F401/F411) адаптер не потрібен: під'єднайте плату кабелем USB, "
-            "затисніть BOOT0, натисніть і відпустіть Reset (NRST), відпустіть BOOT0. Плата "
-            "з'явиться в меню «Вибрати пристрій» як STM32 BOOTLOADER. Потрібен dfu-util; після "
-            "прошивання програма запускається сама."
-        ),
-    ),
-}
 
 
 class AppController:
@@ -129,6 +102,8 @@ class AppController:
         geometry = self._settings.window_geometry()
         if geometry is not None:
             self._window.restoreGeometry(QByteArray(geometry))
+        else:
+            self._window.center_on_screen()  # the first start
         self._window.restore_layout(self._settings.window_layout())
 
     def save_window_state(self) -> None:
@@ -151,10 +126,9 @@ class AppController:
             self._window.welcome.show_page(SETTINGS)
 
     def show_help(self, topic: str) -> None:
-        """Short wiring note in a toast (full help pages come with stage 10.3)."""
-        if topic in HELP_TOPICS:
-            title, text = HELP_TOPICS[topic]
-            self._window.notify(_(title), _(text), ToastKind.WARNING)  # stays until read: no timer
+        """Help → an article (how to wire an ST-Link…), from the menu, a toast or the Target
+        panel."""
+        self._window.show_help(topic)
 
     def _on_screen_changed(self, screen: Screen) -> None:
         if screen is Screen.WELCOME:

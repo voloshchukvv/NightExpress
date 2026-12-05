@@ -6,21 +6,21 @@ import pytest
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QWidget
 
-from nightexpress.models.entities import Diagnostic, DiagnosticLevel, RecentProject
+from nightexpress.models.entities import DebugState, Diagnostic, DiagnosticLevel, RecentProject
 from nightexpress.models.entities.font import FontArea
 from nightexpress.models.state import Screen
 from nightexpress.services.board_catalog import BoardCatalog
-from nightexpress.views.dialogs.shortcuts_dialog import ShortcutsDialog, key_caps
-from nightexpress.views.editor.monaco_editor import EditorAction
-from nightexpress.views.main_window import (
+from nightexpress.views.action_state import ActionContext, action_states
+from nightexpress.views.bottom_panel_view import (
     BUILD_TAB,
     FLASH_TAB,
     PROBLEMS_TAB,
     TERMINAL_TAB,
     UART_TAB,
-    MainWindow,
-    native_shortcut,
 )
+from nightexpress.views.dialogs.shortcuts_dialog import ShortcutsDialog, key_caps
+from nightexpress.views.editor.monaco_editor import EditorAction
+from nightexpress.views.main_window import MainWindow, native_shortcut
 from nightexpress.views.toast import MAX_TOASTS, Toast, ToastKind
 
 pytestmark = pytest.mark.ui
@@ -117,15 +117,20 @@ def test_screens_switch_menus_and_status_bar(window: MainWindow) -> None:
     # Editing, panels and builds have nothing to act on here.
     assert menus() == ["Файл", "Довідка"]
     assert not window.build_menu.menuAction().isVisible()
-    assert window.version_text == "NightExpress 0.1.0" and window._version_label.isVisible()
-    assert not window.problems_status.isVisible()
+    assert (
+        window.version_text == "NightExpress 0.1.0" and window.status_bar.version_label.isVisible()
+    )
+    assert not window.status_bar.problems_status.isVisible()
 
     window.set_screen(Screen.EDITOR)
     assert menus() == ["Файл", "Правка", "Перегляд", "Збірка", "Налагодження", "Довідка"]
     assert window.build_menu.menuAction().isVisible()
     assert window.debug_menu.menuAction().isVisible()
-    assert not window._version_label.isVisible()
-    assert window.problems_status.isVisible() and window.connection_status.isVisible()
+    assert not window.status_bar.version_label.isVisible()
+    assert (
+        window.status_bar.problems_status.isVisible()
+        and window.status_bar.connection_status.isVisible()
+    )
 
 
 def test_board_fills_toolbar_and_target_panel(window: MainWindow) -> None:
@@ -148,25 +153,26 @@ def test_board_fills_toolbar_and_target_panel(window: MainWindow) -> None:
 
 def test_connection_and_problem_counter(window: MainWindow) -> None:
     window.set_connection("ST-Link")
-    assert window.connection_status.text() == "ST-Link"
-    assert window.connection_dot.property("connected") is True
+    assert window.status_bar.connection_status.text() == "ST-Link"
+    assert window.status_bar.connection_dot.property("connected") is True
     assert window.target_view.probe.text() == "ST-Link"
     window.set_connection(None)
     assert window.target_view.probe.text() == "не вибрано"
 
     window.problems_panel.counts_changed.emit(2, 1)
-    assert window.problems_status.text() == "2 помилки, 1 попередження"
-    assert window.bottom_tabs.tabText(PROBLEMS_TAB) == "Проблеми (3)"
+    assert window.status_bar.problems_status.text() == "2 помилки, 1 попередження"
+    assert window.bottom_panel.tabs.tabText(PROBLEMS_TAB) == "Проблеми (3)"
     window.problems_panel.counts_changed.emit(0, 0)
-    assert window.problems_status.text() == "0 помилок"
-    assert window.bottom_tabs.tabText(PROBLEMS_TAB) == "Проблеми"
+    assert window.status_bar.problems_status.text() == "0 помилок"
+    assert window.bottom_panel.tabs.tabText(PROBLEMS_TAB) == "Проблеми"
 
 
 def test_bottom_tabs_and_panel_toggles(window: MainWindow) -> None:
-    assert [window.bottom_tabs.tabText(i) for i in range(6)] == [
+    assert [window.bottom_panel.tabs.tabText(i) for i in range(7)] == [
         "Проблеми",
         "Збірка",
         "Прошивання",
+        "Налагодження",
         "UART",
         "RTT",
         "Термінал",
@@ -179,39 +185,39 @@ def test_bottom_tabs_and_panel_toggles(window: MainWindow) -> None:
     assert not window.bottom_panel.isVisible()
     window.show_problems()  # showing a tab brings the bottom panel back
     assert window.bottom_panel.isVisible()
-    assert window.bottom_tabs.currentIndex() == PROBLEMS_TAB
+    assert window.bottom_panel.tabs.currentIndex() == PROBLEMS_TAB
 
 
 def test_tools_status(window: MainWindow) -> None:
     window.set_tools_status("Rust: готовий", ok=True)
-    assert window.tools_status.text() == "Rust: готовий"
+    assert window.status_bar.tools_status.text() == "Rust: готовий"
     window.set_tools_status("Rust: не знайдено cargo", ok=False)
-    assert window.tools_status.property("state") == "error"
+    assert window.status_bar.tools_status.property("state") == "error"
 
 
 def test_tools_status_opens_tools_dialog(qtbot, window: MainWindow) -> None:
     with qtbot.waitSignal(window.tools_dialog_requested, timeout=1000):
-        window.tools_status.clicked.emit()
+        window.status_bar.tools_status.clicked.emit()
 
 
 def test_activity_message(qtbot, window: MainWindow) -> None:
     window.show()
     window.set_screen(Screen.EDITOR)
     window.show_message("Збірка…", 0)
-    assert window.activity_status.text() == "Збірка…"
-    assert window.connection_status.isVisible()  # QStatusBar.showMessage() would hide it
+    assert window.status_bar.activity_status.text() == "Збірка…"
+    assert window.status_bar.connection_status.isVisible()  # QStatusBar.showMessage() would hide it
     window.show_message("Готово", 50)
-    qtbot.waitUntil(lambda: window.activity_status.text() == "", timeout=2000)
+    qtbot.waitUntil(lambda: window.status_bar.activity_status.text() == "", timeout=2000)
 
 
 def test_activity_shows_spinner_and_progress(window: MainWindow) -> None:
     window.show_activity("Збираю…")
-    assert window.activity_status.text() == "Збираю…"
-    assert window.activity_spinner.is_spinning
+    assert window.status_bar.activity_status.text() == "Збираю…"
+    assert window.status_bar.activity_spinner.is_spinning
     assert window.activity_bar.is_active and window.activity_bar.percent is None
 
     window.show_activity("Записую", 45)
-    assert window.activity_status.text() == "Записую 45 %"
+    assert window.status_bar.activity_status.text() == "Записую 45 %"
     assert window.activity_bar.percent == 45
 
 
@@ -221,14 +227,14 @@ def test_result_is_coloured_and_opens_its_tab(qtbot, window: MainWindow) -> None
     window.show_activity("Збираю…")
     window.show_bottom_tab(UART_TAB)
     window.show_result("Збірка не вдалася: 2 помилки", False, PROBLEMS_TAB)
-    assert not window.activity_spinner.is_spinning
+    assert not window.status_bar.activity_spinner.is_spinning
     assert not window.activity_bar.is_active
-    assert window.activity_status.property("state") == "error"
-    qtbot.mouseClick(window.activity_status, Qt.MouseButton.LeftButton)
-    assert window.bottom_tabs.currentIndex() == PROBLEMS_TAB
+    assert window.status_bar.activity_status.property("state") == "error"
+    qtbot.mouseClick(window.status_bar.activity_status, Qt.MouseButton.LeftButton)
+    assert window.bottom_panel.tabs.currentIndex() == PROBLEMS_TAB
 
     window.show_result("Зібрано за 9,6 с · flash 3 %", True)
-    assert window.activity_status.property("state") == "ok"
+    assert window.status_bar.activity_status.property("state") == "ok"
 
 
 def test_busy_end_clears_stage_text_but_keeps_result(window: MainWindow) -> None:
@@ -236,14 +242,14 @@ def test_busy_end_clears_stage_text_but_keeps_result(window: MainWindow) -> None
     assert window.toolbar.running == "verify"
     window.show_activity("Збираю…")
     window.set_busy(False)
-    assert window.activity_status.text() == ""
-    assert not window.activity_spinner.is_spinning
+    assert window.status_bar.activity_status.text() == ""
+    assert not window.status_bar.activity_spinner.is_spinning
     assert window.toolbar.running is None
 
     window.set_busy(True, "upload")
     window.show_result("Прошито за 1,5 с", True)
     window.set_busy(False)
-    assert window.activity_status.text() == "Прошито за 1,5 с"
+    assert window.status_bar.activity_status.text() == "Прошито за 1,5 с"
 
 
 def test_toolbar_stop_button_requests_stop(qtbot, window: MainWindow) -> None:
@@ -261,7 +267,7 @@ def test_tab_badge_only_on_a_tab_not_in_view(window: MainWindow) -> None:
 
     window.notify_tab(FLASH_TAB, error=True)
     assert window.tab_badge(FLASH_TAB) is True
-    window.bottom_tabs.setCurrentIndex(FLASH_TAB)
+    window.bottom_panel.tabs.setCurrentIndex(FLASH_TAB)
     assert window.tab_badge(FLASH_TAB) is None
 
 
@@ -343,7 +349,7 @@ def test_status_bar_device_opens_the_device_menu(qtbot, window: MainWindow) -> N
     window.set_screen(Screen.EDITOR)
     opened: list[bool] = []
     window.toolbar.show_port_menu = lambda: opened.append(True)
-    qtbot.mouseClick(window.connection_status, Qt.MouseButton.LeftButton)
+    qtbot.mouseClick(window.status_bar.connection_status, Qt.MouseButton.LeftButton)
     qtbot.waitUntil(lambda: opened == [True], timeout=1000)
 
 
@@ -378,7 +384,7 @@ def test_project_panel_menu_and_copy_feedback(window: MainWindow) -> None:
     assert window.show_service_action.isChecked()
     assert not window.show_build_dir_action.isChecked()
     window.file_tree.path_copied.emit("src/main.rs")
-    assert window.activity_status.text() == "Скопійовано: src/main.rs"
+    assert window.status_bar.activity_status.text() == "Скопійовано: src/main.rs"
 
 
 def test_reveal_in_tree_shows_the_project_panel(window: MainWindow) -> None:
@@ -390,7 +396,7 @@ def test_reveal_in_tree_shows_the_project_panel(window: MainWindow) -> None:
 
 
 def test_log_toolbar_follows_the_bottom_tab(window: MainWindow) -> None:
-    toolbar = window.log_toolbar
+    toolbar = window.bottom_panel.log_toolbar
     assert toolbar.target is window.output_panel  # the build tab is shown first
     window.show_bottom_tab(FLASH_TAB)
     assert toolbar.target is window.flash_panel
@@ -431,7 +437,8 @@ def test_bottom_panel_shortcut_and_maximize(window: MainWindow) -> None:
 
 
 def test_unfinished_features_say_so(qtbot, window: MainWindow) -> None:
-    assert window.actions_by_name["debug_start"].text() == "Почати налагодження (згодом)"
+    debug = window.actions_by_name["debug_start"]
+    assert debug.text() == "Почати налагодження" and not debug.isEnabled()  # no project yet
     external = window.actions_by_name["external_terminal"]
     assert not external.isEnabled()
     window.set_project("blink", PROJECT)
@@ -465,56 +472,57 @@ def test_log_toolbar_sits_on_the_tab_row(qtbot, window: MainWindow) -> None:
     window.resize(1100, 800)
     window.show()
     window.set_screen(Screen.EDITOR)
-    tabs, toolbar = window.bottom_tabs.tabBar(), window.log_toolbar
-    assert window.bottom_tabs.cornerWidget(Qt.Corner.TopRightCorner) is None
-    qtbot.waitUntil(lambda: toolbar.geometry().right() == window.bottom_tabs.width() - 1)
+    tabs, toolbar = window.bottom_panel.tabs.tabBar(), window.bottom_panel.log_toolbar
+    assert window.bottom_panel.tabs.cornerWidget(Qt.Corner.TopRightCorner) is None
+    qtbot.waitUntil(lambda: toolbar.geometry().right() == window.bottom_panel.tabs.width() - 1)
     # Same row as the tab titles: not pushed down the way a macOS corner widget is.
     assert toolbar.y() == 0 and toolbar.height() == tabs.height()
     assert tabs.geometry().right() < toolbar.x()
 
     closed_x = toolbar.x()
-    window.bottom_tabs.setCurrentIndex(1)
-    window.log_toolbar.open_search()  # wider toolbar: the tabs make room instead of hiding
+    window.bottom_panel.tabs.setCurrentIndex(1)
+    # A wider toolbar: the tabs make room instead of hiding under it.
+    window.bottom_panel.log_toolbar.open_search()
     qtbot.waitUntil(lambda: tabs.geometry().right() < toolbar.x() < closed_x)
-    assert toolbar.geometry().right() == window.bottom_tabs.width() - 1
+    assert toolbar.geometry().right() == window.bottom_panel.tabs.width() - 1
 
 
 def test_status_bar_cursor_position(qtbot, window: MainWindow) -> None:
     window.show()
     window.set_screen(Screen.EDITOR)
-    assert not window.cursor_status.isVisible()  # no file open yet
+    assert not window.status_bar.cursor_status.isVisible()  # no file open yet
     window.editor_tabs.open_file(PROJECT / "src/main.rs", "fn main() {}\n")
     window.set_cursor_position(17, 9)
-    assert window.cursor_status.isVisible()
-    assert window.cursor_status.text() == "Ряд 17, Стовп 9"
+    assert window.status_bar.cursor_status.isVisible()
+    assert window.status_bar.cursor_status.text() == "Ряд 17, Стовп 9"
 
     triggered: list[EditorAction] = []
     window.editor_tabs.trigger_action = triggered.append  # type: ignore[method-assign]
-    window.cursor_status.clicked.emit()
+    window.status_bar.cursor_status.clicked.emit()
     assert triggered == [EditorAction.GO_TO_LINE]
 
     readme = PROJECT / "README.md"
     window.editor_tabs.open_file(readme, "# README")
     window.editor_tabs.markdown_toggle.click()
-    assert not window.cursor_status.isVisible()
+    assert not window.status_bar.cursor_status.isVisible()
     window.editor_tabs.markdown_toggle.click()
-    assert window.cursor_status.isVisible()
+    assert window.status_bar.cursor_status.isVisible()
     window.editor_tabs.close_file(readme)
 
     window.set_screen(Screen.WELCOME)
-    assert not window.cursor_status.isVisible()
+    assert not window.status_bar.cursor_status.isVisible()
     window.set_screen(Screen.EDITOR)
-    assert window.cursor_status.isVisible()
+    assert window.status_bar.cursor_status.isVisible()
     window.editor_tabs.close_file(PROJECT / "src/main.rs")  # the last file: nothing to point at
-    assert not window.cursor_status.isVisible()
+    assert not window.status_bar.cursor_status.isVisible()
 
 
 def test_status_bar_problems_open_the_tab(qtbot, window: MainWindow) -> None:
     window.show()
     window.set_screen(Screen.EDITOR)
     window.show_bottom_tab(BUILD_TAB)
-    window.problems_status.clicked.emit()
-    assert window.bottom_tabs.currentIndex() == PROBLEMS_TAB
+    window.status_bar.problems_status.clicked.emit()
+    assert window.bottom_panel.tabs.currentIndex() == PROBLEMS_TAB
 
 
 def test_f8_walks_through_problems(qtbot, window: MainWindow) -> None:
@@ -558,8 +566,12 @@ def test_shortcuts_page_lists_the_menus(qtbot, window: MainWindow) -> None:
     assert ("Зібрати", native_shortcut("Ctrl+B")) in groups["Збірка"]
     assert ("Наступна проблема", "F8") in groups["Перегляд"]
     assert ("Перейти до дерева файлів", native_shortcut("Ctrl+1")) in groups["Перегляд"]
-    # Monaco's editing keys are listed under "Editor"; the menu adds only rustfmt.
-    assert groups["Правка"] == [("Форматувати документ", native_shortcut("Shift+Alt+F"))]
+    # Monaco's file-editing keys are under "Editor"; project search and rustfmt use the menu.
+    assert groups["Правка"] == [
+        ("Знайти в проєкті", native_shortcut("Ctrl+Shift+F")),
+        ("Замінити в проєкті", native_shortcut("Ctrl+Shift+H")),
+        ("Форматувати документ", native_shortcut("Shift+Alt+F")),
+    ]
     assert groups["Редактор"] and groups["Термінал"]
 
     dialog = ShortcutsDialog(window.shortcut_groups(), window)
@@ -621,11 +633,11 @@ def test_layout_state_round_trip(qtbot, dispose) -> None:
     second.restore_layout(state)
     assert not second.target_panel.isVisible()
     assert not second.actions_by_name["toggle_target"].isChecked()
-    assert second.bottom_tabs.currentIndex() == UART_TAB
+    assert second.bottom_panel.tabs.currentIndex() == UART_TAB
     assert second.top_splitter.sizes()[0] == first.top_splitter.sizes()[0]
     # Layouts saved before the RTT tab kept the index: 4 was the terminal then.
     second.restore_layout({"bottom_tab": 4})
-    assert second.bottom_tabs.currentIndex() == TERMINAL_TAB
+    assert second.bottom_panel.tabs.currentIndex() == TERMINAL_TAB
 
 
 def test_layout_saved_with_the_bottom_panel_maximized_keeps_the_editor_height(
@@ -646,16 +658,18 @@ def test_layout_saved_with_the_bottom_panel_maximized_keeps_the_editor_height(
 
 def test_sizes_saved_for_an_older_layout_are_dropped(window: MainWindow) -> None:
     top, main = window.top_splitter.sizes(), window.main_splitter.sizes()
-    window.restore_layout({"top": [320, 830, 370], "main": [560, 320], "bottom_tab": UART_TAB})
+    window.restore_layout({"top": [320, 830, 370], "main": [560, 320], "bottom_tab": "uart"})
     assert (window.top_splitter.sizes(), window.main_splitter.sizes()) == (top, main)
-    assert window.bottom_tabs.currentIndex() == UART_TAB  # the rest of the state still applies
+    assert (
+        window.bottom_panel.tabs.currentIndex() == UART_TAB
+    )  # the rest of the state still applies
 
 
 def test_broken_layout_state_keeps_defaults(window: MainWindow) -> None:
     sizes = window.main_splitter.sizes()
     window.restore_layout({"top": "wide", "main": [1, 2, 3], "panels": [1], "bottom_tab": 99})
     assert window.main_splitter.sizes() == sizes
-    assert window.bottom_tabs.currentIndex() == BUILD_TAB
+    assert window.bottom_panel.tabs.currentIndex() == BUILD_TAB
     assert all(window.actions_by_name[k].isChecked() for k in MainWindow.PANEL_KEYS)
 
 
@@ -749,3 +763,99 @@ def test_about_dialog_describes_the_app_and_its_licenses(
     assert opened == ["https://github.com/microsoft/monaco-editor"]
     dialog.close_button.click()
     assert not dialog.isVisible()
+
+
+def test_on_macos_the_header_is_the_title_bar(qtbot) -> None:
+    """The menus go to the system menu bar; logo and name sit right of the traffic lights."""
+    from PySide6.QtCore import QMargins
+    from PySide6.QtWidgets import QMenuBar
+
+    from nightexpress.views.header_bar import (
+        FULL_SCREEN_HEIGHT,
+        FULL_SCREEN_INSET,
+        TRAFFIC_LIGHTS_INSET,
+        HeaderBar,
+    )
+
+    menus = QMenuBar()
+    menus.addMenu("File")
+    header = HeaderBar("NightExpress", menus, in_title_bar=True)
+    qtbot.addWidget(header)
+    header.resize(800, header.height())
+    header.show()
+    # Native on Cocoa (the offscreen platform of the tests has no system menu bar): not in the row.
+    assert not menus.isVisibleTo(header) and header.layout().indexOf(menus) == -1
+    assert header.height() == 28 and not header.divider.isVisible()
+    assert header.home_button.mapTo(header, header.home_button.rect().topLeft()).x() >= (
+        TRAFFIC_LIGHTS_INSET
+    )
+    header.set_title_bar(QMargins(0, 32, 0, 0), full_screen=False)
+    assert header.height() == 32
+    header.set_title_bar(QMargins(0, 0, 0, 0), full_screen=True)
+    qtbot.waitUntil(lambda: header.home_button.x() < TRAFFIC_LIGHTS_INSET)
+    assert header.height() == FULL_SCREEN_HEIGHT
+    assert header.home_button.mapTo(header, header.home_button.rect().topLeft()).x() >= (
+        FULL_SCREEN_INSET
+    )
+
+
+def test_elsewhere_the_menus_stay_in_the_window(qtbot) -> None:
+    window = MainWindow("NightExpress", "0.1.0")
+    qtbot.addWidget(window)
+    assert not window.header.in_title_bar and not window.menu_bar.isNativeMenuBar()
+    assert window.menu_bar.parent() is not None and window.menu_bar.isVisibleTo(window)
+
+
+def test_above_the_sidebar_the_title_bar_column_is_as_wide_as_the_sidebar(qtbot) -> None:
+    from PySide6.QtWidgets import QMenuBar
+
+    from nightexpress.views.header_bar import HeaderBar
+    from nightexpress.views.welcome_view import SIDEBAR_WIDTH
+
+    header = HeaderBar("NightExpress", QMenuBar(), in_title_bar=True)
+    qtbot.addWidget(header)
+    header.resize(1200, header.height())
+    header.show()
+    header.set_above_sidebar(True)  # the start screen
+    qtbot.waitUntil(lambda: header.brand.width() == SIDEBAR_WIDTH)
+    assert not header.home_button.isVisible()
+    header.set_above_sidebar(False)  # the editor: the logo and name come back
+    qtbot.waitUntil(lambda: header.home_button.isVisible())
+
+
+@pytest.mark.parametrize("has_project", [False, True])
+@pytest.mark.parametrize("busy", [False, True])
+@pytest.mark.parametrize("debug", list(DebugState))
+def test_menu_actions_follow_the_availability_rules(
+    window, tmp_path, has_project, busy, debug
+) -> None:
+    window.set_project("Blink" if has_project else None, tmp_path if has_project else None)
+    window.set_busy(busy)
+    window.set_debug_state(debug)
+    expected = action_states(ActionContext(has_project, busy, debug))
+    # A hidden action reports itself disabled (workspace_package outside a workspace).
+    shown = [name for name in expected if window.actions_by_name[name].isVisible()]
+    assert {name: window.actions_by_name[name].isEnabled() for name in shown} == {
+        name: expected[name] for name in shown
+    }
+
+
+def test_dialogs_opened_from_the_menus_are_freed_once_closed(qtbot, window) -> None:
+    from PySide6.QtCore import QCoreApplication, QEvent
+
+    from nightexpress.views.dialogs.about_dialog import AboutDialog
+    from nightexpress.views.dialogs.help_dialog import HelpDialog
+
+    for _ in range(3):
+        window.show_help()
+        window.help_dialog.reject()
+        window.show_about()
+        window.findChild(AboutDialog).reject()
+        window.show_shortcuts()
+        window.findChild(ShortcutsDialog).reject()
+        # The main event loop deletes them in the app; here the deferred deletes run by hand.
+        QCoreApplication.sendPostedEvents(None, QEvent.Type.DeferredDelete)
+    assert not window.findChildren(HelpDialog)
+    assert not window.findChildren(AboutDialog)
+    assert not window.findChildren(ShortcutsDialog)
+    assert window.help_dialog is None

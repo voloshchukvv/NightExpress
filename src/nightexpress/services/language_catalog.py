@@ -63,8 +63,27 @@ class LanguageCatalog:
         if choice in self._languages:
             return choice
         for tag in system_languages:
-            normalized = tag.replace("-", "_")
-            for code in (normalized, normalized.split("_")[0].lower()):
+            for code in _codes(tag):
                 if code in self._languages:
                     return code
         return FALLBACK_LANGUAGE if FALLBACK_LANGUAGE in self._languages else SOURCE_LANGUAGE
+
+
+# A script subtag names the region whose writing it is: macOS says "zh-Hans" without a region.
+_SCRIPT_REGIONS = {("zh", "Hans"): "CN", ("zh", "Hant"): "TW"}
+
+
+def _codes(tag: str) -> Iterable[str]:
+    """The language codes a system tag may stand for, the closest first: "zh-Hans-CN" is
+    "zh_CN" (the script subtag is not part of our codes), "uk-UA" is "uk"."""
+    language, *rest = tag.replace("-", "_").split("_")
+    language = language.lower()
+    script = next((part.title() for part in rest if len(part) == 4 and part.isalpha()), None)
+    regions = [part.upper() for part in rest if len(part) == 2 and part.isalpha()]
+    if script is not None and (language, script) in _SCRIPT_REGIONS:
+        regions.append(_SCRIPT_REGIONS[language, script])
+    yield from (f"{language}_{region}" for region in regions)
+    if script is None or (language, script) not in _SCRIPT_REGIONS:
+        # "zh" alone would give Simplified to someone who reads Traditional, so a script
+        # we know sticks to its regions.
+        yield language

@@ -23,6 +23,8 @@ from PySide6.QtCore import QObject, QProcess, QProcessEnvironment, QTimer, Signa
 MAX_LINE_BYTES = 64 * 1024  # longer lines are emitted in chunks
 TAIL_LINES = 200  # lines of each stream kept in ProcessResult for error reporting
 CANCEL_GRACE_MS = 2000  # terminate -> kill delay
+# Windows: a console program started by the windowed app would flash its own console window.
+NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 
 
 class ProcessOutcome(Enum):
@@ -69,7 +71,7 @@ class ProcessResult:
 
 
 @dataclass
-class _LineSplitter:
+class LineSplitter:
     """Turns a byte stream into decoded lines; bounded memory per line."""
 
     pending: bytearray = field(default_factory=bytearray)
@@ -118,8 +120,8 @@ class ProcessRunner(QObject):
     def __init__(self, parent: QObject | None = None) -> None:
         super().__init__(parent)
         self._process: QProcess | None = None
-        self._stdout = _LineSplitter()
-        self._stderr = _LineSplitter()
+        self._stdout = LineSplitter()
+        self._stderr = LineSplitter()
         self._stdout_tail: deque[str] = deque(maxlen=TAIL_LINES)
         self._stderr_tail: deque[str] = deque(maxlen=TAIL_LINES)
         self._forced: ProcessOutcome | None = None
@@ -137,8 +139,8 @@ class ProcessRunner(QObject):
             raise RuntimeError("a process is already running")
         cr = spec.carriage_return_ends_line
         self._stdout, self._stderr = (
-            _LineSplitter(carriage_return_ends_line=cr),
-            _LineSplitter(carriage_return_ends_line=cr),
+            LineSplitter(carriage_return_ends_line=cr),
+            LineSplitter(carriage_return_ends_line=cr),
         )
         self._stdout_tail.clear()
         self._stderr_tail.clear()
@@ -256,6 +258,7 @@ def run_sync(spec: ProcessSpec) -> ProcessResult:
             capture_output=True,
             timeout=None if spec.timeout_ms is None else spec.timeout_ms / 1000,
             check=False,
+            creationflags=NO_WINDOW,
         )
     except FileNotFoundError as exc:
         return ProcessResult(ProcessOutcome.FAILED_TO_START, error=str(exc))

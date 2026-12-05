@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
 from pathlib import Path
 
-from PySide6.QtCore import QSignalBlocker, Qt, Signal
+from PySide6.QtCore import QSignalBlocker, Qt, QTimer, Signal
 from PySide6.QtWidgets import (
     QCheckBox,
     QComboBox,
@@ -51,6 +51,12 @@ FONT_AREA_LABELS = {
 SINGLE_FONT_SIZE_TEXT = N_("Один розмір для редактора, термінала, UART і журналів")
 
 
+def _after_popup(emit: Callable[[str], object], value: str) -> None:
+    """Emit once the combo box's list has closed. A new theme or language restyles every widget,
+    and doing that while the list is still closing crashes Qt on macOS (in setStyleSheet)."""
+    QTimer.singleShot(0, lambda: emit(value))
+
+
 class AppSettingsPanel(QWidget):
     projects_directory_requested = Signal()
     font_size_changed = Signal(object, int)  # FontArea, size in points
@@ -80,7 +86,7 @@ class AppSettingsPanel(QWidget):
         self.theme_combo = QComboBox(self)
         self.theme_combo.setMinimumWidth(220)
         self.theme_combo.activated.connect(
-            lambda index: self.theme_changed.emit(self.theme_combo.itemData(index))
+            lambda index: _after_popup(self.theme_changed.emit, self.theme_combo.itemData(index))
         )
         theme_label = QLabel(self)
         live(theme_label.setText, N_("Тема:"))
@@ -91,7 +97,9 @@ class AppSettingsPanel(QWidget):
         self.language_combo = QComboBox(self)
         self.language_combo.setMinimumWidth(220)
         self.language_combo.activated.connect(
-            lambda index: self.language_changed.emit(self.language_combo.itemData(index))
+            lambda index: _after_popup(
+                self.language_changed.emit, self.language_combo.itemData(index)
+            )
         )
         language_label = QLabel(self)
         live(language_label.setText, N_("Мова:"))

@@ -96,6 +96,31 @@ def test_image_larger_than_flash() -> None:
     assert info.value.kind is BootloaderErrorKind.TOO_LARGE
 
 
+@pytest.mark.parametrize(
+    ("address", "kind"),
+    [
+        (FLASH_BASE + FLASH - 4, BootloaderErrorKind.TOO_LARGE),
+        (FLASH_BASE - 4, BootloaderErrorKind.BAD_ADDRESS),
+        (FLASH_BASE + 2, BootloaderErrorKind.BAD_ADDRESS),
+        (0x2000_0000, BootloaderErrorKind.BAD_ADDRESS),
+    ],
+)
+def test_image_outside_flash_is_refused_before_erasing(
+    address: int, kind: BootloaderErrorKind
+) -> None:
+    device = FakeBootloader()
+    with pytest.raises(BootloaderError) as info:
+        flash(device, BinaryImage(address, b"\x00" * 8))
+    assert info.value.kind is kind and info.value.hint
+    assert not device.erased
+
+
+def test_image_ending_at_the_end_of_flash() -> None:
+    device = FakeBootloader()
+    flash(device, BinaryImage(FLASH_BASE + FLASH - 8, b"\x01" * 8))
+    assert bytes(device.flash[FLASH - 8 : FLASH]) == b"\x01" * 8
+
+
 def test_cancel_in_the_middle_of_writing() -> None:
     cancel = threading.Event()
     device = FakeBootloader(on_write=lambda address: address >= FLASH_BASE + 256 and cancel.set())

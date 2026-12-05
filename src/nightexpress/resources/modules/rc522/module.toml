@@ -1,0 +1,64 @@
+# A module the "Add module" dialog can add to a project. The snippets are Jinja2:
+# p (the name of the peripherals from embassy_stm32::init), bus (e.g. SPI1) and the chosen pins
+# sck, mosi, miso, cs, rst. A module on SPI creates its bus itself, here in init.
+id = "rc522"
+name = "RC522 RFID reader"
+module = "rc522"   # the driver becomes src/rc522.rs, used through `mod rc522;`
+bus = "spi"
+kind = "sensor"    # what it reads goes to the RTT tab
+
+# Module pin -> board pin, in the order of the module's header. IRQ stays free.
+wiring = [
+    ["SDA (SS)", "{cs}"],
+    ["SCK", "{sck}"],
+    ["MOSI", "{mosi}"],
+    ["MISO", "{miso}"],
+    ["GND", "GND"],
+    ["RST", "{rst}"],
+    ["3.3V", "3.3V"],
+]
+
+init = """
+// RC522 RFID reader on {{ bus }}: SCK = {{ sck }}, MOSI = {{ mosi }}, MISO = {{ miso }}, SDA = {{ cs }}, RST = {{ rst }} (added by "Add module").
+let mut rfid = {
+    use embassy_stm32::gpio::{Level, Output, Speed};
+    let mut config = embassy_stm32::spi::Config::default();
+    config.frequency = embassy_stm32::time::Hertz(1_000); // first the slowest: it tells the bus clock (÷256)
+    let mut spi = embassy_stm32::spi::Spi::new_blocking({{ p }}.{{ bus }}, {{ p }}.{{ sck }}, {{ p }}.{{ mosi }}, {{ p }}.{{ miso }}, config);
+    // Then 1 MHz (the RC522 takes 10, but jumper wires like it slow), or half the bus clock if that is less.
+    config.frequency = embassy_stm32::time::Hertz((spi.get_current_config().frequency.0 * 128).min(1_000_000));
+    let _ = spi.set_config(&config);
+    rc522::Rc522::new(
+        spi,
+        Output::new({{ p }}.{{ cs }}, Level::High, Speed::VeryHigh),
+        Output::new({{ p }}.{{ rst }}, Level::High, Speed::Low),
+    )
+};
+// The set-up needs pauses of a few ms: busy-wait, with the core clock embassy set.
+let cycles_per_ms = embassy_stm32::rcc::clocks(&{{ p }}.RCC).sys.to_hertz().map_or(8_000_000, |hz| hz.0) / 1000;
+match rfid.init(|ms| cortex_m::asm::delay(ms * cycles_per_ms)) {
+    Ok(version) => defmt::info!("RC522 found, version {=u8:#x}: bring a card or a key fob to it", version),
+    Err(rc522::Error::NoChip(_)) => defmt::error!("RC522 does not answer: check the wires (MISO too) and 3.3 V"),
+    Err(_) => defmt::error!("RC522: the SPI bus failed"),
+}
+"""
+
+loop = """
+// The RFID reader: the number of each card brought to it, once a touch.
+match rfid.read_card() {
+    Ok(Some(card)) => defmt::info!("RC522: card {=[u8]:02X}, {}", card.uid(), card.kind()),
+    Ok(None) => {}
+    Err(rc522::Error::Collision) => defmt::warn!("RC522: two cards at once, bring one"),
+    Err(_) => defmt::warn!("RC522: the card was read badly, hold it still"),
+}
+"""
+
+[description]
+uk = "RFID-зчитувач 13,56 МГц на SPI (синя платка RC522 з карткою і брелоком у комплекті): читає номер (UID) карток MIFARE, NTAG, проїзних. Після прошивання піднесіть картку — її номер і тип з'являться у вкладці RTT."
+en = "13.56 MHz RFID reader on SPI (the blue RC522 board, sold with a card and a key fob): reads the number (UID) of MIFARE and NTAG cards, transit passes. After flashing, bring a card to it: its number and type appear in the RTT tab."
+es = "Lector RFID de 13,56 MHz por SPI (la placa azul RC522, que viene con una tarjeta y un llavero): lee el número (UID) de tarjetas MIFARE y NTAG y de abonos de transporte. Tras grabar el firmware, acerca una tarjeta: su número y su tipo aparecen en la pestaña RTT."
+fr = "Lecteur RFID 13,56 MHz en SPI (la carte bleue RC522, vendue avec une carte et un porte-clés) : lit le numéro (UID) des cartes MIFARE et NTAG, des titres de transport. Après le flashage, approchez une carte : son numéro et son type s’affichent dans l’onglet RTT."
+de = "13,56-MHz-RFID-Leser an SPI (die blaue RC522-Platine, mit Karte und Schlüsselanhänger im Set): liest die Nummer (UID) von MIFARE- und NTAG-Karten und Fahrkarten. Nach dem Flashen eine Karte daran halten: Nummer und Typ erscheinen im RTT-Tab."
+pt_BR = "Leitor RFID de 13,56 MHz por SPI (a placa azul RC522, que vem com um cartão e um chaveiro): lê o número (UID) de cartões MIFARE e NTAG e de bilhetes de transporte. Depois da gravação, aproxime um cartão: o número e o tipo aparecem na aba RTT."
+pl = "Czytnik RFID 13,56 MHz na SPI (niebieska płytka RC522 z kartą i brelokiem w zestawie): odczytuje numer (UID) kart MIFARE i NTAG, biletów komunikacji. Po wgraniu zbliż kartę: jej numer i typ pojawią się w karcie RTT."
+zh_CN = "13.56 MHz RFID 读卡器，SPI 接口（蓝色 RC522 模块，附带一张卡和一个钥匙扣）：读取 MIFARE、NTAG 卡和公交卡的卡号（UID）。烧录后，把卡靠近读卡器：卡号和类型会显示在 RTT 标签页中。"

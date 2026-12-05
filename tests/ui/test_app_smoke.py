@@ -363,7 +363,16 @@ def test_the_application_starts_in_english(qtbot, dispose, settings_store) -> No
         names = [
             settings.language_combo.itemText(i) for i in range(settings.language_combo.count())
         ]
-        languages = ["Українська", "Deutsch", "English", "Español", "Français"]
+        languages = [
+            "Українська",
+            "Deutsch",
+            "English",
+            "Español",
+            "Français",
+            "Polski",
+            "Português (Brasil)",
+            "简体中文",
+        ]
         assert names == ["Same as system", *languages]
         assert settings.language_combo.currentText() == "English"
         assert settings.theme_combo.itemText(1) == "Graphite"

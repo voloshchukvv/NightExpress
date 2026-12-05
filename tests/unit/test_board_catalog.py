@@ -97,7 +97,7 @@ def test_search_partial_fragment() -> None:
     assert [b.id for b in BoardCatalog.load().search("103c6")] == ["stm32f103c6-minimal"]
 
 
-@pytest.mark.parametrize("query", ["STM32G431CBU6", "ATmega328P", "esp32"])
+@pytest.mark.parametrize("query", ["STM32L073RZT6", "ATmega328P", "esp32"])
 def test_search_unknown_chip_returns_nothing(query: str) -> None:
     assert BoardCatalog.load().search(query) == []
 
@@ -124,9 +124,9 @@ def test_search_ranks_exact_before_partial(tmp_path: Path, default_files: Catalo
         files[BOARDS_FILE]["boards"].insert(0, other)
         # Make it point to a different (fake) chip so only the name matches.
         chip = copy.deepcopy(first_chip(files))
-        chip.update(id="STM32F103CB", embassy_feature="stm32f103cb", probe_rs_name="STM32F103CB")
+        chip.update(id="STM32F103RC", embassy_feature="stm32f103rc", probe_rs_name="STM32F103RC")
         files[CHIPS_FILE]["chips"].append(chip)
-        other["chip"] = "STM32F103CB"
+        other["chip"] = "STM32F103RC"
 
     catalog = load_mutated(tmp_path, default_files, add_board)
     assert [b.id for b in catalog.search("F103C6T6A")] == ["stm32f103c6-minimal", "aaa-board"]
@@ -134,9 +134,12 @@ def test_search_ranks_exact_before_partial(tmp_path: Path, default_files: Catalo
 
 def test_blue_pill_f103c8_is_listed_as_unverified() -> None:
     catalog = BoardCatalog.load()
-    [board] = catalog.search("STM32F103C8T6")
+    # The Blue Pill Plus has the same chip.
+    found = [b.id for b in catalog.search("STM32F103C8T6")]
+    assert found == ["stm32f103c8-bluepill", "stm32f103c8-bluepill-plus"]
+    board = catalog.get_board("stm32f103c8-bluepill")
     chip = catalog.chip_for(board)
-    assert board.id == "stm32f103c8-bluepill" and board.status is SupportStatus.EXPERIMENTAL
+    assert board.status is SupportStatus.EXPERIMENTAL
     assert (chip.flash_kb, chip.ram_kb, chip.dev_id) == (64, 20, 0x410)
     assert chip.target_triple == "thumbv7m-none-eabi" and chip.embassy_feature == "stm32f103c8"
     examples = {"blink", "serial_hello", "button", "rtt_hello"}
@@ -228,14 +231,17 @@ def test_broken_catalog(
 def test_nicknames_are_searched_and_the_first_is_shown_in_brackets() -> None:
     catalog = BoardCatalog.load()
     found = [b.id for b in catalog.search("blue pill")]
-    assert found == ["stm32f103c6-minimal", "stm32f103c8-bluepill"]
+    assert found[:2] == ["stm32f103c6-minimal", "stm32f103c8-bluepill"]
+    assert set(found[2:]) == {"stm32f103cb-bluepill-plus", "stm32f103c8-bluepill-plus"}
     assert [b.id for b in catalog.search("bluepill f103c8")] == ["stm32f103c8-bluepill"]
     names = [b.display_name for b in catalog.boards]
-    assert names == [
+    assert "STM32H743VI (WeAct MiniSTM32H7xx)" in names
+    assert names[:10] == [
         "STM32F103C6 (Blue Pill)",
         "STM32F103C8 (Blue Pill)",
         "STM32F401CC (Black Pill)",
         "STM32F411CE (Black Pill)",
+        "STM32F405RG (WeAct F405)",
         "STM32F103RB (Nucleo-F103RB)",
         "STM32F401RE (Nucleo-F401RE)",
         "STM32F411RE (Nucleo-F411RE)",
@@ -262,3 +268,15 @@ def test_name_in_another_language_is_searched_too() -> None:
     catalog = BoardCatalog(loaded.chips, [board], [])
     i18n.install("en")  # the source_language fixture puts Ukrainian back
     assert [b.id for b in catalog.search("розробника")] == [board.id]
+
+
+def test_a_chip_with_a_bank_choice_asks_embassy_for_one(tmp_path: Path) -> None:
+    from nightexpress.services.project_generator import ProjectGenerator, make_context
+
+    catalog = BoardCatalog.load()
+    board = catalog.get_board("stm32f429ig-core")
+    chip = catalog.chip_for(board)
+    assert chip.embassy_extra_features == ("single-bank",)
+    ProjectGenerator().generate("blank", tmp_path / "p", make_context("p", board, chip))
+    cargo = (tmp_path / "p" / "Cargo.toml").read_text()
+    assert 'features = ["stm32f429ig", "single-bank", "memory-x"]' in cargo

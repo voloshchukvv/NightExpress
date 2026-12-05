@@ -1,4 +1,5 @@
-"""ELF helpers: flat binary image for the serial bootloader and memory usage after a build.
+"""ELF helpers: flat binary image for the serial bootloader, memory usage after a build and
+where the program's main starts (for the debugger).
 
 Both follow the behaviour of the LLVM tools so results can be checked against them:
 
@@ -127,3 +128,34 @@ def memory_usage(path: Path, flash_bytes: int, ram_bytes: int) -> MemoryUsage:
         ram_used=sizes.data + sizes.bss,
         ram_total=ram_bytes,
     )
+
+
+# cortex-m-rt's #[entry] turns the user's main into this function; "main" itself is a trampoline.
+ENTRY_FUNCTION = "__cortex_m_rt_main"
+
+
+def entry_address(path: Path) -> int | None:
+    """The address of the program's main (the Thumb bit cleared), or None if there is none.
+
+    The function's symbol may be mangled; without it, the ``main`` trampoline will do."""
+    try:
+        with path.open("rb") as stream:
+            table = ELFFile(stream).get_section_by_name(".symtab")
+            if table is None:
+                return None
+            found: dict[str, int] = {}
+            for symbol in table.iter_symbols():
+                if symbol["st_info"]["type"] != "STT_FUNC" or not symbol["st_value"]:
+                    continue
+                name = symbol.name
+                # Legacy mangling ends the name with a hash (``…18__cortex_m_rt_main17h…E``),
+                # v0 mangling escapes it (``…3rtt18___cortex_m_rt_main``).
+                legacy = f"{len(ENTRY_FUNCTION)}{ENTRY_FUNCTION}17h"
+                if name == ENTRY_FUNCTION or name.endswith(ENTRY_FUNCTION) or legacy in name:
+                    found.setdefault("entry", int(symbol["st_value"]))
+                elif name == "main":
+                    found.setdefault("main", int(symbol["st_value"]))
+    except (OSError, ELFError):
+        return None
+    address = found.get("entry", found.get("main"))
+    return address & ~1 if address is not None else None

@@ -1,0 +1,38 @@
+{
+  "measurements": [
+    {
+      "size_kib": 64,
+      "edits": 30,
+      "open_ms": 26.39,
+      "edit_median_ms": 3.6,
+      "edit_p95_ms": 9.32,
+      "max_qt_heartbeat_gap_ms": 5.77,
+      "bridge_bytes": 2040742.0
+    },
+    {
+      "size_kib": 512,
+      "edits": 30,
+      "open_ms": 19.0,
+      "edit_median_ms": 7.35,
+      "edit_p95_ms": 9.21,
+      "max_qt_heartbeat_gap_ms": 8.92,
+      "bridge_bytes": 16286272.0
+    },
+    {
+      "size_kib": 2048,
+      "edits": 30,
+      "open_ms": 39.61,
+      "edit_median_ms": 26.87,
+      "edit_p95_ms": 39.32,
+      "max_qt_heartbeat_gap_ms": 24.1,
+      "bridge_bytes": 65127899.0
+    }
+  ],
+  "note": "Synthetic edits, headless Qt; not human typing latency.",
+  "environment": {
+    "os": "Darwin",
+    "architecture": "arm64",
+    "python": "3.13.5",
+    "pyside6": "6.12.0"
+  }
+}

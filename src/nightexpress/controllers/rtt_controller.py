@@ -17,7 +17,8 @@ from nightexpress.i18n import N_, _
 from nightexpress.models.state import ProjectModel, UploadModel
 from nightexpress.services.probe_rs import ProbeRsError
 from nightexpress.services.rtt_service import RttService, has_rtt
-from nightexpress.views.main_window import RTT_TAB, MainWindow
+from nightexpress.views.bottom_panel_view import RTT_TAB
+from nightexpress.views.main_window import MainWindow
 from nightexpress.views.panels.rtt_panel import IDLE_TEXT
 
 NO_RTT_TEXT = N_(

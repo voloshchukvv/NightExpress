@@ -1,0 +1,39 @@
+# A module the "Add module" dialog can add to a project. The snippets are Jinja2:
+# p (the name of the peripherals from embassy_stm32::init), bus, scl, sda (the chosen pins) and
+# i2c (this module's device on the shared bus, e.g. RefCellDevice::new(&i2c1)).
+id = "ina219"
+name = "INA219"
+module = "ina219"   # the driver becomes src/ina219.rs, used through `mod ina219;`
+bus = "i2c"
+
+# Module pin -> board pin. The load goes in series through VIN+ and VIN− (the screw terminals).
+wiring = [["VCC", "3.3V"], ["GND", "GND"], ["SCL", "{scl}"], ["SDA", "{sda}"]]
+
+init = """
+// INA219 on {{ bus }} (added by "Add module"). Another shunt than 0.1 Ω: ina219::Ina219::with_address(…, 0x40, milliohms).
+let mut ina = ina219::Ina219::new({{ i2c }});
+match ina.init() {
+    Ok(()) => defmt::info!("INA219 found at 0x40"),
+    Err(_) => defmt::error!("INA219 does not answer at 0x40: check the wires, 3.3 V and A0/A1"),
+}
+"""
+
+loop = """
+if let Ok(r) = ina.read() {
+    defmt::info!(
+        "INA219: {}.{=i32:02} V | {}.{} mA | {} mW",
+        r.bus_mv / 1000, (r.bus_mv % 1000) / 10,
+        r.current_ua / 1000, (r.current_ua % 1000).abs() / 100, r.power_mw,
+    );
+}
+"""
+
+[description]
+uk = "Вимірювач струму, напруги й потужності (фіолетові модулі з INA219 і шунтом 0,1 Ом): до 26 В і ±3,2 А. Значення йдуть у вкладку RTT."
+en = "Current, voltage and power meter (the purple modules with an INA219 and a 0.1 Ω shunt): up to 26 V and ±3.2 A. The values go to the RTT tab."
+es = "Medidor de corriente, tensión y potencia (los módulos morados con INA219 y shunt de 0,1 Ω): hasta 26 V y ±3,2 A. Los valores van a la pestaña RTT."
+fr = "Mesure de courant, de tension et de puissance (les modules violets avec un INA219 et un shunt de 0,1 Ω) : jusqu’à 26 V et ±3,2 A. Les valeurs vont dans l’onglet RTT."
+de = "Strom-, Spannungs- und Leistungsmesser (die violetten Module mit INA219 und 0,1-Ω-Shunt): bis 26 V und ±3,2 A. Die Werte erscheinen in der Registerkarte RTT."
+pt_BR = "Medidor de corrente, tensão e potência (os módulos roxos com INA219 e shunt de 0,1 Ω): até 26 V e ±3,2 A. Os valores vão para a aba RTT."
+pl = "Miernik prądu, napięcia i mocy (fioletowe moduły z INA219 i bocznikiem 0,1 Ω): do 26 V i ±3,2 A. Wartości trafiają na kartę RTT."
+zh_CN = "电流、电压和功率计（带 INA219 和 0.1 Ω 分流电阻的紫色模块）：最高 26 V、±3.2 A。数值会显示在 RTT 标签页中。"

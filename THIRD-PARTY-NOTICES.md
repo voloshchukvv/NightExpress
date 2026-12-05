@@ -1,7 +1,7 @@
 # Third-party notices
 
 NightExpress itself is released under the MIT License; its project templates,
-peripheral drivers, the code generated from them and the reference firmware
+module drivers, the code generated from them and the reference firmware
 are under 0BSD (see `LICENSE`).
 It uses the third-party components listed below. Each of them stays under its
 own license; nothing here changes those terms.

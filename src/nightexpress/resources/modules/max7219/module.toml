@@ -1,0 +1,58 @@
+# A module the "Add module" dialog can add to a project. The snippets are Jinja2:
+# p (the name of the peripherals from embassy_stm32::init), bus (e.g. SPI1) and the chosen pins
+# sck, mosi, cs. A module on SPI creates its bus itself, here in init.
+id = "max7219"
+name = "MAX7219 LED matrix"
+module = "max7219"   # the driver becomes src/max7219.rs, used through `mod max7219;`
+bus = "spi"
+
+# Module pin -> board pin, in the order of the input header (the side with DIN).
+wiring = [
+    ["VCC", "5V"],
+    ["GND", "GND"],
+    ["DIN", "{mosi}"],
+    ["CS", "{cs}"],
+    ["CLK", "{sck}"],
+]
+
+init = """
+// MAX7219 matrices on {{ bus }}: CLK = {{ sck }}, DIN = {{ mosi }}, CS = {{ cs }} (added by "Add module").
+// How many in the chain: the 4 below (a single matrix: 1); a single module with a DIP chip: max7219::Layout::Generic.
+let mut matrix = {
+    use embassy_stm32::gpio::{Level, Output, Speed};
+    let mut config = embassy_stm32::spi::Config::default();
+    config.frequency = embassy_stm32::time::Hertz(1_000); // first the slowest: it tells the bus clock (÷256)
+    let mut spi = embassy_stm32::spi::Spi::new_blocking_txonly({{ p }}.{{ bus }}, {{ p }}.{{ sck }}, {{ p }}.{{ mosi }}, config);
+    // Then 5 MHz (the MAX7219 takes 10), or half the bus clock if that is less (embassy stops on a faster one).
+    config.frequency = embassy_stm32::time::Hertz((spi.get_current_config().frequency.0 * 128).min(5_000_000));
+    let _ = spi.set_config(&config);
+    max7219::Max7219::<_, _, 4>::new(spi, Output::new({{ p }}.{{ cs }}, Level::High, Speed::VeryHigh), max7219::Layout::Fc16)
+};
+let mut matrix_count: i32 = 0;
+match matrix.init() {
+    Ok(()) => {
+        matrix.draw_text(1, 0, "Hi!", true);
+        let _ = matrix.flush();
+        defmt::info!("MAX7219: {} LEDs wide; text mirrored or turned: the Layout, upside down: matrix.set_flipped(true)", matrix.width());
+    }
+    Err(_) => defmt::error!("MAX7219: the SPI bus failed"),
+}
+"""
+
+loop = """
+// The matrices: a counter that changes on every turn of the loop.
+matrix_count = matrix_count.wrapping_add(1);
+matrix.clear();
+matrix.draw_number(1, 0, matrix_count, true);
+let _ = matrix.flush();
+"""
+
+[description]
+uk = "Світлодіодні матриці 8×8 на MAX7219: одна або ланцюжок (модулі «4 в 1» FC-16, 32×8). Після прошивання на них з'являться привітання і лічильник."
+en = "8×8 LED matrices with a MAX7219: one, or a chain (the \"4 in 1\" FC-16 modules, 32×8). After flashing, they show a greeting and a counter."
+es = "Matrices LED de 8×8 con MAX7219: una o una cadena (los módulos «4 en 1» FC-16, 32×8). Tras grabar el firmware, muestran un saludo y un contador."
+fr = "Matrices LED 8×8 avec un MAX7219 : une seule ou une chaîne (les modules « 4 en 1 » FC-16, 32×8). Après le flashage, elles affichent un salut et un compteur."
+de = "8×8-LED-Matrizen mit MAX7219: eine oder eine Kette (die „4 in 1“-Module FC-16, 32×8). Nach dem Flashen zeigen sie einen Gruß und einen Zähler."
+pt_BR = "Matrizes de LED 8×8 com MAX7219: uma ou uma cadeia (os módulos \"4 em 1\" FC-16, 32×8). Depois da gravação, elas mostram uma saudação e um contador."
+pl = "Matryce LED 8×8 z MAX7219: jedna lub łańcuch (moduły „4 w 1” FC-16, 32×8). Po wgraniu pokazują powitanie i licznik."
+zh_CN = "带 MAX7219 的 8×8 LED 点阵：单块或级联（\"4 合 1\" FC-16 模块，32×8）。烧录后，会显示问候语和计数器。"

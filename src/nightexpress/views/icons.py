@@ -153,6 +153,25 @@ def file_icon(file_name: str, color: str | None = None) -> QIcon:
     return icon(file_icon_name(file_name), color or palette.TEXT_MUTED)
 
 
+APP_ICON_SIZES = (16, 32, 64, 128, 256, 512)
+
+
+@lru_cache(maxsize=1)
+def app_icon() -> QIcon:
+    """The application's own icon (window, taskbar), in its own colours."""
+    file = resources.files("nightexpress") / "resources" / "icons" / "app" / "nightexpress.svg"
+    renderer = QSvgRenderer(QByteArray(file.read_bytes()))
+    result = QIcon()
+    for size in APP_ICON_SIZES:
+        picture = QImage(size, size, QImage.Format.Format_ARGB32_Premultiplied)
+        picture.fill(Qt.GlobalColor.transparent)
+        painter = QPainter(picture)
+        renderer.render(painter, QRectF(0, 0, size, size))
+        painter.end()
+        result.addPixmap(QPixmap.fromImage(picture))
+    return result
+
+
 def dot_icon(color: str) -> QIcon:
     """A filled dot: the "unsaved changes" mark."""
     return _remember(_dot_icon(str(color), _token(color)), dot_icon, color)

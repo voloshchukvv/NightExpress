@@ -163,11 +163,6 @@ def forget(owner: object, key: object) -> None:
         callbacks.pop(key, None)
 
 
-def forget_text(setter: Callable[..., object], *args: object) -> None:
-    """The ``live()`` text of ``setter`` is replaced by a text that is not translated."""
-    forget(setter.__self__, (setter.__name__, *args))  # type: ignore[attr-defined]
-
-
 def _phase(key: object) -> int:
     """Texts set by live() first, then the methods that show a state (they may set the same
     widgets and know better), then the rest, e.g. sizes measured from the new texts."""

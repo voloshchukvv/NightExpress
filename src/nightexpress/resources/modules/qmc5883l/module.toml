@@ -1,0 +1,41 @@
+# A module the "Add module" dialog can add to a project. The snippets are Jinja2:
+# p (the name of the peripherals from embassy_stm32::init), bus, scl, sda (the chosen pins) and
+# i2c (this module's device on the shared bus, e.g. RefCellDevice::new(&i2c1)).
+id = "qmc5883l"
+name = "QMC5883L / HMC5883L (GY-271)"
+module = "qmc5883l"   # the driver becomes src/qmc5883l.rs, used through `mod qmc5883l;`
+bus = "i2c"
+
+# Module pin -> board pin, in the order of the GY-271 header. DRDY stays free.
+wiring = [["VCC", "3.3V"], ["GND", "GND"], ["SCL", "{scl}"], ["SDA", "{sda}"]]
+
+init = """
+// Compass (QMC5883L or HMC5883L) on {{ bus }} (added by "Add module").
+let mut compass = qmc5883l::Compass::new({{ i2c }});
+match compass.init() {
+    Ok(qmc5883l::Chip::Qmc5883l) => defmt::info!("compass: QMC5883L found at 0x0D"),
+    Ok(qmc5883l::Chip::Hmc5883l) => defmt::info!("compass: HMC5883L found at 0x1E"),
+    Err(qmc5883l::Error::UnknownDevice) => defmt::error!("compass: something at 0x1E, but not an HMC5883L"),
+    Err(_) => defmt::error!("compass does not answer at 0x0D/0x1E: check the wires and 3.3 V"),
+}
+"""
+
+loop = """
+if let Ok(r) = compass.read() {
+    let heading = r.heading_decidegrees();
+    defmt::info!(
+        "compass: {} {} {} mG | heading {}.{} deg",
+        r.field_mg[0], r.field_mg[1], r.field_mg[2], heading / 10, heading % 10,
+    );
+}
+"""
+
+[description]
+uk = "Магнітометр, тобто компас (модуль GY-271 з QMC5883L або HMC5883L; також компас GY-87). Поле по трьох осях і курс ідуть у вкладку RTT."
+en = "Magnetometer, that is a compass (the GY-271 module with a QMC5883L or an HMC5883L; also the compass of a GY-87). The field on three axes and the heading go to the RTT tab."
+es = "Magnetómetro, es decir, una brújula (el módulo GY-271 con QMC5883L o HMC5883L; también la brújula del GY-87). El campo en tres ejes y el rumbo van a la pestaña RTT."
+fr = "Magnétomètre, c’est-à-dire une boussole (le module GY-271 avec un QMC5883L ou un HMC5883L ; aussi la boussole du GY-87). Le champ sur trois axes et le cap vont dans l’onglet RTT."
+de = "Magnetometer, also ein Kompass (das Modul GY-271 mit QMC5883L oder HMC5883L; auch der Kompass des GY-87). Das Feld auf drei Achsen und die Richtung erscheinen in der Registerkarte RTT."
+pt_BR = "Magnetômetro, ou seja, uma bússola (o módulo GY-271 com QMC5883L ou HMC5883L; também a bússola do GY-87). O campo nos três eixos e o rumo vão para a aba RTT."
+pl = "Magnetometr, czyli kompas (moduł GY-271 z QMC5883L lub HMC5883L; także kompas GY-87). Pole w trzech osiach i kierunek trafiają na kartę RTT."
+zh_CN = "磁力计，也就是指南针（带 QMC5883L 或 HMC5883L 的 GY-271 模块；也适用于 GY-87 上的指南针）。三轴磁场和航向会显示在 RTT 标签页中。"

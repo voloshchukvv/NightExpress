@@ -81,6 +81,7 @@ def make_context(
         "flash_kb": chip.flash_kb,
         "ram_kb": chip.ram_kb,
         "embassy_feature": chip.embassy_feature,
+        "embassy_features": "".join(f'"{f}", ' for f in chip.embassy_extra_features),
         "target_triple": chip.target_triple,
         "core_description": core_description(chip),
         "upload_method": (upload_method or board.default_upload_method).value,

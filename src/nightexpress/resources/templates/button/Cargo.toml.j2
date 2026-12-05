@@ -6,7 +6,7 @@ publish = false
 
 [dependencies]
 # One HAL for all STM32s: the chip is a feature; `memory-x` generates memory.x ({{ flash_kb }}K flash / {{ ram_kb }}K RAM).
-embassy-stm32 = { version = "0.6.0", features = ["{{ embassy_feature }}", "memory-x"] }
+embassy-stm32 = { version = "0.6.0", features = ["{{ embassy_feature }}", {{ embassy_features }}"memory-x"] }
 cortex-m = { version = "0.7.7", features = ["critical-section-single-core"] }
 cortex-m-rt = "0.7.5"
 panic-halt = "1.0.0"

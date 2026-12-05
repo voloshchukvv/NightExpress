@@ -24,8 +24,8 @@ SOFTWARE.
 
 This license covers the NightExpress source code and its board/chip catalog.
 
-The project templates (src/nightexpress/resources/templates/), the peripheral
-drivers (src/nightexpress/resources/peripherals/), the code that NightExpress
+The project templates (src/nightexpress/resources/templates/), the module
+drivers (src/nightexpress/resources/modules/), the code that NightExpress
 generates from them for your projects, and the reference firmware
 (reference/) are not under the MIT License above but under the Zero-Clause BSD
 license below: you may use that code in your own projects under any license,

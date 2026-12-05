@@ -24,8 +24,9 @@ from nightexpress.services.board_catalog import BoardCatalog
 from nightexpress.services.cargo_service import BuildResult, CargoService
 from nightexpress.services.elf_tools import ElfToolsError, memory_usage
 from nightexpress.services.process_runner import ProcessOutcome
+from nightexpress.views.bottom_panel_view import BUILD_TAB, PROBLEMS_TAB
 from nightexpress.views.formatting import decimal, memory_report, percent
-from nightexpress.views.main_window import BUILD_TAB, PROBLEMS_TAB, MainWindow
+from nightexpress.views.main_window import MainWindow
 from nightexpress.views.toolbar_view import PROFILE_NAMES, board_label
 
 MEMORY_WARNING_PERCENT = 90
@@ -114,7 +115,10 @@ class BuildController(QObject):
         if target is None:
             return False
         project_dir, board, chip = target
-        first_build = not (project_dir / "target" / chip.target_triple).exists()
+        config = self._project.config
+        first_build = not (
+            (config.root_path if config else project_dir) / "target" / chip.target_triple
+        ).exists()
         profile = self._project.build_profile
         self._build.append_log(
             _("Запуск збірки проєкту «{name}» ({profile}) для {board}…").format(
@@ -132,7 +136,12 @@ class BuildController(QObject):
             )
         self._build.set_state(OperationState.RUNNING)
         self._started = time.monotonic()
-        self._cargo.build(project_dir, profile)
+        if config is not None and config.workspace_root is not None:
+            self._cargo.build(
+                project_dir, profile, package=config.name, workspace_root=config.workspace_root
+            )
+        else:
+            self._cargo.build(project_dir, profile)
         return True
 
     def clean(self) -> bool:
@@ -141,7 +150,11 @@ class BuildController(QObject):
             return False
         self._build.append_log(_("Очищаю збірку (cargo clean)…"))
         self._build.set_state(OperationState.RUNNING)
-        self._cargo.clean(target[0])
+        config = self._project.config
+        if config is not None and config.workspace_root is not None:
+            self._cargo.clean(target[0], package=config.name)
+        else:
+            self._cargo.clean(target[0])
         return True
 
     def cancel(self) -> None:
@@ -173,7 +186,7 @@ class BuildController(QObject):
             return
         path = Path(file)
         if not path.is_absolute():
-            path = config.path / path
+            path = config.root_path / path
         if not path.is_file():
             self._window.show_message(_("Файл {file} не знайдено").format(file=file))
             return
@@ -193,7 +206,7 @@ class BuildController(QObject):
         if config is None:
             return False
         try:
-            return path.resolve().is_relative_to(config.path.resolve())
+            return path.resolve().is_relative_to(config.root_path.resolve())
         except OSError:
             return False
 

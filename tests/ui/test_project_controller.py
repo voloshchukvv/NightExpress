@@ -206,6 +206,53 @@ def test_open_non_cargo_folder_shows_error(env: Env, tmp_path: Path) -> None:
     assert env.project.config is None
 
 
+def test_workspace_selects_package_remembers_choice_and_opens_root_tree(env: Env, tmp_path):
+    root = tmp_path / "workspace"
+    root.mkdir()
+    (root / "Cargo.toml").write_text('[workspace]\nmembers = ["firmware", "other"]\n')
+    for name in ("firmware", "other"):
+        package = root / name
+        (package / "src").mkdir(parents=True)
+        (package / "Cargo.toml").write_text(f'[package]\nname = "{name}"\nversion = "0.1.0"\n')
+        (package / "src/main.rs").write_text("fn main() {}\n")
+    choices = []
+
+    def choose(root, packages, current=None):
+        choices.append(current)
+        return root / ("other" if current else "firmware")
+
+    env.window.ask_workspace_package = choose
+    before = (root / "Cargo.toml").read_text()
+    assert env.controller.open_project(root)
+    config = env.project.config
+    assert config.path == root / "firmware" and config.root_path == root
+    assert env.window.editor_tabs.current_path == root / "firmware/src/main.rs"
+    assert env.window.file_tree.root == root
+    assert root / "other/src/main.rs" in env.controller.quick_open_files()
+    assert env.settings.workspace_package(root) == root / "firmware"
+    assert env.window.actions_by_name["workspace_package"].isVisible()
+    assert (root / "Cargo.toml").read_text() == before
+    assert env.controller.select_workspace_package()
+    assert env.project.config.path == root / "other"
+    assert env.settings.workspace_package(root) == root / "other"
+    assert env.controller.close_project()
+    assert env.controller.open_project(root)
+    assert env.project.config.path == root / "other" and len(choices) == 2
+
+
+def test_cancelled_workspace_selection_keeps_current_project(env: Env, project_copy, tmp_path):
+    assert env.controller.open_project(project_copy)
+    root = tmp_path / "workspace"
+    root.mkdir()
+    (root / "Cargo.toml").write_text('[workspace]\nmembers = ["one", "two"]\n')
+    for name in ("one", "two"):
+        (root / name).mkdir()
+        (root / name / "Cargo.toml").write_text(f'[package]\nname = "{name}"\n')
+    env.window.ask_workspace_package = lambda *_: None
+    assert not env.controller.open_project(root)
+    assert env.project.config.path == project_copy
+
+
 def test_missing_recent_project_is_forgotten(env: Env, tmp_path: Path) -> None:
     gone = tmp_path / "gone"
     env.app.set_recent_projects([gone])
@@ -556,14 +603,14 @@ def test_external_change_is_reread_quietly(env: Env, project_copy: Path) -> None
     env.controller.open_project(project_copy)
     main = project_copy / "src" / "main.rs"
     env.controller.check_external_changes()  # nothing changed: nothing happens
-    assert env.window.activity_status.text() == ""
+    assert env.window.status_bar.activity_status.text() == ""
 
     main.write_text("// from git\n")
     _touch_later(main)
     env.controller.check_external_changes()
     assert env.window.editor_tabs.text(main) == "// from git\n"
     assert not env.project.has_unsaved_changes
-    assert "main.rs оновлено з диска" in env.window.activity_status.text()
+    assert "main.rs оновлено з диска" in env.window.status_bar.activity_status.text()
     assert env.window.toasts.toasts == ()
 
 
@@ -573,7 +620,7 @@ def test_own_save_is_not_an_external_change(env: Env, project_copy: Path) -> Non
     env.type_text(main, "// mine\n")
     assert env.controller.save()
     env.controller.check_external_changes()
-    assert env.window.activity_status.text() == "" and env.window.toasts.toasts == ()
+    assert env.window.status_bar.activity_status.text() == "" and env.window.toasts.toasts == ()
 
 
 def test_external_change_with_unsaved_edits_offers_to_reload(env: Env, project_copy: Path) -> None:
@@ -801,3 +848,24 @@ def test_only_the_build_folder_of_the_project_is_hidden(env: Env, project_copy: 
     tree = env.window.file_tree
     assert tree.is_service(project_copy / "target" / "debug")
     assert not tree.is_service(project_copy / "src" / "target" / "mod.rs")
+
+
+def test_a_recent_workspace_keeps_its_chip_after_the_package_left(env: Env, project_copy, tmp_path):
+    """The package chosen last time is no longer a member: the label comes from the default one."""
+    root = tmp_path / "workspace"
+    root.mkdir()
+    (root / "Cargo.toml").write_text('[workspace]\nmembers = ["blinky"]\n')
+    shutil.move(project_copy, root / "blinky")
+    env.settings.set_workspace_package(root, root / "gone")
+    env.app.set_recent_projects([root])
+    (recent,) = env.controller.recent_projects()
+    assert recent.chip_label == "STM32F103C6T6A"
+
+
+def test_a_path_ending_in_a_backslash_is_a_folder_not_a_file(env: Env, project_copy: Path) -> None:
+    """On Windows "src\\new\\" names a folder: it must not become a file "new"."""
+    env.controller.open_project(project_copy)
+    env.window.ask_text = lambda *args, **kwargs: "src\\new\\"
+    assert not env.controller.new_file()
+    assert not (project_copy / "src" / "new").exists()
+    assert "всередині теки проєкту" in env.errors[-1][1]

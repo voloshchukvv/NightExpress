@@ -1,0 +1,43 @@
+# A module the "Add module" dialog can add to a project. The snippets are Jinja2:
+# p (the name of the peripherals from embassy_stm32::init), bus, scl, sda (the chosen pins) and
+# i2c (this module's device on the shared bus, e.g. RefCellDevice::new(&i2c1)).
+id = "ds3231"
+name = "DS3231 RTC"
+module = "ds3231"   # the driver becomes src/ds3231.rs, used through `mod ds3231;`
+bus = "i2c"
+
+# Module pin -> board pin, in the order of the ZS-042 header. 32K and SQW stay free.
+wiring = [["SCL", "{scl}"], ["SDA", "{sda}"], ["VCC", "3.3V"], ["GND", "GND"]]
+
+init = """
+// DS3231 clock on {{ bus }} (added by "Add module"). At 0x68, like an MPU-6050: with both, set the MPU's AD0 high (0x69).
+let mut rtc = ds3231::Ds3231::new({{ i2c }});
+match rtc.lost_power() {
+    Ok(true) => {
+        // The clock stopped (first power-up, no coin cell): start it at this time. Put the time now here, flash, then remove this set.
+        let _ = rtc.set(&ds3231::DateTime::new(2026, 1, 1, 12, 0, 0));
+        defmt::warn!("DS3231: the clock had stopped; set to 2026-01-01 12:00:00");
+    }
+    Ok(false) => defmt::info!("DS3231 found at 0x68, the clock runs"),
+    Err(_) => defmt::error!("DS3231 does not answer at 0x68: check the wires and 3.3 V"),
+}
+"""
+
+loop = """
+if let Ok(t) = rtc.read() {
+    defmt::info!(
+        "DS3231: {=u16}-{=u8:02}-{=u8:02} {=u8:02}:{=u8:02}:{=u8:02}",
+        t.year, t.month, t.day, t.hours, t.minutes, t.seconds,
+    );
+}
+"""
+
+[description]
+uk = "Точний годинник реального часу з батарейкою (модуль ZS-042 з DS3231): дата й час ідуть, навіть коли плату вимкнено. Час іде у вкладку RTT."
+en = "Accurate real-time clock with a coin cell (the ZS-042 module with a DS3231): the date and time keep going while the board is off. The time goes to the RTT tab."
+es = "Reloj de tiempo real preciso con pila (el módulo ZS-042 con DS3231): la fecha y la hora siguen aunque la placa esté apagada. La hora va a la pestaña RTT."
+fr = "Horloge temps réel précise avec pile (le module ZS-042 avec un DS3231) : la date et l’heure continuent même carte éteinte. L’heure va dans l’onglet RTT."
+de = "Genaue Echtzeituhr mit Knopfzelle (das Modul ZS-042 mit DS3231): Datum und Uhrzeit laufen weiter, auch wenn die Platine aus ist. Die Uhrzeit erscheint in der Registerkarte RTT."
+pt_BR = "Relógio de tempo real preciso com bateria (o módulo ZS-042 com DS3231): a data e a hora continuam mesmo com a placa desligada. A hora vai para a aba RTT."
+pl = "Dokładny zegar czasu rzeczywistego z baterią (moduł ZS-042 z DS3231): data i godzina płyną dalej, nawet gdy płytka jest wyłączona. Czas trafia na kartę RTT."
+zh_CN = "带纽扣电池的高精度实时时钟（带 DS3231 的 ZS-042 模块）：开发板断电时日期和时间也会继续走。时间会显示在 RTT 标签页中。"

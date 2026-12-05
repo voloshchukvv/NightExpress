@@ -7,7 +7,8 @@ from PySide6.QtCore import QRect
 from PySide6.QtWidgets import QWidget
 
 from nightexpress.models.state import Screen
-from nightexpress.views.main_window import UART_TAB, MainWindow
+from nightexpress.views.bottom_panel_view import UART_TAB
+from nightexpress.views.main_window import MainWindow
 from nightexpress.views.tips import Tip, TipTour
 
 pytestmark = pytest.mark.ui
@@ -77,5 +78,5 @@ def test_first_run_tour_points_at_device_upload_and_uart(qtbot, dispose) -> None
         assert tour.bubble.x() <= center <= tour.bubble.geometry().right()  # aimed at it
     assert titles == ["Виберіть пристрій", "Зібрати й прошити", "Вивід плати — у вкладці UART"]
     assert window.bottom_panel.isVisible()  # the UART tip shows the panel first
-    tab = window.bottom_tabs.tabBar().tabRect(UART_TAB)
+    tab = window.bottom_panel.tabs.tabBar().tabRect(UART_TAB)
     assert tab.width() > 0

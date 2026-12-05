@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import sys
 from collections.abc import Iterable
 from pathlib import Path
 
@@ -25,7 +24,7 @@ from PySide6.QtWidgets import (
 
 from nightexpress.i18n import N_, Text, _, live, redo_on_switch
 from nightexpress.models.entities import ExampleDefinition, RecentProject, ToolStatus
-from nightexpress.views.formatting import home_relative, relative_day
+from nightexpress.views.formatting import REVEAL_TEXT, home_relative, relative_day
 from nightexpress.views.icons import LABEL_ICON_SIZE, label_icon
 from nightexpress.views.settings_panel import AppSettingsPanel
 from nightexpress.views.theme import palette
@@ -52,8 +51,6 @@ ENVIRONMENT_ROWS = (
 # Rows for tools nothing uses yet: missing is not a problem, so no warning colour.
 NOT_USED_YET = {"rust-analyzer": N_("необов'язково")}
 
-
-REVEAL_TEXT = N_("Показати у Finder") if sys.platform == "darwin" else N_("Показати в теці")
 
 # Example id -> icon on the start-screen card (unknown examples get a generic one).
 EXAMPLE_ICONS = {

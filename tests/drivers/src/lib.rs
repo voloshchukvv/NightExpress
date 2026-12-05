@@ -1,9 +1,43 @@
-//! Every driver of src/nightexpress/resources/peripherals, built for the computer so that its
-//! `#[cfg(test)]` tests run (tests/unit/test_peripherals.py checks that none is missing here).
+//! Every driver of src/nightexpress/resources/modules, built for the computer so that its
+//! `#[cfg(test)]` tests run (tests/unit/test_modules.py checks that none is missing here).
 
-#[path = "../../../src/nightexpress/resources/peripherals/bmp180/bmp180.rs"]
+#[path = "../../../src/nightexpress/resources/modules/bmp180/bmp180.rs"]
 pub mod bmp180;
-#[path = "../../../src/nightexpress/resources/peripherals/bmp280/bmp280.rs"]
+#[path = "../../../src/nightexpress/resources/modules/bmp280/bmp280.rs"]
 pub mod bmp280;
-#[path = "../../../src/nightexpress/resources/peripherals/mpu6050/mpu6050.rs"]
+#[path = "../../../src/nightexpress/resources/modules/mpu6050/mpu6050.rs"]
 pub mod mpu6050;
+#[path = "../../../src/nightexpress/resources/modules/ili9341/ili9341.rs"]
+pub mod ili9341;
+#[path = "../../../src/nightexpress/resources/modules/pcd8544/pcd8544.rs"]
+pub mod pcd8544;
+#[path = "../../../src/nightexpress/resources/modules/ssd1306/ssd1306.rs"]
+pub mod ssd1306;
+#[path = "../../../src/nightexpress/resources/modules/lcd1602/lcd1602.rs"]
+pub mod lcd1602;
+#[path = "../../../src/nightexpress/resources/modules/aht20/aht20.rs"]
+pub mod aht20;
+#[path = "../../../src/nightexpress/resources/modules/sht3x/sht3x.rs"]
+pub mod sht3x;
+#[path = "../../../src/nightexpress/resources/modules/ds3231/ds3231.rs"]
+pub mod ds3231;
+#[path = "../../../src/nightexpress/resources/modules/bh1750/bh1750.rs"]
+pub mod bh1750;
+#[path = "../../../src/nightexpress/resources/modules/ina219/ina219.rs"]
+pub mod ina219;
+#[path = "../../../src/nightexpress/resources/modules/qmc5883l/qmc5883l.rs"]
+pub mod qmc5883l;
+#[path = "../../../src/nightexpress/resources/modules/st7735/st7735.rs"]
+pub mod st7735;
+#[path = "../../../src/nightexpress/resources/modules/st7789/st7789.rs"]
+pub mod st7789;
+#[path = "../../../src/nightexpress/resources/modules/ws2812/ws2812.rs"]
+pub mod ws2812;
+#[path = "../../../src/nightexpress/resources/modules/max7219/max7219.rs"]
+pub mod max7219;
+#[path = "../../../src/nightexpress/resources/modules/rc522/rc522.rs"]
+pub mod rc522;
+#[path = "../../../src/nightexpress/resources/modules/ds1302/ds1302.rs"]
+pub mod ds1302;
+#[path = "../../../src/nightexpress/resources/modules/hcsr04/hcsr04.rs"]
+pub mod hcsr04;

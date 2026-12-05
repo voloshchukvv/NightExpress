@@ -33,6 +33,7 @@ CMD_EXTENDED_ERASE = 0x44
 
 BAUD_RATE = 115200
 BLOCK_SIZE = 256
+FLASH_BASE = 0x0800_0000  # main flash of every STM32 the bootloader writes
 SYNC_ATTEMPTS = 3
 DEFAULT_TIMEOUT_S = 1.0
 ERASE_TIMEOUT_S = 30.0
@@ -57,6 +58,7 @@ class BootloaderErrorKind(Enum):
     PROTECTED = "protected"
     WRONG_CHIP = "wrong_chip"
     TOO_LARGE = "too_large"
+    BAD_ADDRESS = "bad_address"
     VERIFY_FAILED = "verify_failed"
     CANCELLED = "cancelled"
 
@@ -84,6 +86,12 @@ HINTS = {
     ),
     BootloaderErrorKind.WRONG_CHIP: N_("Відповів інший чип, ніж той, для якого зібрано проєкт."),
     BootloaderErrorKind.TOO_LARGE: N_("Прошивка більша за flash цього чипа."),
+    BootloaderErrorKind.BAD_ADDRESS: (
+        N_(
+            "Прошивка зібрана не для адрес flash цього чипа: перевірте чип у Cargo.toml (feature "
+            "embassy-stm32) або власний memory.x проєкту."
+        )
+    ),
     BootloaderErrorKind.VERIFY_FAILED: N_("Записане не збігається з прошивкою. Спробуйте ще раз."),
     BootloaderErrorKind.CANCELLED: N_("Прошивання зупинено."),
 }
@@ -256,6 +264,16 @@ def flash_image(
             ),
         )
     data = _pad(image.data)
+    end, limit = image.address + len(data), FLASH_BASE + flash_bytes
+    # Checked before the erase: an image that cannot be written must not wipe the chip.
+    bad_start = image.address % 4 or not FLASH_BASE <= image.address < limit
+    if bad_start or end > limit:
+        raise BootloaderError(
+            BootloaderErrorKind.BAD_ADDRESS if bad_start else BootloaderErrorKind.TOO_LARGE,
+            _(
+                "образ 0x{start:08X}–0x{end:08X} не вміщується у flash 0x{base:08X}–0x{limit:08X}"
+            ).format(start=image.address, end=end, base=FLASH_BASE, limit=limit),
+        )
     boot = Bootloader(transport)
 
     progress(UploadProgress(UploadStage.CONNECTING))

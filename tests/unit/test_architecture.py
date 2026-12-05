@@ -182,7 +182,8 @@ CYRILLIC = re.compile(r"[А-Яа-яІіЇїЄєҐґ]")
 
 
 def _python_files() -> list[Path]:
-    return [p for folder in ("src", "tests", "scripts") for p in (ROOT / folder).rglob("*.py")]
+    folders = ("src", "tests", "scripts", "packaging")
+    return [p for folder in folders for p in (ROOT / folder).rglob("*.py")]
 
 
 def test_comments_and_docstrings_are_in_english() -> None:
@@ -207,7 +208,13 @@ def test_comments_and_docstrings_are_in_english() -> None:
 def test_project_documents_are_in_english() -> None:
     """The project's own Markdown (not the templates of generated projects); code
     spans may quote data, e.g. a name table of a theme."""
-    documents = [p for p in ROOT.rglob("*.md") if not set(p.parts) & IGNORED_DIRECTORIES]
+    documents = [
+        p
+        for p in ROOT.rglob("*.md")
+        if not set(p.parts) & IGNORED_DIRECTORIES
+        # The help articles are part of the interface: one copy per language.
+        and not (p.parent.parent.name == "help" and p.parent.name != "en")
+    ]
     found = []
     for path in documents:
         for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):

@@ -10,7 +10,7 @@ import json
 from importlib import resources
 from importlib.resources.abc import Traversable
 
-from nightexpress.models.entities import ChipPins, I2cBusPins
+from nightexpress.models.entities import ChipPins, I2cBusPins, SpiBusPins
 
 PINS_FILE = "pins.json"
 
@@ -31,6 +31,17 @@ def load_chip_pins(directory: Traversable | None = None) -> dict[str, ChipPins]:
                     tuple((scl, sda) for scl, sda in bus.get("pairs", ())),
                 )
                 for bus in chip["i2c"]
+            ),
+            spi=tuple(
+                SpiBusPins(
+                    bus["peripheral"],
+                    tuple(bus["sck"]),
+                    tuple(bus["mosi"]),
+                    tuple((sck, mosi) for sck, mosi in bus.get("pairs", ())),
+                    tuple(bus.get("miso", ())),
+                    tuple(tuple(group) for group in bus.get("groups", ())),
+                )
+                for bus in chip.get("spi", ())
             ),
         )
         for chip_id, chip in data["chips"].items()

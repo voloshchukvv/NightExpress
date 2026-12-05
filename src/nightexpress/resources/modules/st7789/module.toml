@@ -1,0 +1,72 @@
+# A module the "Add module" dialog can add to a project. The snippets are Jinja2:
+# p (the name of the peripherals from embassy_stm32::init), bus (e.g. SPI1) and the chosen pins
+# sck, mosi, cs, dc, rst. A module on SPI creates its bus itself, here in init.
+id = "st7789"
+name = "ST7789 IPS"
+module = "st7789"   # the driver becomes src/st7789.rs, used through `mod st7789;`
+bus = "spi"
+
+# Module pin -> board pin, in the order printed on most modules. A module without CS: leave
+# that wire out. BLK (the backlight) is on when left open or at 3.3 V.
+wiring = [
+    ["GND", "GND"],
+    ["VCC", "3.3V"],
+    ["SCL", "{sck}"],
+    ["SDA", "{mosi}"],
+    ["RES", "{rst}"],
+    ["DC", "{dc}"],
+    ["CS", "{cs}"],
+    ["BLK", "3.3V"],
+]
+
+init = """
+// ST7789 display on {{ bus }}: SCL = {{ sck }}, SDA = {{ mosi }}, CS = {{ cs }}, DC = {{ dc }}, RES = {{ rst }} (added by "Add module").
+// Another size: st7789::Panel::IPS_240X320, IPS_135X240, IPS_172X320, IPS_170X320 or IPS_240X280.
+let mut st7789 = {
+    use embassy_stm32::gpio::{Level, Output, Speed};
+    let mut config = embassy_stm32::spi::Config::default();
+    config.mode = embassy_stm32::spi::MODE_3; // modules without CS need it, the others take it too
+    config.frequency = embassy_stm32::time::Hertz(1_000); // first the slowest: it tells the bus clock (÷256)
+    let mut spi = embassy_stm32::spi::Spi::new_blocking_txonly({{ p }}.{{ bus }}, {{ p }}.{{ sck }}, {{ p }}.{{ mosi }}, config);
+    // Then 20 MHz, or half the bus clock if that is less (embassy stops on a faster one).
+    config.frequency = embassy_stm32::time::Hertz((spi.get_current_config().frequency.0 * 128).min(20_000_000));
+    let _ = spi.set_config(&config);
+    st7789::St7789::new(
+        spi,
+        Output::new({{ p }}.{{ cs }}, Level::High, Speed::VeryHigh),
+        Output::new({{ p }}.{{ dc }}, Level::Low, Speed::VeryHigh),
+        Output::new({{ p }}.{{ rst }}, Level::High, Speed::Low),
+        st7789::Panel::IPS_240X240,
+    )
+};
+// The set-up needs pauses of a few ms: busy-wait, with the core clock embassy set.
+let cycles_per_ms = embassy_stm32::rcc::clocks(&{{ p }}.RCC).sys.to_hertz().map_or(8_000_000, |hz| hz.0) / 1000;
+let mut st7789_frame: i32 = 0;
+match st7789.init(|ms| cortex_m::asm::delay(ms * cycles_per_ms)) {
+    Ok(()) => {
+        let _ = st7789.draw_text(10, 10, "NightExpress", st7789::WHITE, st7789::BLACK, 2);
+        let _ = st7789.fill_rect(10, 40, 70, 40, st7789::RED);
+        let _ = st7789.fill_rect(85, 40, 70, 40, st7789::GREEN);
+        let _ = st7789.fill_rect(160, 40, 70, 40, st7789::BLUE);
+        let _ = st7789.draw_text(10, 100, "Frame:", st7789::YELLOW, st7789::BLACK, 2);
+        defmt::info!("ST7789: picture sent; black screen: RES, DC or the panel size; colours wrong: st7789.set_inverted(true)");
+    }
+    Err(_) => defmt::error!("ST7789: the SPI bus failed"),
+}
+"""
+
+loop = """
+// The ST7789: a counter that changes on every turn of the loop.
+st7789_frame = st7789_frame.wrapping_add(1);
+let _ = st7789.draw_number(94, 100, st7789_frame, st7789::WHITE, st7789::BLACK, 2);
+"""
+
+[description]
+uk = "Кольоровий IPS-дисплей на SPI (ST7789): 240×240 (1,3–1,54\"), 240×320, 135×240 та інші розміри. Після прошивання на екрані з'являться напис, кольорові смуги й лічильник."
+en = "Colour IPS display on SPI (ST7789): 240×240 (1.3–1.54\"), 240×320, 135×240 and other sizes. After flashing, the screen shows a title, colour bars and a counter."
+es = "Pantalla IPS a color por SPI (ST7789): 240×240 (1,3–1,54\"), 240×320, 135×240 y otros tamaños. Tras grabar el firmware, la pantalla muestra un título, barras de color y un contador."
+fr = "Écran IPS couleur en SPI (ST7789) : 240×240 (1,3 à 1,54\"), 240×320, 135×240 et d’autres tailles. Après le flashage, l’écran affiche un titre, des barres de couleur et un compteur."
+de = "Farb-IPS-Display an SPI (ST7789): 240×240 (1,3–1,54\"), 240×320, 135×240 und weitere Größen. Nach dem Flashen zeigt der Bildschirm einen Titel, Farbbalken und einen Zähler."
+pt_BR = "Tela IPS colorida por SPI (ST7789): 240×240 (1,3–1,54\"), 240×320, 135×240 e outros tamanhos. Depois da gravação, a tela mostra um título, barras de cores e um contador."
+pl = "Kolorowy wyświetlacz IPS na SPI (ST7789): 240×240 (1,3–1,54\"), 240×320, 135×240 i inne rozmiary. Po wgraniu ekran pokazuje tytuł, kolorowe paski i licznik."
+zh_CN = "彩色 IPS 显示屏，SPI 接口（ST7789）：240×240（1.3–1.54\"）、240×320、135×240 等尺寸。烧录后，屏幕会显示标题、彩条和计数器。"

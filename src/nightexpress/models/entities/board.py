@@ -68,6 +68,49 @@ class I2cInfo:
 
 
 @dataclass(frozen=True)
+class SpiInfo:
+    """The SPI bus that modules (displays) are wired to on this board, with the usual pins for
+    the control lines such a module needs besides the bus: chip select, data/command, reset."""
+
+    peripheral: str  # e.g. "SPI1"
+    sck_pin: str
+    mosi_pin: str
+    cs_pin: str
+    dc_pin: str
+    rst_pin: str
+
+    def __post_init__(self) -> None:
+        pins = (self.sck_pin, self.mosi_pin, self.cs_pin, self.dc_pin, self.rst_pin)
+        for pin, role in zip(pins, ("sck", "mosi", "cs", "dc", "rst"), strict=True):
+            require_pin(pin, f"spi.{role}")
+        if len(set(pins)) != len(pins):
+            raise ValueError(f"spi: a pin is used twice in {pins}")
+
+
+class FeatureKind(Enum):
+    """What a board has besides the chip, shown when the board is chosen."""
+
+    SPI_FLASH = "spi_flash"  # value: size, e.g. "8 MB"
+    QSPI_FLASH = "qspi_flash"  # value: size
+    EXTERNAL_FLASH = "external_flash"  # value: size (the program may run from it: H7R/S)
+    SDRAM = "sdram"  # value: size, or empty when not known
+    DISPLAY = "display"  # value: what it is, e.g. '0.96" ST7735 TFT'
+    MICROSD = "microsd"
+    USB = "usb"  # value: the connector(s), e.g. "USB-C"
+    CRYSTAL = "crystal"  # value: frequency in MHz, e.g. "8"
+    STLINK = "stlink"  # a debug probe on the board (Nucleo)
+    RADIO = "radio"  # value: e.g. "Bluetooth LE 5"
+    RTC_BATTERY = "rtc_battery"
+    LCD_CONNECTOR = "lcd_connector"
+
+
+@dataclass(frozen=True)
+class BoardFeature:
+    kind: FeatureKind
+    value: str = ""
+
+
+@dataclass(frozen=True)
 class UploadMethodSupport:
     method: UploadMethod
     status: SupportStatus
@@ -87,9 +130,11 @@ class BoardDefinition:
     status: SupportStatus
     notes: str = ""
     i2c: I2cInfo | None = None  # the bus for modules; None: no I2C described
+    spi: SpiInfo | None = None  # the bus for displays; None: no SPI described
     # What people call the board ("Blue Pill", "Nucleo-F401RE"), all of them searched. The
     # first one is shown in brackets after the name: "STM32F103C6 (Blue Pill)".
     nicknames: tuple[str, ...] = ()
+    features: tuple[BoardFeature, ...] = ()  # what is on the board besides the chip
 
     @property
     def display_name(self) -> str:

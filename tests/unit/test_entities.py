@@ -45,6 +45,7 @@ def make_chip(**overrides: object) -> ChipDefinition:
         "idcode_address": 0xE0042000,
         "flash_size_address": 0x1FFFF7E0,
         "default_sysclk_hz": 8_000_000,
+        "max_sysclk_hz": 72_000_000,
         "bootloader": BootloaderInfo("F1", "USART1", "PA9", "PA10"),
     }
     fields.update(overrides)
@@ -306,6 +307,9 @@ def test_valid_project_names(name: str) -> None:
         ("fn", "зарезервоване"),
         ("Self", "зарезервоване"),
         ("x" * 65, "задовга"),
+        ("con", "Windows"),
+        ("Nul", "Windows"),
+        ("com3", "Windows"),
     ],
 )
 def test_invalid_project_names(name: str, fragment: str) -> None:
@@ -328,3 +332,20 @@ def test_the_serial_port_of_an_st_link_is_named() -> None:
     port = SerialPortInfo("/dev/cu.usbmodem1103", vid=0x0483, pid=0x374B)
     assert port.adapter_kind is AdapterKind.STLINK_VCP
     assert port.label == "usbmodem1103 — ST-Link VCP"
+
+
+def test_pins_come_from_the_marking() -> None:
+    from nightexpress.services.board_catalog import BoardCatalog
+
+    chips = {chip.id: chip for chip in BoardCatalog.load().chips}
+    assert chips["STM32F103C6"].package_pins == 48
+    assert chips["STM32F405RG"].package_pins == 64
+    assert chips["STM32H743VI"].package_pins == 100
+    assert chips["STM32WBA65CI"].package_pins == 48  # a five-letter line
+    assert chips["STM32G031F6"].package_pins == 20
+    assert all(chip.max_sysclk_hz >= chip.default_sysclk_hz for chip in chips.values())
+
+
+def test_the_fastest_clock_is_not_below_the_default() -> None:
+    with pytest.raises(ValueError, match="max_sysclk_hz"):
+        make_chip(max_sysclk_hz=1_000_000)

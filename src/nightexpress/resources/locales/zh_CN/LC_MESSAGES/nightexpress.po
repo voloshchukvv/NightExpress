@@ -1,0 +1,3336 @@
+# zh_CN: translation of the NightExpress interface.
+msgid ""
+msgstr ""
+"Project-Id-Version: NightExpress 0.1.0b0\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-11-16 22:45+0200\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: src/nightexpress/controllers/app_controller.py src/nightexpress/views/settings_panel.py
+msgid "Тека для нових проєктів"
+msgstr "新项目的文件夹"
+
+#: src/nightexpress/controllers/app_controller.py
+#, python-brace-format
+msgid "Розмір шрифту: {size} pt"
+msgstr "字体大小：{size} pt"
+
+#: src/nightexpress/controllers/app_controller.py
+#, python-brace-format
+msgid "Розмір шрифту ({area}): {size} pt"
+msgstr "字体大小（{area}）：{size} pt"
+
+#: src/nightexpress/controllers/board_controller.py src/nightexpress/controllers/module_controller.py
+msgid "Спершу дочекайтеся кінця збірки чи прошивання або зупиніть їх"
+msgstr "请等待构建或烧录完成，或先停止它"
+
+#: src/nightexpress/controllers/board_controller.py
+msgid "Іншої плати немає"
+msgstr "没有其他开发板"
+
+#: src/nightexpress/controllers/board_controller.py
+msgid "У каталозі поки що лише плата цього проєкту — змінювати нема на що."
+msgstr "目录中目前只有本项目的开发板，没有可以更换的。"
+
+#: src/nightexpress/controllers/board_controller.py
+#, python-brace-format
+msgid "Проєкт «{name}» буде перенесено на вибрану плату. Перед зміною покажу, що саме буде переписано."
+msgstr "项目“{name}”将迁移到你选择的开发板。在做任何更改之前，我会先列出要改写的内容。"
+
+#: src/nightexpress/controllers/board_controller.py
+msgid "Це вже плата проєкту"
+msgstr "这已经是本项目的开发板"
+
+#: src/nightexpress/controllers/board_controller.py
+msgid "Не вдалося змінити плату"
+msgstr "无法更换开发板"
+
+#: src/nightexpress/controllers/board_controller.py
+msgid "Змінити плату"
+msgstr "更换开发板"
+
+#: src/nightexpress/controllers/board_controller.py
+#, python-brace-format
+msgid "Перенести проєкт «{name}» на плату «{board}»?"
+msgstr "将项目“{name}”迁移到开发板“{board}”？"
+
+#: src/nightexpress/controllers/board_controller.py
+#, python-brace-format
+msgid "Плату змінено: {board} ({chip})."
+msgstr "开发板已更换：{board}（{chip}）。"
+
+#: src/nightexpress/controllers/board_controller.py
+#, python-brace-format
+msgid "Створено {path}"
+msgstr "已创建 {path}"
+
+#: src/nightexpress/controllers/board_controller.py
+#, python-brace-format
+msgid "Оновлено {path}"
+msgstr "已更新 {path}"
+
+#: src/nightexpress/controllers/board_controller.py
+#, python-brace-format
+msgid "Увага: {note}"
+msgstr "注意：{note}"
+
+#: src/nightexpress/controllers/board_controller.py
+msgid "Перевірте в коді (застосунок його не змінював):"
+msgstr "请检查代码（本程序没有修改它）："
+
+#: src/nightexpress/controllers/board_controller.py
+msgid "Наступна збірка буде повною: залежності збираються заново під цей чип."
+msgstr "下一次构建将是完整构建：依赖会为这款芯片重新构建。"
+
+#: src/nightexpress/controllers/board_controller.py
+msgid "Плату змінено"
+msgstr "开发板已更换"
+
+#: src/nightexpress/controllers/board_controller.py
+#, python-brace-format
+msgid ""
+"{count} місце в коді з пінами попередньої плати — у «Проблемах». Вони зникнуть зі списку після "
+"наступної збірки."
+msgid_plural ""
+"{count} місць в коді з пінами попередньої плати — у «Проблемах». Вони зникнуть зі списку після "
+"наступної збірки."
+msgstr[0] "代码中有 {count} 处使用了原开发板的引脚——见“问题”。下一次构建后它们会从列表中消失。"
+
+#: src/nightexpress/controllers/board_controller.py
+msgid "Згадок пінів попередньої плати в коді не знайдено. Подробиці — у журналі збірки."
+msgstr "代码中没有发现原开发板的引脚。详情见构建日志。"
+
+#: src/nightexpress/controllers/board_controller.py
+#, python-brace-format
+msgid "Буде переписано: {names}."
+msgstr "将改写：{names}。"
+
+#: src/nightexpress/controllers/board_controller.py
+#, python-brace-format
+msgid ""
+"Код у src/ не змінюється: {count} місце з пінами попередньої плати треба поправити вручну — вони "
+"з'являться у «Проблемах»."
+msgid_plural ""
+"Код у src/ не змінюється: {count} місць з пінами попередньої плати треба поправити вручну — вони "
+"з'являться у «Проблемах»."
+msgstr[0] "src/ 中的代码没有修改：有 {count} 处使用原开发板引脚的地方需要手动修改——它们会出现在“问题”中。"
+
+#: src/nightexpress/controllers/board_controller.py
+msgid "Код у src/ не змінюється."
+msgstr "src/ 中的代码没有修改。"
+
+#: src/nightexpress/controllers/board_controller.py
+msgid "Наступна збірка буде повною (кілька хвилин)."
+msgstr "下一次构建将是完整构建（需要几分钟）。"
+
+#: src/nightexpress/controllers/build_controller.py
+#, python-brace-format
+msgid "Запуск збірки проєкту «{name}» ({profile}) для {board}…"
+msgstr "正在为 {board} 构建项目“{name}”（{profile}）…"
+
+#: src/nightexpress/controllers/build_controller.py
+msgid ""
+"Перша збірка: rustup може завантажити toolchain і target, а cargo — залежності. Це займе кілька "
+"хвилин; наступні збірки — секунди."
+msgstr "首次构建：rustup 可能需要下载工具链和目标平台，cargo 需要下载依赖。这需要几分钟；之后的构建只需几秒。"
+
+#: src/nightexpress/controllers/build_controller.py
+msgid "Очищаю збірку (cargo clean)…"
+msgstr "正在清理构建（cargo clean）…"
+
+#: src/nightexpress/controllers/build_controller.py src/nightexpress/controllers/upload_controller.py
+msgid "Зупиняю…"
+msgstr "正在停止…"
+
+#: src/nightexpress/controllers/build_controller.py
+#, python-brace-format
+msgid "{name} — файл поза проєктом, його не відкрито"
+msgstr "{name} 在项目之外，因此没有打开"
+
+#: src/nightexpress/controllers/build_controller.py
+#, python-brace-format
+msgid "Файл {file} не знайдено"
+msgstr "未找到文件 {file}"
+
+#: src/nightexpress/controllers/build_controller.py src/nightexpress/controllers/upload_controller.py
+msgid "Немає проєкту"
+msgstr "没有项目"
+
+#: src/nightexpress/controllers/build_controller.py src/nightexpress/controllers/upload_controller.py
+msgid "Спочатку створіть або відкрийте проєкт."
+msgstr "请先新建或打开一个项目。"
+
+#: src/nightexpress/controllers/build_controller.py src/nightexpress/controllers/project_controller.py
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Невідома плата"
+msgstr "未知开发板"
+
+#: src/nightexpress/controllers/build_controller.py
+#, python-brace-format
+msgid "Плата «{board_id}» невідома цій версії NightExpress."
+msgstr "此版本的 NightExpress 不认识开发板“{board_id}”。"
+
+#: src/nightexpress/controllers/build_controller.py
+msgid "Rust не знайдено"
+msgstr "未找到 Rust"
+
+#: src/nightexpress/controllers/build_controller.py
+#, python-brace-format
+msgid "Не знайдено cargo. {hint}"
+msgstr "未找到 cargo。{hint}"
+
+#: src/nightexpress/controllers/build_controller.py
+msgid "Очищення зупинено"
+msgstr "清理已停止"
+
+#: src/nightexpress/controllers/build_controller.py
+msgid "Збірку зупинено"
+msgstr "构建已停止"
+
+#: src/nightexpress/controllers/build_controller.py
+#, python-brace-format
+msgid "Не вдалося запустити cargo: {error}"
+msgstr "无法启动 cargo：{error}"
+
+#: src/nightexpress/controllers/build_controller.py
+msgid "Не вдалося запустити cargo"
+msgstr "无法启动 cargo"
+
+#: src/nightexpress/controllers/build_controller.py
+msgid "Збірку очищено."
+msgstr "构建已清理。"
+
+#: src/nightexpress/controllers/build_controller.py
+msgid "cargo clean не вдався."
+msgstr "cargo clean 失败。"
+
+#: src/nightexpress/controllers/build_controller.py
+msgid "Збірку очищено"
+msgstr "构建已清理"
+
+#: src/nightexpress/controllers/build_controller.py
+msgid "cargo clean не вдався"
+msgstr "cargo clean 失败"
+
+#: src/nightexpress/controllers/build_controller.py
+#, python-brace-format
+msgid "Збірку успішно завершено ({seconds} с)"
+msgstr "构建成功（{seconds} 秒）"
+
+#: src/nightexpress/controllers/build_controller.py
+#, python-brace-format
+msgid "Зібрано за {seconds} с"
+msgstr "构建用时 {seconds} 秒"
+
+#: src/nightexpress/controllers/build_controller.py
+msgid "Збірка не вдалася"
+msgstr "构建失败"
+
+#: src/nightexpress/controllers/build_controller.py
+#, python-brace-format
+msgid "Збірка не вдалася: {count} помилка"
+msgid_plural "Збірка не вдалася: {count} помилок"
+msgstr[0] "构建失败：{count} 个错误"
+
+#: src/nightexpress/controllers/build_controller.py
+#, python-brace-format
+msgid "Не вдалося визначити розмір програми: {error}"
+msgstr "无法确定程序大小：{error}"
+
+#: src/nightexpress/controllers/build_controller.py
+msgid "⚠ Пам'ять майже заповнена — прошивка може перестати влазити або стеку забракне місця."
+msgstr "⚠ 内存快满了——固件可能放不下，或者栈空间可能不够。"
+
+#: src/nightexpress/controllers/build_controller.py
+msgid "Очищаю збірку…"
+msgstr "正在清理构建…"
+
+#: src/nightexpress/controllers/build_controller.py
+msgid "Збираю…"
+msgstr "正在构建…"
+
+#: src/nightexpress/controllers/debug_controller.py
+msgid "Прошиваю й запускаю налагодження…"
+msgstr "正在烧录并启动调试器…"
+
+#: src/nightexpress/controllers/debug_controller.py
+msgid "Налагодження недоступне"
+msgstr "无法调试"
+
+#: src/nightexpress/controllers/debug_controller.py
+#, python-brace-format
+msgid "Плата «{board}» не підтримує SWD, а налагоджувати можна лише через ST-Link."
+msgstr "开发板“{board}”不支持 SWD，而调试只能通过 ST-Link 进行。"
+
+#: src/nightexpress/controllers/debug_controller.py
+msgid "Для налагодження потрібен ST-Link"
+msgstr "调试需要 ST-Link"
+
+#: src/nightexpress/controllers/debug_controller.py
+msgid ""
+"Підключіть ST-Link до комп'ютера й плати та виберіть його в меню «Вибрати пристрій»: налагодження"
+" працює лише через нього (SWD)."
+msgstr "将 ST-Link 连接到电脑和开发板，并在“选择设备”菜单中选中它：调试只能通过它（SWD）进行。"
+
+#: src/nightexpress/controllers/debug_controller.py src/nightexpress/controllers/upload_controller.py
+#: src/nightexpress/views/menu_spec.py
+msgid "Як підключити ST-Link"
+msgstr "如何连接 ST-Link"
+
+#: src/nightexpress/controllers/debug_controller.py src/nightexpress/controllers/upload_controller.py
+msgid "probe-rs не знайдено"
+msgstr "未找到 probe-rs"
+
+#: src/nightexpress/controllers/debug_controller.py
+msgid "Налагодження: перевіряю чип…"
+msgstr "调试：正在检查芯片…"
+
+#: src/nightexpress/controllers/debug_controller.py
+msgid ""
+"Профіль release: компілятор оптимізує код, тож кроки можуть стрибати, а частина змінних — бути "
+"«optimized out». Для налагодження зручніший dev."
+msgstr "release 配置：编译器会优化代码，所以单步执行可能会跳来跳去，部分变量可能显示为“optimized out”。调试时 dev 配置更方便。"
+
+#: src/nightexpress/controllers/debug_controller.py src/nightexpress/controllers/upload_controller.py
+msgid "нічого (0)"
+msgstr "无（0）"
+
+#: src/nightexpress/controllers/debug_controller.py
+msgid "Налагодження скасовано: підключено інший чип"
+msgstr "调试已取消：连接的是另一款芯片"
+
+#: src/nightexpress/controllers/debug_controller.py src/nightexpress/controllers/upload_controller.py
+#, python-brace-format
+msgid ""
+"Проєкт зібрано для {chip} (DEV_ID 0x{dev_id:03X}), а підключено: {found}. Перевірте плату або "
+"виберіть іншу плату для проєкту."
+msgstr "项目是为 {chip}（DEV_ID 0x{dev_id:03X}）构建的，但连接的芯片是：{found}。请检查开发板，或为项目选择其他开发板。"
+
+#: src/nightexpress/controllers/debug_controller.py
+#, python-brace-format
+msgid "Чип: {chip} ✓. probe-rs прошиває плату й ставить точки зупинки…"
+msgstr "芯片：{chip} ✓。probe-rs 正在烧录开发板并设置断点…"
+
+#: src/nightexpress/controllers/debug_controller.py
+msgid "Налагодження завершено"
+msgstr "调试已结束"
+
+#: src/nightexpress/controllers/debug_controller.py
+msgid "Налагодження зупинилося"
+msgstr "调试已停止"
+
+#: src/nightexpress/controllers/debug_controller.py
+msgid "Налагодження: програма виконується"
+msgstr "调试：程序正在运行"
+
+#: src/nightexpress/controllers/debug_controller.py
+#, python-brace-format
+msgid "Налагодження: зупинено в {file}:{line}"
+msgstr "调试：停在 {file}:{line}"
+
+#: src/nightexpress/controllers/debug_controller.py
+msgid "Налагодження: зупинено"
+msgstr "调试：已暂停"
+
+#: src/nightexpress/controllers/document_manager.py
+msgid "Не вдалося відкрити файл"
+msgstr "无法打开文件"
+
+#: src/nightexpress/controllers/document_manager.py
+msgid "Не вдалося зберегти"
+msgstr "无法保存"
+
+#: src/nightexpress/controllers/external_change_watcher.py
+#, python-brace-format
+msgid "{name} оновлено з диска"
+msgstr "已从磁盘重新加载 {name}"
+
+#: src/nightexpress/controllers/external_change_watcher.py
+msgid "Файл змінено на диску"
+msgstr "文件在磁盘上已更改"
+
+#: src/nightexpress/controllers/external_change_watcher.py
+#, python-brace-format
+msgid "{path} змінила інша програма, а тут є незбережені зміни. Збереження замінить версію з диска."
+msgstr "{path} 已被其他程序修改，而这里有未保存的更改。保存将覆盖磁盘上的版本。"
+
+#: src/nightexpress/controllers/external_change_watcher.py
+msgid "Перечитати з диска"
+msgstr "从磁盘重新加载"
+
+#: src/nightexpress/controllers/language_controller.py src/nightexpress/controllers/theme_controller.py
+msgid "Як у системі"
+msgstr "跟随系统"
+
+#: src/nightexpress/controllers/module_controller.py
+#, python-brace-format
+msgid "Не вдалося додати {name}"
+msgstr "无法添加 {name}"
+
+#: src/nightexpress/controllers/module_controller.py
+#, python-brace-format
+msgid ""
+"Підключіть модуль ({wiring}) і натисніть «Зібрати й прошити» через ST-Link: зображення з'явиться "
+"на екрані модуля."
+msgstr "按 {wiring} 接好模块，然后用 ST-Link 点击“构建并烧录”：图像会显示在模块的屏幕上。"
+
+#: src/nightexpress/controllers/module_controller.py
+#, python-brace-format
+msgid ""
+"Підключіть модуль ({wiring}) і натисніть «Зібрати й прошити» через ST-Link: світлодіоди модуля "
+"засвітяться."
+msgstr "按 {wiring} 接好模块，然后用 ST-Link 点击“构建并烧录”：模块上的灯珠会亮起来。"
+
+#: src/nightexpress/controllers/module_controller.py
+#, python-brace-format
+msgid ""
+"Підключіть модуль ({wiring}) і натисніть «Зібрати й прошити» через ST-Link: значення з'являться у"
+" вкладці RTT."
+msgstr "按 {wiring} 接好模块，然后用 ST-Link 点击“构建并烧录”：数值会显示在 RTT 标签页中。"
+
+#: src/nightexpress/controllers/module_controller.py
+#, python-brace-format
+msgid "{name} додано"
+msgstr "已添加 {name}"
+
+#: src/nightexpress/controllers/module_controller.py
+#, python-brace-format
+msgid "{name} додано, але код треба вставити вручну"
+msgstr "已添加 {name}，但代码需要手动粘贴"
+
+#: src/nightexpress/controllers/module_controller.py
+msgid ""
+"У main.rs немає embassy_stm32::init або циклу loop, тож код налаштування й читання не вставлено. "
+"Скопіюйте його й вставте у main()."
+msgstr "main.rs 中没有 embassy_stm32::init 或没有循环，因此初始化和读取代码没有插入。请复制它并粘贴到 main() 中。"
+
+#: src/nightexpress/controllers/module_controller.py
+msgid "Скопіювати код"
+msgstr "复制代码"
+
+#: src/nightexpress/controllers/ports_controller.py
+#, python-brace-format
+msgid "Знайдено: {device}"
+msgstr "找到：{device}"
+
+#: src/nightexpress/controllers/ports_controller.py
+msgid "Використати цей пристрій для прошивання?"
+msgstr "使用此设备烧录？"
+
+#: src/nightexpress/controllers/ports_controller.py
+msgid "Використати"
+msgstr "使用"
+
+#: src/nightexpress/controllers/ports_controller.py
+#, python-brace-format
+msgid "Знайдено пристроїв: {count}"
+msgstr "找到 {count} 个设备"
+
+#: src/nightexpress/controllers/ports_controller.py
+msgid "Виберіть, через який прошивати плату."
+msgstr "请选择用哪一个来烧录开发板。"
+
+#: src/nightexpress/controllers/ports_controller.py src/nightexpress/views/toolbar_view.py
+msgid "Вибрати пристрій"
+msgstr "选择设备"
+
+#: src/nightexpress/controllers/ports_controller.py
+msgid "Назва пристрою"
+msgstr "设备名称"
+
+#: src/nightexpress/controllers/ports_controller.py
+msgid "Як називати цей пристрій:"
+msgstr "这个设备叫什么："
+
+#: src/nightexpress/controllers/project_controller.py
+msgid "Проєкт не знайдено"
+msgstr "未找到项目"
+
+#: src/nightexpress/controllers/project_controller.py
+#, python-brace-format
+msgid "Теки {path} більше немає."
+msgstr "文件夹 {path} 已不存在。"
+
+#: src/nightexpress/controllers/project_controller.py
+msgid "Не вдалося відкрити проєкт"
+msgstr "无法打开项目"
+
+#: src/nightexpress/controllers/project_controller.py src/nightexpress/views/main_window.py
+msgid "Пакет workspace"
+msgstr "工作区包"
+
+#: src/nightexpress/controllers/project_controller.py
+#, python-brace-format
+msgid ""
+"{reason}\n"
+"\n"
+"Це запишеться в Cargo.toml у розділ [package.metadata.nightexpress]."
+msgstr ""
+"{reason}\n"
+"\n"
+"这将写入 Cargo.toml 的 [package.metadata.nightexpress] 部分。"
+
+#: src/nightexpress/controllers/project_controller.py
+#, python-brace-format
+msgid ""
+"Плата «{board_id}» з Cargo.toml невідома цій версії NightExpress. Редагувати код можна, але "
+"зібрати й прошити — ні."
+msgstr "此版本的 NightExpress 不认识 Cargo.toml 中的开发板“{board_id}”。你可以编辑代码，但无法构建或烧录。"
+
+#: src/nightexpress/controllers/project_controller.py
+msgid "Шлях відносно теки проєкту:"
+msgstr "相对于项目文件夹的路径："
+
+#: src/nightexpress/controllers/project_controller.py
+msgid "Назва має вказувати на місце всередині теки проєкту."
+msgstr "名称必须指向项目文件夹内的位置。"
+
+#: src/nightexpress/controllers/project_controller.py src/nightexpress/services/file_service.py
+#, python-brace-format
+msgid "{name} уже існує."
+msgstr "{name} 已存在。"
+
+#: src/nightexpress/controllers/project_controller.py src/nightexpress/views/main_window.py
+msgid "Новий файл"
+msgstr "新建文件"
+
+#: src/nightexpress/controllers/project_controller.py
+msgid "Нова тека"
+msgstr "新建文件夹"
+
+#: src/nightexpress/controllers/project_controller.py
+msgid "Не вдалося перейменувати"
+msgstr "无法重命名"
+
+#: src/nightexpress/controllers/project_controller.py
+msgid "Його можна буде відновити з кошика."
+msgstr "可以从回收站恢复。"
+
+#: src/nightexpress/controllers/project_controller.py
+msgid "Її з усім вмістом можна буде відновити з кошика."
+msgstr "可以连同其中所有内容一起从回收站恢复。"
+
+#: src/nightexpress/controllers/project_controller.py
+msgid " Незбережені зміни буде втрачено."
+msgstr "未保存的更改将会丢失。"
+
+#: src/nightexpress/controllers/project_controller.py
+msgid "Видалення"
+msgstr "删除"
+
+#: src/nightexpress/controllers/project_controller.py
+#, python-brace-format
+msgid "Видалити теку «{path}»?"
+msgstr "删除文件夹“{path}”？"
+
+#: src/nightexpress/controllers/project_controller.py
+#, python-brace-format
+msgid "Видалити файл «{path}»?"
+msgstr "删除文件“{path}”？"
+
+#: src/nightexpress/controllers/project_controller.py src/nightexpress/views/file_tree_view.py
+msgid "Видалити"
+msgstr "删除"
+
+#: src/nightexpress/controllers/project_controller.py
+msgid "Не вдалося видалити"
+msgstr "无法删除"
+
+#: src/nightexpress/controllers/project_controller.py
+msgid "Форматування — лише для файлів .rs"
+msgstr "只能格式化 .rs 文件"
+
+#: src/nightexpress/controllers/project_controller.py src/nightexpress/services/rustfmt.py
+msgid "Не знайдено rustfmt. Встановіть: rustup component add rustfmt"
+msgstr "未找到 rustfmt。请安装：rustup component add rustfmt"
+
+#: src/nightexpress/controllers/project_controller.py
+msgid "Форматування"
+msgstr "格式化"
+
+#: src/nightexpress/controllers/project_controller.py
+msgid "Є незбережені зміни — збирається версія з диска"
+msgstr "有未保存的更改——正在构建的是磁盘上的版本"
+
+#: src/nightexpress/controllers/project_search_controller.py
+msgid "Пошук зупинено."
+msgstr "搜索已停止。"
+
+#: src/nightexpress/controllers/project_search_controller.py
+msgid "Введіть текст для пошуку."
+msgstr "请输入要搜索的文本。"
+
+#: src/nightexpress/controllers/project_search_controller.py
+msgid "Пошук…"
+msgstr "正在搜索…"
+
+#: src/nightexpress/controllers/project_search_controller.py
+msgid "Вкладки змінилися. Запустіть пошук знову."
+msgstr "标签页已更改。请重新搜索。"
+
+#: src/nightexpress/controllers/project_search_controller.py
+msgid "Заміна в проєкті"
+msgstr "在项目中替换"
+
+#: src/nightexpress/controllers/project_search_controller.py
+#, python-brace-format
+msgid "Замінити {matches} збігів у {files} файлах?"
+msgstr "替换 {files} 个文件中的 {matches} 处匹配？"
+
+#: src/nightexpress/controllers/project_search_controller.py
+#: src/nightexpress/views/dialogs/project_search_dialog.py
+msgid "Замінити все"
+msgstr "全部替换"
+
+#: src/nightexpress/controllers/project_search_controller.py
+msgid "Відкриті вкладки залишаться незбереженими; інші файли буде записано на диск."
+msgstr "已打开的标签页将保持未保存；其他文件将保存到磁盘。"
+
+#: src/nightexpress/controllers/project_search_controller.py
+msgid "Заміна…"
+msgstr "正在替换…"
+
+#: src/nightexpress/controllers/project_search_controller.py
+msgid "Заміна в попередньому проєкті"
+msgstr "在上一个项目中替换"
+
+#: src/nightexpress/controllers/project_search_controller.py
+#, python-brace-format
+msgid "Записано файлів: {files}."
+msgstr "已保存文件：{files}。"
+
+#: src/nightexpress/controllers/project_search_controller.py
+#, python-brace-format
+msgid "Замінено збігів: {matches}; файлів: {files}."
+msgstr "已替换匹配：{matches}；文件：{files}。"
+
+#: src/nightexpress/controllers/project_search_controller.py
+msgid "Заміни зупинено."
+msgstr "替换已停止。"
+
+#: src/nightexpress/controllers/rtt_controller.py
+msgid "Програма не пише в RTT. Додайте до проєкту defmt і defmt-rtt — як у прикладі «RTT Hello»."
+msgstr "程序没有向 RTT 输出。请像“RTT Hello”示例那样，在项目中添加 defmt 和 defmt-rtt。"
+
+#: src/nightexpress/controllers/rtt_controller.py
+#, python-brace-format
+msgid "Підключаюся до {chip} через {probe}…"
+msgstr "正在通过 {probe} 连接 {chip}…"
+
+#: src/nightexpress/controllers/rtt_controller.py
+#, python-brace-format
+msgid "Підключено: {chip} через {probe}"
+msgstr "已连接：通过 {probe} 连接 {chip}"
+
+#: src/nightexpress/controllers/rtt_controller.py
+#: src/nightexpress/controllers/serial_monitor_controller.py
+msgid "Відключено"
+msgstr "已断开"
+
+#: src/nightexpress/controllers/rtt_controller.py
+#, python-brace-format
+msgid "RTT відключено: {reason}"
+msgstr "RTT 已断开：{reason}"
+
+#: src/nightexpress/controllers/serial_monitor_controller.py
+msgid "Виберіть USB-TTL адаптер у списку ліворуч."
+msgstr "请在左侧列表中选择 USB-TTL 适配器。"
+
+#: src/nightexpress/controllers/serial_monitor_controller.py
+#, python-brace-format
+msgid "Не вдалося відкрити {label}: {error}"
+msgstr "无法打开 {label}：{error}"
+
+#: src/nightexpress/controllers/serial_monitor_controller.py
+#, python-brace-format
+msgid "Підключено: {label}, {baud_rate} 8N1"
+msgstr "已连接：{label}，{baud_rate} 8N1"
+
+#: src/nightexpress/controllers/serial_monitor_controller.py
+msgid "Зберегти вивід UART"
+msgstr "保存 UART 输出"
+
+#: src/nightexpress/controllers/serial_monitor_controller.py
+msgid "Журнал (*.log *.txt)"
+msgstr "日志 (*.log *.txt)"
+
+#: src/nightexpress/controllers/serial_monitor_controller.py
+#, python-brace-format
+msgid "Вивід UART збережено: {name}"
+msgstr "UART 输出已保存：{name}"
+
+#: src/nightexpress/controllers/serial_monitor_controller.py
+#, python-brace-format
+msgid "Не вдалося надіслати: {error}"
+msgstr "无法发送：{error}"
+
+#: src/nightexpress/controllers/serial_monitor_controller.py
+#, python-brace-format
+msgid "Адаптер відключено ({reason})"
+msgstr "适配器已断开（{reason}）"
+
+#: src/nightexpress/controllers/serial_monitor_controller.py
+msgid "Порт звільнено на час прошивки…"
+msgstr "烧录期间端口已释放…"
+
+#: src/nightexpress/controllers/serial_monitor_controller.py
+msgid "порт звільнено на час прошивання"
+msgstr "烧录期间端口已释放"
+
+#: src/nightexpress/controllers/serial_monitor_controller.py
+msgid "перепідключено після прошивання"
+msgstr "烧录后已重新连接"
+
+#: src/nightexpress/controllers/terminal_controller.py
+#, python-brace-format
+msgid "Процес завершено (код {code}). Натисніть Enter, щоб запустити термінал знову."
+msgstr "进程已结束（代码 {code}）。按 Enter 重新启动终端。"
+
+#: src/nightexpress/controllers/toolchain_controller.py
+msgid "Rust: перевірка не вдалася"
+msgstr "Rust：检查失败"
+
+#: src/nightexpress/controllers/toolchain_controller.py
+#, python-brace-format
+msgid "Rust: не знайдено {missing}"
+msgstr "Rust：未找到 {missing}"
+
+#: src/nightexpress/controllers/toolchain_controller.py
+#, python-brace-format
+msgid "Rust: не працює {broken}"
+msgstr "Rust：{broken} 无法工作"
+
+#: src/nightexpress/controllers/toolchain_controller.py
+msgid "Rust: готовий"
+msgstr "Rust：就绪"
+
+#: src/nightexpress/controllers/toolchain_controller.py
+msgid "Команду скопійовано"
+msgstr "命令已复制"
+
+#: src/nightexpress/controllers/toolchain_controller.py src/nightexpress/views/status_bar_view.py
+msgid "Rust: перевірка…"
+msgstr "Rust：正在检查…"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Прошивання не вдалося: ST-Link не знайдено"
+msgstr "烧录失败：未找到 ST-Link"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Прошивання не вдалося: ST-Link зайнятий"
+msgstr "烧录失败：ST-Link 正被占用"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Прошивання не вдалося: чип не відповідає"
+msgstr "烧录失败：芯片没有响应"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Прошивання не вдалося: probe-rs не знає чипа"
+msgstr "烧录失败：probe-rs 不认识这款芯片"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Прошивання не вдалося: перевірка не пройшла"
+msgstr "烧录失败：校验失败"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Прошивання скасовано: підключено інший чип"
+msgstr "烧录已取消：连接的是另一款芯片"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Прошивання не вдалося: probe-rs не встановлено"
+msgstr "烧录失败：未安装 probe-rs"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Прошивання зупинено"
+msgstr "烧录已停止"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Прошивання не вдалося: probe-rs не відповідає"
+msgstr "烧录失败：probe-rs 没有响应"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Прошивання не вдалося"
+msgstr "烧录失败"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Прошивання не вдалося: порт недоступний"
+msgstr "烧录失败：端口不可用"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Прошивання не вдалося: бутлоадер не відповідає"
+msgstr "烧录失败：引导加载程序没有响应"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Прошивання не вдалося: бутлоадер відхилив команду"
+msgstr "烧录失败：引导加载程序拒绝了命令"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Прошивання не вдалося: flash захищена"
+msgstr "烧录失败：闪存受保护"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Прошивання скасовано: прошивка завелика"
+msgstr "烧录已取消：固件太大"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Прошивання скасовано: прошивка не для цієї flash"
+msgstr "烧录已取消：固件不适用于此 flash"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Прошивання не вдалося: dfu-util не встановлено"
+msgstr "烧录失败：未安装 dfu-util"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Прошивання не вдалося: плату в режимі DFU не знайдено"
+msgstr "烧录失败：未找到处于 DFU 模式的开发板"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Прошивання не вдалося: немає доступу до USB"
+msgstr "烧录失败：无法访问 USB"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Прошивання не вдалося: dfu-util не відповідає"
+msgstr "烧录失败：dfu-util 没有响应"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Чекаю на бутлоадер…"
+msgstr "正在等待引导加载程序…"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Підключаюся до бутлоадера…"
+msgstr "正在连接引导加载程序…"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Перевіряю чип…"
+msgstr "正在检查芯片…"
+
+#: src/nightexpress/controllers/upload_controller.py src/nightexpress/services/serial_bootloader.py
+msgid "Стираю flash…"
+msgstr "正在擦除闪存…"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Записую"
+msgstr "正在写入"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Перевіряю записане"
+msgstr "正在校验"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Запускаю програму…"
+msgstr "正在启动程序…"
+
+#: src/nightexpress/controllers/upload_controller.py
+#, python-brace-format
+msgid "Плата «{board_id}» невідома."
+msgstr "开发板“{board_id}”未知。"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Виберіть пристрій для прошивання"
+msgstr "请选择用于烧录的设备"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Пристрій не знайдено"
+msgstr "未找到设备"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid ""
+"Підключіть ST-Link або плату через USB у режимі DFU: затисніть BOOT0, натисніть і відпустіть "
+"Reset, відпустіть BOOT0."
+msgstr "请连接 ST-Link，或让开发板通过 USB 进入 DFU 模式：按住 BOOT0，按下并松开 Reset，再松开 BOOT0。"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Як прошити через USB"
+msgstr "如何通过 USB 烧录"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid ""
+"Підключіть ST-Link (або USB-TTL адаптер) до комп'ютера й плати — він з'явиться в меню «Вибрати "
+"пристрій»."
+msgstr "将 ST-Link（或 USB-TTL 适配器）连接到电脑和开发板——它会出现在“选择设备”菜单中。"
+
+#: src/nightexpress/controllers/upload_controller.py
+#, python-brace-format
+msgid "Плата «{board}» не підтримує прошивку через USB DFU."
+msgstr "开发板“{board}”不支持通过 USB DFU 烧录。"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "dfu-util не знайдено"
+msgstr "未找到 dfu-util"
+
+#: src/nightexpress/controllers/upload_controller.py
+#, python-brace-format
+msgid "Плата «{board}» не підтримує прошивку через UART."
+msgstr "开发板“{board}”不支持通过 UART 烧录。"
+
+#: src/nightexpress/controllers/upload_controller.py
+#, python-brace-format
+msgid "Плата «{board}» не підтримує SWD."
+msgstr "开发板“{board}”不支持 SWD。"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Без dfu-util плату в режимі DFU не видно. Встановіть його або підключіть ST-Link."
+msgstr "没有 dfu-util 就无法识别处于 DFU 模式的开发板。请安装它或连接 ST-Link。"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Встановіть dfu-util"
+msgstr "安装 dfu-util"
+
+#: src/nightexpress/controllers/upload_controller.py src/nightexpress/views/dialogs/toolchain_dialog.py
+msgid "Скопіювати команду"
+msgstr "复制命令"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid ""
+"Збірка не створила виконуваного файлу: у проєкті немає програми (src/main.rs або [[bin]]), тож "
+"прошивати нічого."
+msgstr "构建没有生成可执行文件：项目中没有程序（src/main.rs 或 [[bin]]），所以没有可烧录的内容。"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Прошивання скасовано: немає виконуваного файлу"
+msgstr "烧录已取消：没有可执行文件"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Збірка не вдалася — прошивання скасовано. Див. «Проблеми»."
+msgstr "构建失败——烧录已取消。见“问题”。"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Прошивання скасовано: помилка збірки"
+msgstr "烧录已取消：构建错误"
+
+#: src/nightexpress/controllers/upload_controller.py
+#, python-brace-format
+msgid "Програматор: {name} ({selector})"
+msgstr "探针：{name}（{selector}）"
+
+#: src/nightexpress/controllers/upload_controller.py
+#, python-brace-format
+msgid "Перевіряю чип {chip} (DBGMCU_IDCODE)…"
+msgstr "正在检查芯片 {chip}（DBGMCU_IDCODE）…"
+
+#: src/nightexpress/controllers/upload_controller.py
+#, python-brace-format
+msgid "Чип: {chip}, IDCODE 0x{idcode:08X} ✓"
+msgstr "芯片：{chip}，IDCODE 0x{idcode:08X} ✓"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Прошиваю й перевіряю записане (probe-rs download --verify)…"
+msgstr "正在烧录并校验（probe-rs download --verify）…"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Плату перезапущено — програма працює."
+msgstr "开发板已复位——程序正在运行。"
+
+#: src/nightexpress/controllers/upload_controller.py
+#, python-brace-format
+msgid "Прошивку завершено й перевірено ({seconds} с)"
+msgstr "烧录完成并已校验（{seconds} 秒）"
+
+#: src/nightexpress/controllers/upload_controller.py
+#, python-brace-format
+msgid "Не вдалося підготувати образ: {error}"
+msgstr "无法准备镜像：{error}"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Прошивання скасовано"
+msgstr "烧录已取消"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Монітор UART тимчасово відключено від цього порту."
+msgstr "UART 监视器已暂时与此端口断开。"
+
+#: src/nightexpress/controllers/upload_controller.py
+#, python-brace-format
+msgid "Порт: {port_text} (UART-бутлоадер, 115200 8E1)"
+msgstr "端口：{port_text}（UART 引导加载程序，115200 8E1）"
+
+#: src/nightexpress/controllers/upload_controller.py
+#, python-brace-format
+msgid "Образ: {count} байт з адреси 0x{address:08X}"
+msgstr "镜像：{count} 字节，起始地址 0x{address:08X}"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid ""
+"Щоб запустити програму, поверніть BOOT0 = 0 і натисніть Reset. Поки BOOT0 = 1, плата після Reset "
+"вмикає бутлоадер, а не програму."
+msgstr "要启动程序，请将 BOOT0 重新设为 0 并按下 Reset。BOOT0 = 1 时，开发板复位后启动的是引导加载程序，而不是你的程序。"
+
+#: src/nightexpress/controllers/upload_controller.py
+#, python-brace-format
+msgid "Пристрій: {device} {serial}"
+msgstr "设备：{device} {serial}"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Записане збігається з прошивкою ✓"
+msgstr "写入的内容与固件一致 ✓"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Плата вийшла з бутлоадера — програма працює."
+msgstr "开发板已退出引导加载程序——程序正在运行。"
+
+#: src/nightexpress/controllers/upload_controller.py
+#, python-brace-format
+msgid "Прошито за {seconds} с"
+msgstr "烧录用时 {seconds} 秒"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "о %H:%M"
+msgstr "于 %H:%M"
+
+#: src/nightexpress/controllers/upload_controller.py
+msgid "Прошиваю…"
+msgstr "正在烧录…"
+
+#: src/nightexpress/models/entities/project.py
+msgid "Введіть назву проєкту."
+msgstr "请输入项目名称。"
+
+#: src/nightexpress/models/entities/project.py
+#, python-brace-format
+msgid "Назва задовга (максимум {limit} символи)."
+msgstr "名称太长（最多 {limit} 个字符）。"
+
+#: src/nightexpress/models/entities/project.py
+msgid "Назва має починатися з латинської літери й містити лише латинські літери, цифри, «_» або «-»."
+msgstr "名称必须以拉丁字母开头，且只能包含拉丁字母、数字、“_”或“-”。"
+
+#: src/nightexpress/models/entities/project.py
+#, python-brace-format
+msgid "«{name}» — зарезервоване слово Rust/Cargo, виберіть іншу назву."
+msgstr "“{name}”是 Rust/Cargo 的保留字，请换一个名称。"
+
+#: src/nightexpress/models/entities/project.py src/nightexpress/services/file_service.py
+#, python-brace-format
+msgid "«{name}» — назва, зарезервована у Windows, виберіть іншу."
+msgstr "“{name}”是 Windows 保留的名称，请换一个。"
+
+#: src/nightexpress/models/qt_models/diagnostics_tree_model.py
+msgid "помилка"
+msgstr "错误"
+
+#: src/nightexpress/models/qt_models/diagnostics_tree_model.py
+msgid "попередження"
+msgstr "警告"
+
+#: src/nightexpress/models/qt_models/diagnostics_tree_model.py
+msgid "примітка"
+msgstr "注释"
+
+#: src/nightexpress/models/qt_models/diagnostics_tree_model.py
+msgid "порада"
+msgstr "帮助"
+
+#: src/nightexpress/models/qt_models/diagnostics_tree_model.py
+msgid "Повідомлення"
+msgstr "消息"
+
+#: src/nightexpress/models/qt_models/diagnostics_tree_model.py
+msgid "Код"
+msgstr "代码"
+
+#: src/nightexpress/models/qt_models/diagnostics_tree_model.py
+msgid "Рядок"
+msgstr "行"
+
+#: src/nightexpress/models/qt_models/diagnostics_tree_model.py
+msgid "Проєкт загалом"
+msgstr "整个项目"
+
+#: src/nightexpress/models/qt_models/diagnostics_tree_model.py
+#, python-brace-format
+msgid ""
+"{message}\n"
+"порада: {hint}"
+msgstr ""
+"{message}\n"
+"帮助：{hint}"
+
+#: src/nightexpress/models/qt_models/diagnostics_tree_model.py
+msgid "Відкрити пояснення в браузері"
+msgstr "在浏览器中打开说明"
+
+#: src/nightexpress/services/board_migration.py
+msgid "Попередня плата невідома: піни в коді перевірте самостійно."
+msgstr "原开发板未知：请自行检查代码中的引脚。"
+
+#: src/nightexpress/services/board_migration.py
+#, python-brace-format
+msgid ""
+"У Cargo.toml немає залежності {crate} зі списком features: чип ({feature}) у залежностях вкажіть "
+"самостійно."
+msgstr "Cargo.toml 中没有带 features 列表的 {crate} 依赖：请自行在依赖中设置芯片（{feature}）。"
+
+#: src/nightexpress/services/board_migration.py
+#, python-brace-format
+msgid "Не вдалося змінити плату: {error}"
+msgstr "无法更换开发板：{error}"
+
+#: src/nightexpress/services/board_migration.py
+#, python-brace-format
+msgid "{name} містить помилку: {error}"
+msgstr "{name} 中有错误：{error}"
+
+#: src/nightexpress/services/board_migration.py
+msgid "світлодіод"
+msgstr "LED"
+
+#: src/nightexpress/services/board_migration.py
+msgid "світлодіода"
+msgstr "LED"
+
+#: src/nightexpress/services/board_migration.py
+msgid "кнопка"
+msgstr "按键"
+
+#: src/nightexpress/services/board_migration.py
+msgid "кнопки"
+msgstr "按键"
+
+#: src/nightexpress/services/board_migration.py
+#, python-brace-format
+msgid "на платі «{board}» це {new_name}"
+msgstr "在开发板“{board}”上它是 {new_name}"
+
+#: src/nightexpress/services/board_migration.py
+#, python-brace-format
+msgid "на платі «{board}» {genitive} немає"
+msgstr "开发板“{board}”没有{genitive}"
+
+#: src/nightexpress/services/board_migration.py
+#, python-brace-format
+msgid "{old_name} — {role} попередньої плати; {advice}"
+msgstr "{old_name} 是原开发板的{role}；{advice}"
+
+#: src/nightexpress/services/board_migration.py
+#, python-brace-format
+msgid ""
+"Інше сімейство чипа ({old_family} → {new_family}): назви периферії та її налаштування в {crate} "
+"можуть відрізнятися."
+msgstr "芯片系列不同（{old_family} → {new_family}）：{crate} 中外设的名称及其设置可能不同。"
+
+#: src/nightexpress/services/board_migration.py
+#, python-brace-format
+msgid ""
+"Інша частота ядра після старту ({old_mhz} → {new_mhz} МГц): затримки, пораховані в циклах, "
+"триватимуть інакше."
+msgstr "启动后的内核时钟不同（{old_mhz} → {new_mhz} MHz）：按周期计数的延时长度会改变。"
+
+#: src/nightexpress/services/board_migration.py
+#, python-brace-format
+msgid "Світлодіод на {pin} тепер вмикається рівнем {level}."
+msgstr "{pin} 上的 LED 现在由 {level} 电平点亮。"
+
+#: src/nightexpress/services/board_migration.py
+#, python-brace-format
+msgid "У нового чипа менше пам'яті ({flash_kb} KB flash, {ram_kb} KB RAM): програма може не вміститися."
+msgstr "新芯片的内存更少（{flash_kb} KB 闪存，{ram_kb} KB RAM）：程序可能放不下。"
+
+#: src/nightexpress/services/cargo_workspace.py
+#, python-brace-format
+msgid "Не вдалося прочитати {path}: {error}"
+msgstr "无法读取 {path}：{error}"
+
+#: src/nightexpress/services/cargo_workspace.py
+#, python-brace-format
+msgid "{path} не описує Cargo workspace."
+msgstr "{path} 没有定义 Cargo 工作区。"
+
+#: src/nightexpress/services/cargo_workspace.py
+#, python-brace-format
+msgid "Пакет workspace не знайдено: {path}"
+msgstr "未找到工作区包：{path}"
+
+#: src/nightexpress/services/cargo_workspace.py
+#, python-brace-format
+msgid "У {path} немає пакета Cargo."
+msgstr "{path} 中没有 Cargo 包。"
+
+#: src/nightexpress/services/cargo_workspace.py
+msgid "Cargo workspace не містить пакетів."
+msgstr "Cargo 工作区中没有包。"
+
+#: src/nightexpress/services/dfu_util.py src/nightexpress/services/probe_rs.py
+#: src/nightexpress/services/serial_bootloader.py
+msgid "Прошивання зупинено."
+msgstr "烧录已停止。"
+
+#: src/nightexpress/services/dfu_util.py
+msgid "dfu-util не відповідає."
+msgstr "dfu-util 没有响应。"
+
+#: src/nightexpress/services/dfu_util.py
+msgid "Не вдалося запустити dfu-util."
+msgstr "无法启动 dfu-util。"
+
+#: src/nightexpress/services/dfu_util.py
+msgid ""
+"Плату в режимі DFU не знайдено. Затисніть BOOT0, натисніть і відпустіть Reset (NRST), потім "
+"відпустіть BOOT0."
+msgstr "未找到处于 DFU 模式的开发板。请按住 BOOT0，按下并松开 Reset（NRST），然后松开 BOOT0。"
+
+#: src/nightexpress/services/dfu_util.py
+msgid ""
+"Немає доступу до USB-пристрою. Linux: додайте правило udev для 0483:df11; Windows: поставте "
+"драйвер WinUSB (Zadig)."
+msgstr "无法访问 USB 设备。Linux：为 0483:df11 添加 udev 规则；Windows：安装 WinUSB 驱动（Zadig）。"
+
+#: src/nightexpress/services/dfu_util.py
+msgid "dfu-util завершився з помилкою."
+msgstr "dfu-util 以错误结束。"
+
+#: src/nightexpress/services/dfu_util.py
+#, python-brace-format
+msgid "Записую {count} байт з адреси 0x{address:08X} (dfu-util)…"
+msgstr "正在写入 {count} 字节，起始地址 0x{address:08X}（dfu-util）…"
+
+#: src/nightexpress/services/dfu_util.py
+msgid "Перевіряю записане й запускаю програму…"
+msgstr "正在校验写入的内容并启动程序…"
+
+#: src/nightexpress/services/dfu_util.py
+#, python-brace-format
+msgid "Записане не збігається з прошивкою (адреса 0x{address:08X})."
+msgstr "写入的内容与固件不一致（地址 0x{address:08X}）。"
+
+#: src/nightexpress/services/file_service.py
+#, python-brace-format
+msgid "{path} — це тека, а не файл."
+msgstr "{path} 是文件夹，不是文件。"
+
+#: src/nightexpress/services/file_service.py
+#, python-brace-format
+msgid "Файл {name} завеликий для редактора ({size_kb} KB)."
+msgstr "文件 {name} 太大，编辑器无法打开（{size_kb} KB）。"
+
+#: src/nightexpress/services/file_service.py
+#, python-brace-format
+msgid "Файл {path} не знайдено."
+msgstr "未找到文件 {path}。"
+
+#: src/nightexpress/services/file_service.py
+#, python-brace-format
+msgid "Не вдалося прочитати {path}: {reason}"
+msgstr "无法读取 {path}：{reason}"
+
+#: src/nightexpress/services/file_service.py
+#, python-brace-format
+msgid "Файл {name} не є текстом у кодуванні UTF-8 і не може бути відкритий."
+msgstr "文件 {name} 不是 UTF-8 文本，无法打开。"
+
+#: src/nightexpress/services/file_service.py
+#, python-brace-format
+msgid "Не вдалося зберегти {path}: {error}"
+msgstr "无法保存 {path}：{error}"
+
+#: src/nightexpress/services/file_service.py
+#, python-brace-format
+msgid "Не вдалося зберегти {path}: {reason}"
+msgstr "无法保存 {path}：{reason}"
+
+#: src/nightexpress/services/file_service.py
+msgid "Назва не може бути порожньою."
+msgstr "名称不能为空。"
+
+#: src/nightexpress/services/file_service.py
+#, python-brace-format
+msgid "Назва не може містити: {bad}"
+msgstr "名称不能包含：{bad}"
+
+#: src/nightexpress/services/file_service.py
+msgid "Назва не може закінчуватися крапкою чи пробілом."
+msgstr "名称不能以句点或空格结尾。"
+
+#: src/nightexpress/services/file_service.py
+#, python-brace-format
+msgid "Не вдалося створити теку {path}: {reason}"
+msgstr "无法创建文件夹 {path}：{reason}"
+
+#: src/nightexpress/services/file_service.py
+#, python-brace-format
+msgid "Не вдалося перейменувати {name}: {reason}"
+msgstr "无法重命名 {name}：{reason}"
+
+#: src/nightexpress/services/file_service.py
+#, python-brace-format
+msgid "Не вдалося перемістити {name} у кошик."
+msgstr "无法将 {name} 移到回收站。"
+
+#: src/nightexpress/services/modules.py
+#, python-brace-format
+msgid "На платі «{board}» не лишилося вільних виводів для {name}."
+msgstr "开发板“{board}”上已没有可供 {name} 使用的空闲引脚。"
+
+#: src/nightexpress/services/modules.py
+#, python-brace-format
+msgid "На платі «{board}» не описано шину SPI."
+msgstr "开发板“{board}”没有描述 SPI 总线。"
+
+#: src/nightexpress/services/modules.py
+#, python-brace-format
+msgid "На платі «{board}» не описано шину I2C."
+msgstr "开发板“{board}”没有描述 I2C 总线。"
+
+#: src/nightexpress/services/modules.py
+#, python-brace-format
+msgid "{name} уже є в проєкті: {path}."
+msgstr "{name} 已在项目中：{path}。"
+
+#: src/nightexpress/services/modules.py
+#, python-brace-format
+msgid "{name} уже додано до проєкту."
+msgstr "{name} 已添加到项目中。"
+
+#: src/nightexpress/services/modules.py
+#, python-brace-format
+msgid "Шина {bus} на цьому чипі не має виводу MISO, а модулю він потрібен."
+msgstr "此芯片上的 {bus} 没有 MISO 引脚，而该模块需要它。"
+
+#: src/nightexpress/services/modules.py
+#, python-brace-format
+msgid "Кожен вивід модуля має бути окремим: {pins}."
+msgstr "模块的每个引脚都必须不同：{pins}。"
+
+#: src/nightexpress/services/modules.py
+#, python-brace-format
+msgid "У main.rs уже використано {taken}: модуль не можна підключити до них удруге. Виберіть інші виводи."
+msgstr "main.rs 已经使用了 {taken}：模块不能再次连接到这些引脚。请选择其他引脚。"
+
+#: src/nightexpress/services/modules.py
+#, python-brace-format
+msgid ""
+"{bus} уже підключено до {scl}/{sda}. Виберіть ці виводи, щоб модуль став на ту саму шину, або "
+"іншу шину I2C."
+msgstr "{bus} 已连接到 {scl}/{sda}。选择这两个引脚可将模块接到同一总线上，或者选择另一条 I2C 总线。"
+
+#: src/nightexpress/services/modules.py
+#, python-brace-format
+msgid "У main.rs уже використано {bus} або виводи {scl}/{sda}: модуль не можна підключити до них удруге."
+msgstr "main.rs 已经使用了 {bus} 或引脚 {scl}/{sda}：模块不能再次连接到它们。"
+
+#: src/nightexpress/services/modules.py
+msgid "на початку циклу loop:"
+msgstr "在循环开始处："
+
+#: src/nightexpress/services/modules.py
+#, python-brace-format
+msgid "У проєкті немає файлу {path}."
+msgstr "项目中没有文件 {path}。"
+
+#: src/nightexpress/services/modules.py
+#, python-brace-format
+msgid "{path} містить помилку: {error}"
+msgstr "{path} 中有错误：{error}"
+
+#: src/nightexpress/services/modules.py
+msgid "У .cargo/config.toml не вказано build.target."
+msgstr ".cargo/config.toml 中没有设置 build.target。"
+
+#: src/nightexpress/services/probe_rs.py
+msgid "ST-Link не знайдено. Перевірте USB-кабель і виберіть програматор у меню кнопки підключення."
+msgstr "未找到 ST-Link。请检查 USB 线，并在连接按钮的菜单中选择探针。"
+
+#: src/nightexpress/services/probe_rs.py
+msgid ""
+"ST-Link зайнятий іншою програмою (STM32CubeIDE, OpenOCD, інший probe-rs) або немає доступу до "
+"USB. Закрийте інші програми; на Linux додайте правила udev."
+msgstr "ST-Link 正被其他程序（STM32CubeIDE、OpenOCD、另一个 probe-rs）占用，或者无法访问 USB。请关闭其他程序；在 Linux 上请添加 udev 规则。"
+
+#: src/nightexpress/services/probe_rs.py
+msgid ""
+"Чип не відповідає. Перевірте дроти SWDIO/SWCLK/GND, живлення плати й перемичку BOOT0 = 0. Якщо "
+"прошивка вимикає SWD, спробуйте ще раз, утримуючи Reset."
+msgstr "芯片没有响应。请检查 SWDIO/SWCLK/GND 接线、开发板供电以及跳线 BOOT0 = 0。如果固件禁用了 SWD，请按住 Reset 再试一次。"
+
+#: src/nightexpress/services/probe_rs.py
+msgid "probe-rs не знає цього чипа: оновіть probe-rs."
+msgstr "probe-rs 不认识这款芯片：请更新 probe-rs。"
+
+#: src/nightexpress/services/probe_rs.py
+msgid ""
+"Записане не збігається з прошивкою. Спробуйте ще раз; якщо повторюється — можливо, flash захищена"
+" від запису або чип пошкоджений."
+msgstr "写入的内容与固件不一致。请重试；如果反复出现，可能是闪存有写保护或芯片已损坏。"
+
+#: src/nightexpress/services/probe_rs.py
+msgid "Підключено не той чип, для якого зібрано проєкт."
+msgstr "连接的芯片不是项目构建时所针对的芯片。"
+
+#: src/nightexpress/services/probe_rs.py
+msgid "probe-rs не встановлено."
+msgstr "未安装 probe-rs。"
+
+#: src/nightexpress/services/probe_rs.py
+msgid "probe-rs не відповідає занадто довго."
+msgstr "probe-rs 太长时间没有响应。"
+
+#: src/nightexpress/services/probe_rs.py
+msgid "probe-rs повідомив про помилку — подробиці в журналі."
+msgstr "probe-rs 报告了错误——详情见日志。"
+
+#: src/nightexpress/services/probe_rs.py
+#, python-brace-format
+msgid "невідомий чип (DEV_ID 0x{dev_id:03X})"
+msgstr "未知芯片（DEV_ID 0x{dev_id:03X}）"
+
+#: src/nightexpress/services/project_config_repository.py
+#, python-brace-format
+msgid "У теці {path} немає Cargo.toml — це не Rust-проєкт."
+msgstr "文件夹 {path} 中没有 Cargo.toml——它不是 Rust 项目。"
+
+#: src/nightexpress/services/project_config_repository.py
+#, python-brace-format
+msgid "Cargo.toml містить помилку: {error}"
+msgstr "Cargo.toml 中有错误：{error}"
+
+#: src/nightexpress/services/project_config_repository.py
+msgid "Вибраний пакет більше не входить до workspace."
+msgstr "所选的包已不再是工作区成员。"
+
+#: src/nightexpress/services/project_config_repository.py
+msgid "Cargo.toml не описує пакет ([package] з полем name) або Cargo workspace."
+msgstr "Cargo.toml 没有定义包（带名称的 [package]）或 Cargo 工作区。"
+
+#: src/nightexpress/services/project_config_repository.py
+#, python-brace-format
+msgid "Проєкт «{name}» ще не налаштовано для NightExpress: виберіть плату."
+msgstr "项目“{name}”还没有为 NightExpress 配置：请选择开发板。"
+
+#: src/nightexpress/services/project_config_repository.py
+#, python-brace-format
+msgid "Проєкт «{name}» створено новішою версією NightExpress (schema {schema})."
+msgstr "项目“{name}”是由更新版本的 NightExpress 创建的（schema {schema}）。"
+
+#: src/nightexpress/services/project_config_repository.py
+#, python-brace-format
+msgid "У проєкті «{name}» не вказано плату."
+msgstr "项目“{name}”没有指定开发板。"
+
+#: src/nightexpress/services/project_config_repository.py
+#, python-brace-format
+msgid "Невідомий спосіб прошивання «{method}» у Cargo.toml."
+msgstr "Cargo.toml 中有未知的烧录方式“{method}”。"
+
+#: src/nightexpress/services/project_config_repository.py
+msgid "Cargo.toml не містить розділу [package]."
+msgstr "Cargo.toml 中没有 [package] 部分。"
+
+#: src/nightexpress/services/project_config_repository.py
+msgid "У Cargo.toml поле package.metadata має бути таблицею."
+msgstr "Cargo.toml 中的 package.metadata 字段必须是表。"
+
+#: src/nightexpress/services/project_config_repository.py
+#, python-brace-format
+msgid "Не вдалося оновити Cargo.toml: {error}"
+msgstr "无法更新 Cargo.toml：{error}"
+
+#: src/nightexpress/services/project_generator.py
+#, python-brace-format
+msgid "Небезпечний шлях у шаблоні: {relative}"
+msgstr "模板中有不安全的路径：{relative}"
+
+#: src/nightexpress/services/project_generator.py
+#, python-brace-format
+msgid "Приклад «{title}» потребує світлодіода, а для плати «{board}» він не описаний."
+msgstr "示例“{title}”需要 LED，而开发板“{board}”没有描述 LED。"
+
+#: src/nightexpress/services/project_generator.py
+#, python-brace-format
+msgid "Приклад «{title}» потребує кнопки, а для плати «{board}» він не описаний."
+msgstr "示例“{title}”需要按键，而开发板“{board}”没有描述按键。"
+
+#: src/nightexpress/services/project_generator.py
+#, python-brace-format
+msgid "Приклад «{title}» потребує UART, а для плати «{board}» він не описаний."
+msgstr "示例“{title}”需要 UART，而开发板“{board}”没有描述 UART。"
+
+#: src/nightexpress/services/project_generator.py
+#, python-brace-format
+msgid "Шаблон {name}: невідома вимога «{requirement}» у {file}."
+msgstr "模板 {name}：{file} 中有未知需求“{requirement}”。"
+
+#: src/nightexpress/services/project_generator.py
+#, python-brace-format
+msgid "Помилка в шаблоні {name}/{relative}: {error}"
+msgstr "模板 {name}/{relative} 中有错误：{error}"
+
+#: src/nightexpress/services/project_generator.py
+#, python-brace-format
+msgid "Не вдалося створити проєкт: {error}"
+msgstr "无法创建项目：{error}"
+
+#: src/nightexpress/services/project_generator.py
+#, python-brace-format
+msgid "Тека {destination} уже існує й не порожня."
+msgstr "文件夹 {destination} 已存在且不为空。"
+
+#: src/nightexpress/services/project_generator.py
+#, python-brace-format
+msgid "Невідомий шаблон «{name}»."
+msgstr "未知模板“{name}”。"
+
+#: src/nightexpress/services/project_search.py
+#, python-brace-format
+msgid "{path} змінився після пошуку. Запустіть пошук знову."
+msgstr "{path} 在搜索后已更改。请重新搜索。"
+
+#: src/nightexpress/services/pty_session.py
+#, python-brace-format
+msgid "Не знайдено оболонку «{program}»."
+msgstr "未找到 Shell“{program}”。"
+
+#: src/nightexpress/services/pty_session.py
+#, python-brace-format
+msgid "Не вдається запустити оболонку «{program}»."
+msgstr "无法启动 Shell“{program}”。"
+
+#: src/nightexpress/services/pty_session.py
+msgid "Для термінала у Windows потрібен пакет pywinpty."
+msgstr "Windows 上的终端需要 pywinpty 包。"
+
+#: src/nightexpress/services/pty_session.py
+#, python-brace-format
+msgid "Теки {path} немає."
+msgstr "文件夹 {path} 不存在。"
+
+#: src/nightexpress/services/pty_session.py
+#, python-brace-format
+msgid "Не вдалося запустити термінал: {error}"
+msgstr "无法启动终端：{error}"
+
+#: src/nightexpress/services/rustfmt.py
+#, python-brace-format
+msgid "rustfmt не відповів за {seconds:g} с."
+msgstr "rustfmt 在 {seconds:g} 秒内没有响应。"
+
+#: src/nightexpress/services/rustfmt.py
+msgid "Для цього toolchain не встановлено rustfmt: rustup component add rustfmt"
+msgstr "此工具链未安装 rustfmt：rustup component add rustfmt"
+
+#: src/nightexpress/services/rustfmt.py
+msgid "невідома помилка"
+msgstr "未知错误"
+
+#: src/nightexpress/services/rustfmt.py
+#, python-brace-format
+msgid "Не вдалося відформатувати (рядок {line}): {error}"
+msgstr "无法格式化（第 {line} 行）：{error}"
+
+#: src/nightexpress/services/rustfmt.py
+#, python-brace-format
+msgid "Не вдалося відформатувати: {error}"
+msgstr "无法格式化：{error}"
+
+#: src/nightexpress/services/serial_bootloader.py
+msgid ""
+"Не вдалося відкрити порт: його зайняла інша програма (монітор порту, термінал) або адаптер "
+"відключено."
+msgstr "无法打开端口：其他程序（端口监视器、终端）正在使用它，或者适配器已断开。"
+
+#: src/nightexpress/services/serial_bootloader.py
+msgid ""
+"Бутлоадер не відповідає. Перевірте: BOOT0 = 1 і натиснуто Reset; TX адаптера → RX бутлоадера, RX "
+"→ TX (на STM32F1 це PA10 і PA9); спільний GND; рівень 3.3 V."
+msgstr ""
+"引导加载程序没有响应。请检查：BOOT0 = 1 并已按下 Reset；适配器 TX → 引导加载程序 RX，RX → TX（在 STM32F1 上是 PA10 和 PA9）；共地 "
+"GND；3.3 V 逻辑电平。"
+
+#: src/nightexpress/services/serial_bootloader.py
+msgid "Бутлоадер відхилив команду. Натисніть Reset і спробуйте ще раз."
+msgstr "引导加载程序拒绝了命令。请按下 Reset 后重试。"
+
+#: src/nightexpress/services/serial_bootloader.py
+msgid ""
+"Flash захищена від читання/запису (Read-out protection). Зніміть захист через ST-Link або "
+"STM32CubeProgrammer — це зітре чип."
+msgstr "闪存有读写保护（Read-out protection）。请用 ST-Link 或 STM32CubeProgrammer 解除保护——这会擦除芯片。"
+
+#: src/nightexpress/services/serial_bootloader.py
+msgid "Відповів інший чип, ніж той, для якого зібрано проєкт."
+msgstr "应答的芯片不是项目构建时所针对的芯片。"
+
+#: src/nightexpress/services/serial_bootloader.py
+msgid "Прошивка більша за flash цього чипа."
+msgstr "固件大于这款芯片的闪存。"
+
+#: src/nightexpress/services/serial_bootloader.py
+msgid ""
+"Прошивка зібрана не для адрес flash цього чипа: перевірте чип у Cargo.toml (feature embassy-"
+"stm32) або власний memory.x проєкту."
+msgstr "固件是为与此芯片不同的 flash 地址构建的：请检查 Cargo.toml 中的芯片（embassy-stm32 的 feature）或项目自己的 memory.x。"
+
+#: src/nightexpress/services/serial_bootloader.py
+msgid "Записане не збігається з прошивкою. Спробуйте ще раз."
+msgstr "写入的内容与固件不一致。请重试。"
+
+#: src/nightexpress/services/serial_bootloader.py
+#, python-brace-format
+msgid "немає відповіді: {what}"
+msgstr "没有响应：{what}"
+
+#: src/nightexpress/services/serial_bootloader.py
+#, python-brace-format
+msgid "неочікувана відповідь 0x{reply:02X}: {what}"
+msgstr "意外的响应 0x{reply:02X}：{what}"
+
+#: src/nightexpress/services/serial_bootloader.py
+#, python-brace-format
+msgid "{name}: адреса 0x{address:08X}"
+msgstr "{name}：地址 0x{address:08X}"
+
+#: src/nightexpress/services/serial_bootloader.py
+msgid "немає відповіді на 0x7F"
+msgstr "对 0x7F 没有响应"
+
+#: src/nightexpress/services/serial_bootloader.py
+msgid "стирання flash"
+msgstr "正在擦除闪存"
+
+#: src/nightexpress/services/serial_bootloader.py
+#, python-brace-format
+msgid "запис 0x{address:08X}"
+msgstr "正在写入 0x{address:08X}"
+
+#: src/nightexpress/services/serial_bootloader.py
+msgid "READ MEMORY: довжина"
+msgstr "READ MEMORY：长度"
+
+#: src/nightexpress/services/serial_bootloader.py
+#, python-brace-format
+msgid "читання 0x{address:08X}"
+msgstr "正在读取 0x{address:08X}"
+
+#: src/nightexpress/services/serial_bootloader.py
+#, python-brace-format
+msgid "{count} байт > {flash_bytes} байт flash"
+msgstr "{count} 字节 > {flash_bytes} 字节闪存"
+
+#: src/nightexpress/services/serial_bootloader.py
+#, python-brace-format
+msgid "образ 0x{start:08X}–0x{end:08X} не вміщується у flash 0x{base:08X}–0x{limit:08X}"
+msgstr "映像 0x{start:08X}–0x{end:08X} 超出 flash 范围 0x{base:08X}–0x{limit:08X}"
+
+#: src/nightexpress/services/serial_bootloader.py
+#, python-brace-format
+msgid "Бутлоадер v{version}, команди: {commands}"
+msgstr "引导加载程序 v{version}，命令：{commands}"
+
+#: src/nightexpress/services/serial_bootloader.py
+#, python-brace-format
+msgid "PID чипа: 0x{pid:03X}"
+msgstr "芯片 PID：0x{pid:03X}"
+
+#: src/nightexpress/services/serial_bootloader.py
+#, python-brace-format
+msgid "очікувався PID 0x{expected_pid:03X}, отримано 0x{pid:03X}"
+msgstr "期望 PID 0x{expected_pid:03X}，实际为 0x{pid:03X}"
+
+#: src/nightexpress/services/serial_bootloader.py
+#, python-brace-format
+msgid "Записую {count} байт ({blocks} блоків по {block_size})…"
+msgstr "正在写入 {count} 字节（{blocks} 块，每块 {block_size}）…"
+
+#: src/nightexpress/services/serial_bootloader.py
+msgid "Перевіряю записане…"
+msgstr "正在校验…"
+
+#: src/nightexpress/services/serial_bootloader.py
+#, python-brace-format
+msgid "розбіжність у блоці з адреси 0x{address:08X}"
+msgstr "地址 0x{address:08X} 处的块不一致"
+
+#: src/nightexpress/services/serial_bootloader.py
+#, python-brace-format
+msgid "Запускаю програму з 0x{address:08X} (GO)…"
+msgstr "正在从 0x{address:08X} 启动程序（GO）…"
+
+#: src/nightexpress/services/serial_flash_service.py
+#, python-brace-format
+msgid "Внутрішня помилка: {error}"
+msgstr "内部错误：{error}"
+
+#: src/nightexpress/services/toolchain_probe.py
+#, python-brace-format
+msgid "Встановіть rust-analyzer: {command}"
+msgstr "安装 rust-analyzer：{command}"
+
+#: src/nightexpress/services/toolchain_probe.py
+#, python-brace-format
+msgid "Для прошивки через USB DFU завантажте dfu-util з {url} і поставте драйвер WinUSB (Zadig)"
+msgstr "要通过 USB DFU 烧录，请从 {url} 下载 dfu-util 并安装 WinUSB 驱动（Zadig）"
+
+#: src/nightexpress/services/toolchain_probe.py
+#, python-brace-format
+msgid "Для прошивки через USB DFU встановіть dfu-util: {command}"
+msgstr "要通过 USB DFU 烧录，请安装 dfu-util：{command}"
+
+#: src/nightexpress/services/toolchain_probe.py
+#, python-brace-format
+msgid "Для ST-Link встановіть probe-rs: {command} і додайте правила udev ({url})"
+msgstr "使用 ST-Link 需要安装 probe-rs：{command}，并添加 udev 规则（{url}）"
+
+#: src/nightexpress/services/toolchain_probe.py
+#, python-brace-format
+msgid "Для ST-Link встановіть probe-rs: {command}"
+msgstr "使用 ST-Link 需要安装 probe-rs：{command}"
+
+#: src/nightexpress/services/toolchain_probe.py
+#, python-brace-format
+msgid "Встановіть Rust: завантажте rustup-init.exe з {url}"
+msgstr "安装 Rust：从 {url} 下载 rustup-init.exe"
+
+#: src/nightexpress/services/toolchain_probe.py
+#, python-brace-format
+msgid "Встановіть Rust: {command}"
+msgstr "安装 Rust：{command}"
+
+#: src/nightexpress/services/toolchain_probe.py
+#, python-brace-format
+msgid "{name} знайдено, але він не працює: {detail}"
+msgstr "找到了 {name}，但它无法工作：{detail}"
+
+#: src/nightexpress/services/toolchain_probe.py
+#, python-brace-format
+msgid "{message}. Спробуйте: {command}"
+msgstr "{message}。请尝试：{command}"
+
+#: src/nightexpress/views/board_picker.py
+#, python-brace-format
+msgid "SPI-флеш {value}"
+msgstr "SPI 闪存 {value}"
+
+#: src/nightexpress/views/board_picker.py
+#, python-brace-format
+msgid "QSPI-флеш {value}"
+msgstr "QSPI 闪存 {value}"
+
+#: src/nightexpress/views/board_picker.py
+#, python-brace-format
+msgid "Зовнішній флеш {value}"
+msgstr "外部闪存 {value}"
+
+#: src/nightexpress/views/board_picker.py
+#, python-brace-format
+msgid "SDRAM {value}"
+msgstr "SDRAM {value}"
+
+#: src/nightexpress/views/board_picker.py
+#, python-brace-format
+msgid "Дисплей {value}"
+msgstr "显示屏 {value}"
+
+#: src/nightexpress/views/board_picker.py
+msgid "Слот microSD"
+msgstr "microSD 卡槽"
+
+#: src/nightexpress/views/board_picker.py
+#, python-brace-format
+msgid "USB: {value}"
+msgstr "USB：{value}"
+
+#: src/nightexpress/views/board_picker.py
+#, python-brace-format
+msgid "Кварц {value} МГц"
+msgstr "{value} MHz 晶振"
+
+#: src/nightexpress/views/board_picker.py
+msgid "Вбудований ST-Link"
+msgstr "板载 ST-Link"
+
+#: src/nightexpress/views/board_picker.py
+#, python-brace-format
+msgid "Радіо: {value}"
+msgstr "无线：{value}"
+
+#: src/nightexpress/views/board_picker.py
+msgid "Батарейка для годинника (RTC)"
+msgstr "时钟电池（RTC）"
+
+#: src/nightexpress/views/board_picker.py
+msgid "Роз'єм для LCD"
+msgstr "LCD 接口"
+
+#: src/nightexpress/views/board_picker.py
+msgid "Чип"
+msgstr "芯片"
+
+#: src/nightexpress/views/board_picker.py
+msgid "Виводи"
+msgstr "引脚"
+
+#: src/nightexpress/views/board_picker.py
+msgid "Ядро"
+msgstr "内核"
+
+#: src/nightexpress/views/board_picker.py
+#, python-brace-format
+msgid "{core}, до {mhz} МГц"
+msgstr "{core}，最高 {mhz} MHz"
+
+#: src/nightexpress/views/board_picker.py
+msgid "Флеш (ROM)"
+msgstr "闪存（ROM）"
+
+#: src/nightexpress/views/board_picker.py
+msgid "На платі"
+msgstr "板载"
+
+#: src/nightexpress/views/board_picker.py
+msgid "Плата ще не перевірена на залізі."
+msgstr "这块开发板尚未在硬件上验证。"
+
+#: src/nightexpress/views/board_picker.py
+msgid "Пошук: назва плати або маркування чипа (STM32F103C6T6A)"
+msgstr "搜索：开发板名称或芯片丝印（STM32F103C6T6A）"
+
+#: src/nightexpress/views/board_picker.py
+msgid "Плату не знайдено. Перевірте маркування на чипі."
+msgstr "未找到开发板。请检查芯片上的丝印。"
+
+#: src/nightexpress/views/bottom_panel_view.py src/nightexpress/views/menu_spec.py
+msgid "Проблеми"
+msgstr "问题"
+
+#: src/nightexpress/views/bottom_panel_view.py src/nightexpress/views/menu_spec.py
+msgid "Збірка"
+msgstr "构建"
+
+#: src/nightexpress/views/bottom_panel_view.py src/nightexpress/views/menu_spec.py
+msgid "Прошивання"
+msgstr "烧录"
+
+#: src/nightexpress/views/bottom_panel_view.py src/nightexpress/views/menu_spec.py
+msgid "Налагодження"
+msgstr "调试"
+
+#: src/nightexpress/views/bottom_panel_view.py src/nightexpress/views/main_window.py
+#: src/nightexpress/views/menu_spec.py src/nightexpress/views/settings_panel.py
+msgid "Термінал"
+msgstr "终端"
+
+#: src/nightexpress/views/bottom_panel_view.py
+msgid "Журнал скопійовано"
+msgstr "日志已复制"
+
+#: src/nightexpress/views/bottom_panel_view.py
+#, python-brace-format
+msgid "Проблеми ({count})"
+msgstr "问题（{count}）"
+
+#: src/nightexpress/views/dialogs/about_dialog.py
+msgid "Проста IDE для зручної роботи з Rust на STM32."
+msgstr "一个简单好用的 IDE，用于在 STM32 上用 Rust 编程。"
+
+#: src/nightexpress/views/dialogs/about_dialog.py
+msgid "© 2026 Vadym Voloshchuk. Поширюється за ліцензією MIT."
+msgstr "© 2026 Vadym Voloshchuk。按 MIT 许可证发布。"
+
+#: src/nightexpress/views/dialogs/about_dialog.py
+msgid ""
+"Код, який NightExpress створює з шаблонів для ваших проєктів, поширюється за ліцензією 0BSD: "
+"використовуйте його у своїх проєктах за будь-якою ліцензією, не зберігаючи наш копірайт."
+msgstr "NightExpress 根据模板为你的项目生成的代码采用 0BSD 许可证：你可以在任何许可证的项目中使用它，无需保留我们的版权声明。"
+
+#: src/nightexpress/views/dialogs/about_dialog.py
+msgid ""
+"Повні тексти ліцензій — у файлах LICENSE і THIRD-PARTY-NOTICES.md та поруч із вбудованими "
+"компонентами."
+msgstr "完整的许可证文本见 LICENSE 和 THIRD-PARTY-NOTICES.md 文件以及随附组件旁边的文件。"
+
+#: src/nightexpress/views/dialogs/about_dialog.py
+msgid "Входять до складу програми"
+msgstr "随应用程序附带"
+
+#: src/nightexpress/views/dialogs/about_dialog.py
+msgid "The Qt Company Ltd. та інші; Qt WebEngine містить Chromium"
+msgstr "The Qt Company Ltd. 及其他贡献者；Qt WebEngine 包含 Chromium"
+
+#: src/nightexpress/views/dialogs/about_dialog.py
+msgid "Lucide (іконки)"
+msgstr "Lucide（图标）"
+
+#: src/nightexpress/views/dialogs/about_dialog.py
+msgid "Lucide Icons and Contributors; Cole Bemis (Feather, частина іконок — MIT)"
+msgstr "Lucide Icons 及贡献者；Cole Bemis（Feather，部分图标——MIT）"
+
+#: src/nightexpress/views/dialogs/about_dialog.py
+msgid "Логотип Rust із Simple Icons"
+msgstr "来自 Simple Icons 的 Rust 标志"
+
+#: src/nightexpress/views/dialogs/about_dialog.py
+msgid "торговельна марка Rust Foundation"
+msgstr "Rust 基金会的商标"
+
+#: src/nightexpress/views/dialogs/about_dialog.py
+msgid "суспільне надбання"
+msgstr "公有领域"
+
+#: src/nightexpress/views/dialogs/about_dialog.py
+msgid "pywinpty (лише Windows)"
+msgstr "pywinpty（仅限 Windows）"
+
+#: src/nightexpress/views/dialogs/about_dialog.py
+msgid "Викликаються окремо, до складу не входять"
+msgstr "单独运行，不随附"
+
+#: src/nightexpress/views/dialogs/about_dialog.py
+msgid "embassy-stm32, cortex-m та інші крейти"
+msgstr "embassy-stm32、cortex-m 及其他 crate"
+
+#: src/nightexpress/views/dialogs/about_dialog.py
+msgid "автори крейтів, які завантажує Cargo для ваших проєктів"
+msgstr "Cargo 为你的项目下载的各个 crate 的作者"
+
+#: src/nightexpress/views/dialogs/about_dialog.py
+msgid ""
+"Qt використовується як окрема бібліотека з динамічним підключенням, без змін, за умовами "
+"LGPL-3.0. Вихідний код Qt: <a href=\"https://code.qt.io\">code.qt.io</a>, текст ліцензії: <a "
+"href=\"https://www.gnu.org/licenses/lgpl-3.0.html\">gnu.org/licenses/lgpl-3.0</a>."
+msgstr ""
+"Qt 作为独立的动态链接库使用，未经修改，遵循 LGPL-3.0 条款。Qt 源代码：<a href=\"https://code.qt.io\">code.qt.io</a>，许可证文本：<a"
+" href=\"https://www.gnu.org/licenses/lgpl-3.0.html\">gnu.org/licenses/lgpl-3.0</a>。"
+
+#: src/nightexpress/views/dialogs/about_dialog.py
+msgid ""
+"NightExpress — незалежний проєкт. Він не пов'язаний зі STMicroelectronics, Rust Foundation, "
+"Microsoft чи The Qt Company і не схвалений ними. STM32 і ST-LINK — торговельні марки "
+"STMicroelectronics; Rust, Cargo і логотип Rust — торговельні марки Rust Foundation; Qt — "
+"торговельна марка The Qt Company Ltd. Інші назви належать їхнім власникам."
+msgstr ""
+"NightExpress 是一个独立项目，与 STMicroelectronics、Rust 基金会、Microsoft 或 The Qt Company 没有关联，也未获得其认可。STM32 "
+"和 ST-LINK 是 STMicroelectronics 的商标；Rust、Cargo 和 Rust 标志是 Rust 基金会的商标；Qt 是 The Qt Company Ltd. "
+"的商标。其他名称归其各自所有者所有。"
+
+#: src/nightexpress/views/dialogs/about_dialog.py
+#, python-brace-format
+msgid "Версія {version}"
+msgstr "版本 {version}"
+
+#: src/nightexpress/views/dialogs/about_dialog.py
+msgid "Ліцензії й торговельні марки"
+msgstr "许可证和商标"
+
+#: src/nightexpress/views/dialogs/board_chooser.py
+msgid "Виберіть плату"
+msgstr "选择开发板"
+
+#: src/nightexpress/views/dialogs/board_chooser.py
+msgid "Вибрати"
+msgstr "选择"
+
+#: src/nightexpress/views/dialogs/boot_mode_dialog.py
+msgid "Режим бутлоадера"
+msgstr "引导加载程序模式"
+
+#: src/nightexpress/views/dialogs/boot_mode_dialog.py
+msgid "Переведіть плату в режим бутлоадера"
+msgstr "让开发板进入引导加载程序模式"
+
+#: src/nightexpress/views/dialogs/boot_mode_dialog.py
+#, python-brace-format
+msgid "Прошивка піде через порт: {port}"
+msgstr "固件将通过端口传输：{port}"
+
+#: src/nightexpress/views/dialogs/boot_mode_dialog.py
+msgid "Поставте перемичку <b>BOOT0 = 1</b> (BOOT1 = 0)."
+msgstr "将跳线设为 <b>BOOT0 = 1</b>（BOOT1 = 0）。"
+
+#: src/nightexpress/views/dialogs/boot_mode_dialog.py
+msgid "Натисніть кнопку <b>Reset</b> на платі."
+msgstr "按下开发板上的 <b>Reset</b> 按钮。"
+
+#: src/nightexpress/views/dialogs/boot_mode_dialog.py
+msgid "Натисніть «Прошити»."
+msgstr "点击“烧录”。"
+
+#: src/nightexpress/views/dialogs/boot_mode_dialog.py
+#, python-brace-format
+msgid ""
+"Підключення: TX адаптера → {rx_pin}, RX адаптера → {tx_pin}, спільний GND, логіка 3.3 V. Після "
+"прошивки поверніть BOOT0 = 0 і натисніть Reset — тоді запуститься програма."
+msgstr "接线：适配器 TX → {rx_pin}，适配器 RX → {tx_pin}，共地 GND，3.3 V 逻辑电平。烧录后请将 BOOT0 重新设为 0 并按下 Reset——程序就会启动。"
+
+#: src/nightexpress/views/dialogs/boot_mode_dialog.py
+msgid "Більше не показувати цю підказку"
+msgstr "不再显示此提示"
+
+#: src/nightexpress/views/dialogs/boot_mode_dialog.py
+msgid "Прошити"
+msgstr "烧录"
+
+#: src/nightexpress/views/dialogs/help_dialog.py
+msgid "Пошук у довідці"
+msgstr "搜索帮助"
+
+#: src/nightexpress/views/dialogs/help_dialog.py src/nightexpress/views/dialogs/quick_open.py
+#: src/nightexpress/views/dialogs/shortcuts_dialog.py
+msgid "Нічого не знайдено"
+msgstr "未找到任何内容"
+
+#: src/nightexpress/views/dialogs/module_dialog.py
+msgid "Додати модуль"
+msgstr "添加模块"
+
+#: src/nightexpress/views/dialogs/module_dialog.py src/nightexpress/views/panels/target_panel.py
+msgid "Підключення"
+msgstr "连接"
+
+#: src/nightexpress/views/dialogs/module_dialog.py
+msgid "Що зміниться в проєкті"
+msgstr "项目中会有哪些改动"
+
+#: src/nightexpress/views/dialogs/module_dialog.py
+msgid "Додати"
+msgstr "添加"
+
+#: src/nightexpress/views/dialogs/module_dialog.py
+#, python-brace-format
+msgid "Новий файл: {path}"
+msgstr "新文件：{path}"
+
+#: src/nightexpress/views/dialogs/module_dialog.py
+#, python-brace-format
+msgid "Зміниться: {path}"
+msgstr "修改：{path}"
+
+#: src/nightexpress/views/dialogs/new_project_wizard.py
+msgid "Огляд…"
+msgstr "浏览…"
+
+#: src/nightexpress/views/dialogs/new_project_wizard.py
+msgid "Проєкт — це звичайний Cargo-проєкт у новій теці."
+msgstr "项目就是新文件夹中的一个普通 Cargo 项目。"
+
+#: src/nightexpress/views/dialogs/new_project_wizard.py
+msgid "Назва й розташування"
+msgstr "名称和位置"
+
+#: src/nightexpress/views/dialogs/new_project_wizard.py
+msgid "Назва:"
+msgstr "名称："
+
+#: src/nightexpress/views/dialogs/new_project_wizard.py
+msgid "Тека:"
+msgstr "文件夹："
+
+#: src/nightexpress/views/dialogs/new_project_wizard.py
+msgid "Тека для проєктів"
+msgstr "项目文件夹"
+
+#: src/nightexpress/views/dialogs/new_project_wizard.py
+msgid "Виберіть теку."
+msgstr "请选择文件夹。"
+
+#: src/nightexpress/views/dialogs/new_project_wizard.py
+#, python-brace-format
+msgid "Теку {path} не знайдено."
+msgstr "未找到文件夹 {path}。"
+
+#: src/nightexpress/views/dialogs/new_project_wizard.py
+#, python-brace-format
+msgid "Тека {path} недоступна."
+msgstr "无法访问文件夹 {path}。"
+
+#: src/nightexpress/views/dialogs/new_project_wizard.py
+#, python-brace-format
+msgid "Тека {path} уже існує й не порожня."
+msgstr "文件夹 {path} 已存在且不为空。"
+
+#: src/nightexpress/views/dialogs/new_project_wizard.py
+#, python-brace-format
+msgid "Буде створено: {path}"
+msgstr "将创建：{path}"
+
+#: src/nightexpress/views/dialogs/new_project_wizard.py
+msgid "Знайдіть свою плату за назвою або маркуванням на чипі."
+msgstr "按名称或芯片上的丝印查找你的开发板。"
+
+#: src/nightexpress/views/dialogs/new_project_wizard.py
+#: src/nightexpress/views/dialogs/settings_dialog.py src/nightexpress/views/panels/target_panel.py
+msgid "Плата"
+msgstr "开发板"
+
+#: src/nightexpress/views/dialogs/new_project_wizard.py
+msgid "Почніть із порожнього проєкту або виберіть приклад."
+msgstr "从空项目开始，或选择一个示例。"
+
+#: src/nightexpress/views/dialogs/new_project_wizard.py
+msgid "Шаблон"
+msgstr "模板"
+
+#: src/nightexpress/views/dialogs/new_project_wizard.py
+msgid "Створити .gitignore"
+msgstr "创建 .gitignore"
+
+#: src/nightexpress/views/dialogs/new_project_wizard.py
+msgid "Файл для git: не додавати до репозиторію теку збірки target/ і файли *.bin"
+msgstr "供 git 使用的文件：让构建文件夹 target/ 和 *.bin 文件不进入仓库"
+
+#: src/nightexpress/views/dialogs/new_project_wizard.py
+msgid "Мінімальний Cargo-проєкт для вибраної плати зі стартовим main.rs."
+msgstr "为所选开发板创建的最小 Cargo 项目，带有初始 main.rs。"
+
+#: src/nightexpress/views/dialogs/new_project_wizard.py
+#, python-brace-format
+msgid "Буде створено в {folder}:"
+msgstr "将在 {folder} 中创建："
+
+#: src/nightexpress/views/dialogs/new_project_wizard.py
+msgid "Створити"
+msgstr "创建"
+
+#: src/nightexpress/views/dialogs/new_project_wizard.py
+msgid "Назад"
+msgstr "返回"
+
+#: src/nightexpress/views/dialogs/project_search_dialog.py
+msgid "Пошук у проєкті"
+msgstr "在项目中搜索"
+
+#: src/nightexpress/views/dialogs/project_search_dialog.py
+msgid "Текст для пошуку…"
+msgstr "要搜索的文本…"
+
+#: src/nightexpress/views/dialogs/project_search_dialog.py
+msgid "Замінити на…"
+msgstr "替换为…"
+
+#: src/nightexpress/views/dialogs/project_search_dialog.py
+msgid "Враховувати регістр"
+msgstr "区分大小写"
+
+#: src/nightexpress/views/dialogs/project_search_dialog.py
+msgid "Лише цілі слова"
+msgstr "全字匹配"
+
+#: src/nightexpress/views/dialogs/project_search_dialog.py
+msgid "Шукати у файлах: *.rs, *.toml"
+msgstr "包含文件：*.rs, *.toml"
+
+#: src/nightexpress/views/dialogs/project_search_dialog.py
+msgid "Виключити: Cargo.lock, generated/*"
+msgstr "排除：Cargo.lock, generated/*"
+
+#: src/nightexpress/views/dialogs/project_search_dialog.py
+msgid "Пошук враховує незбережені вкладки. Теки збірки й службові теки пропускаються."
+msgstr "搜索包括未保存的标签页。构建文件夹和系统文件夹会被跳过。"
+
+#: src/nightexpress/views/dialogs/project_search_dialog.py
+msgid "Замінити збіг"
+msgstr "替换匹配项"
+
+#: src/nightexpress/views/dialogs/project_search_dialog.py
+#, python-brace-format
+msgid "Збігів: {matches}; файлів: {files}; пропущено: {skipped}."
+msgstr "匹配：{matches}；文件：{files}；跳过：{skipped}。"
+
+#: src/nightexpress/views/dialogs/project_search_dialog.py
+msgid "Досягнуто ліміт пошуку. Звузьте запит перед заміною всіх збігів."
+msgstr "已达到搜索上限。请缩小搜索范围后再全部替换。"
+
+#: src/nightexpress/views/dialogs/quick_open.py
+msgid "Назва файлу…"
+msgstr "文件名…"
+
+#: src/nightexpress/views/dialogs/settings_dialog.py
+msgid "Ціль компіляції"
+msgstr "编译目标"
+
+#: src/nightexpress/views/dialogs/settings_dialog.py
+msgid "Застосунок"
+msgstr "应用程序"
+
+#: src/nightexpress/views/dialogs/settings_dialog.py
+msgid "Готово"
+msgstr "完成"
+
+#: src/nightexpress/views/dialogs/shortcuts_dialog.py
+msgid "Пошук команди або клавіші"
+msgstr "搜索命令或按键"
+
+#: src/nightexpress/views/dialogs/toolchain_dialog.py
+msgid "Встановлює Rust і компоненти для STM32 (target, llvm-tools)."
+msgstr "安装 Rust 以及 STM32 所需的组件（target、llvm-tools）。"
+
+#: src/nightexpress/views/dialogs/toolchain_dialog.py
+msgid "Збирає проєкт — без нього не працює «Зібрати»."
+msgstr "构建项目——没有它“构建”无法工作。"
+
+#: src/nightexpress/views/dialogs/toolchain_dialog.py
+msgid "Компілятор Rust."
+msgstr "Rust 编译器。"
+
+#: src/nightexpress/views/dialogs/toolchain_dialog.py
+msgid "Прошивання через ST-Link. Для прошивання через USB-TTL не потрібен."
+msgstr "通过 ST-Link 烧录。通过 USB-TTL 烧录时不需要。"
+
+#: src/nightexpress/views/dialogs/toolchain_dialog.py
+msgid "Необов'язково: прошивання через USB плати (DFU), напр. Black Pill."
+msgstr "可选：通过开发板的 USB（DFU）烧录，例如 Black Pill。"
+
+#: src/nightexpress/views/dialogs/toolchain_dialog.py
+msgid "Необов'язково: підказки в редакторі (з'являться після MVP)."
+msgstr "可选：编辑器中的提示（将在 MVP 之后提供）。"
+
+#: src/nightexpress/views/dialogs/toolchain_dialog.py
+msgid "не встановлено"
+msgstr "未安装"
+
+#: src/nightexpress/views/dialogs/toolchain_dialog.py
+msgid "Інструкція  ↗"
+msgstr "说明  ↗"
+
+#: src/nightexpress/views/dialogs/toolchain_dialog.py
+#, python-brace-format
+msgid "Встановиться разом із {tool} — команда вище."
+msgstr "与 {tool} 一起安装——就是上面的命令。"
+
+#: src/nightexpress/views/dialogs/toolchain_dialog.py
+msgid "Інструменти Rust"
+msgstr "Rust 工具"
+
+#: src/nightexpress/views/dialogs/toolchain_dialog.py
+msgid "Перевіряю інструменти…"
+msgstr "正在检查工具…"
+
+#: src/nightexpress/views/dialogs/toolchain_dialog.py
+msgid "Це займає кілька секунд."
+msgstr "这需要几秒钟。"
+
+#: src/nightexpress/views/dialogs/toolchain_dialog.py
+#, python-brace-format
+msgid ""
+"Без {tools} проєкт не збереться. Скопіюйте команду, виконайте її в терміналі й натисніть "
+"«Перевірити знову»."
+msgstr "没有 {tools}，项目无法构建。请复制命令，在终端中运行，然后点击“重新检查”。"
+
+#: src/nightexpress/views/dialogs/toolchain_dialog.py
+#, python-brace-format
+msgid "Можна збирати й прошивати. Необов'язкові: {tools}."
+msgstr "可以构建和烧录了。可选：{tools}。"
+
+#: src/nightexpress/views/dialogs/toolchain_dialog.py
+msgid "Усі інструменти на місці."
+msgstr "所有工具都已就绪。"
+
+#: src/nightexpress/views/editor/editor_tabs.py
+msgid "Відкрити файл"
+msgstr "打开文件"
+
+#: src/nightexpress/views/editor/editor_tabs.py
+msgid "Закрити файл"
+msgstr "关闭文件"
+
+#: src/nightexpress/views/editor/editor_tabs.py
+msgid "Є незбережені зміни"
+msgstr "有未保存的更改"
+
+#: src/nightexpress/views/editor/editor_tabs.py
+#, python-brace-format
+msgid "Закрити ({shortcut})"
+msgstr "关闭（{shortcut}）"
+
+#: src/nightexpress/views/editor/editor_tabs.py
+msgid "Форматований Markdown"
+msgstr "Markdown 预览"
+
+#: src/nightexpress/views/editor/editor_tabs.py
+msgid "Закрити інші"
+msgstr "关闭其他"
+
+#: src/nightexpress/views/editor/editor_tabs.py
+msgid "Закрити всі"
+msgstr "全部关闭"
+
+#: src/nightexpress/views/editor/editor_tabs.py
+msgid "Показати в дереві"
+msgstr "在文件树中显示"
+
+#: src/nightexpress/views/editor/monaco_editor.py
+#, python-brace-format
+msgid "Редактор не встановлено: виконайте {command}."
+msgstr "未安装编辑器：请运行 {command}。"
+
+#: src/nightexpress/views/file_tree_view.py src/nightexpress/views/menu_spec.py
+msgid "Новий файл…"
+msgstr "新建文件…"
+
+#: src/nightexpress/views/file_tree_view.py
+msgid "Нова тека…"
+msgstr "新建文件夹…"
+
+#: src/nightexpress/views/file_tree_view.py
+msgid "Перейменувати"
+msgstr "重命名"
+
+#: src/nightexpress/views/editor/editor_tabs.py src/nightexpress/views/file_tree_view.py
+msgid "Скопіювати шлях"
+msgstr "复制路径"
+
+#: src/nightexpress/views/file_tree_view.py
+msgid "Скопіювати відносний шлях"
+msgstr "复制相对路径"
+
+#: src/nightexpress/views/formatting.py
+msgid "Показати у Finder"
+msgstr "在访达中显示"
+
+#: src/nightexpress/views/formatting.py
+msgid "Показати у Провіднику"
+msgstr "在资源管理器中显示"
+
+#: src/nightexpress/views/formatting.py
+msgid "Показати у файловому менеджері"
+msgstr "在文件管理器中显示"
+
+#. a share in per cent; {value} is a number or "<1". Ukrainian puts a space before %.
+#: src/nightexpress/views/formatting.py
+#, python-brace-format
+msgid "{value} %"
+msgstr "{value}%"
+
+#: src/nightexpress/views/formatting.py
+#, python-brace-format
+msgid "{count} байт"
+msgid_plural "{count} байтів"
+msgstr[0] "{count} 字节"
+
+#: src/nightexpress/views/formatting.py
+#, python-brace-format
+msgid "Програма займає {used} ({percent}%) flash. Максимум — {total}."
+msgstr "程序占用闪存 {used}（{percent}%）。最大为 {total}。"
+
+#: src/nightexpress/views/formatting.py
+#, python-brace-format
+msgid "Змінні займають {used} ({percent}%) RAM, для стека лишається {free}."
+msgstr "变量占用 RAM {used}（{percent}%），留给栈的空间为 {free}。"
+
+#: src/nightexpress/views/formatting.py
+msgid "відкрито сьогодні"
+msgstr "今天打开"
+
+#: src/nightexpress/views/formatting.py
+msgid "учора"
+msgstr "昨天"
+
+#. a Qt date format: d is the day, MMMM the name of the month.
+#: src/nightexpress/views/formatting.py
+msgid "d MMMM"
+msgstr "M月d日"
+
+#. a Qt date format: d is the day, MMMM the name of the month, yyyy the year.
+#: src/nightexpress/views/formatting.py
+msgid "d MMMM yyyy"
+msgstr "yyyy年M月d日"
+
+#: src/nightexpress/views/header_bar.py
+#, python-brace-format
+msgid "{app} — Початковий екран"
+msgstr "{app} — 欢迎"
+
+#: src/nightexpress/views/header_bar.py src/nightexpress/views/menu_spec.py
+msgid "Початковий екран"
+msgstr "欢迎"
+
+#: src/nightexpress/views/dialogs/project_search_dialog.py src/nightexpress/views/main_window.py
+msgid "Знайти"
+msgstr "查找"
+
+#: src/nightexpress/views/main_window.py
+msgid "Замінити"
+msgstr "替换"
+
+#: src/nightexpress/views/main_window.py
+msgid "Перейти до рядка"
+msgstr "转到行"
+
+#: src/nightexpress/views/main_window.py src/nightexpress/views/menu_spec.py
+msgid "Закоментувати рядок"
+msgstr "注释掉该行"
+
+#: src/nightexpress/views/main_window.py
+msgid "Наступне таке саме слово"
+msgstr "单词的下一个匹配项"
+
+#: src/nightexpress/views/main_window.py
+msgid "Перемістити рядок вгору / вниз"
+msgstr "上移 / 下移该行"
+
+#: src/nightexpress/views/main_window.py
+msgid "Палітра команд"
+msgstr "命令面板"
+
+#: src/nightexpress/views/main_window.py
+msgid "Перервати команду"
+msgstr "中断命令"
+
+#: src/nightexpress/views/main_window.py
+msgid "Копіювати виділене"
+msgstr "复制所选内容"
+
+#: src/nightexpress/views/main_window.py src/nightexpress/views/menu_spec.py
+msgid "Вставити"
+msgstr "粘贴"
+
+#: src/nightexpress/views/main_window.py src/nightexpress/views/panels/log_toolbar.py
+#: src/nightexpress/views/panels/uart_panel.py
+msgid "Очистити"
+msgstr "清除"
+
+#: src/nightexpress/views/dialogs/settings_dialog.py src/nightexpress/views/main_window.py
+#: src/nightexpress/views/toolbar_view.py
+msgid "Проєкт"
+msgstr "项目"
+
+#: src/nightexpress/views/main_window.py src/nightexpress/views/welcome_view.py
+msgid "Відкрити проєкт"
+msgstr "打开项目"
+
+#: src/nightexpress/views/main_window.py
+msgid "Ще"
+msgstr "更多"
+
+#: src/nightexpress/views/main_window.py
+msgid "Показати службові файли"
+msgstr "显示隐藏文件"
+
+#: src/nightexpress/views/main_window.py
+msgid "Показати теку збірки (target)"
+msgstr "显示构建文件夹（target）"
+
+#: src/nightexpress/views/main_window.py
+msgid "Результати збірки Cargo: файли .elf, .bin та проміжні"
+msgstr "Cargo 构建产物：.elf、.bin 及中间文件"
+
+#: src/nightexpress/views/main_window.py
+msgid "Згорнути все"
+msgstr "全部折叠"
+
+#: src/nightexpress/views/main_window.py
+#, python-brace-format
+msgid "Скопійовано: {text}"
+msgstr "已复制：{text}"
+
+#: src/nightexpress/views/main_window.py
+msgid "Ціль"
+msgstr "目标"
+
+#: src/nightexpress/views/main_window.py
+msgid "Скопійовано"
+msgstr "已复制"
+
+#: src/nightexpress/views/main_window.py
+msgid "Продовжити"
+msgstr "继续"
+
+#: src/nightexpress/views/main_window.py src/nightexpress/views/menu_spec.py
+msgid "Почати налагодження"
+msgstr "开始调试"
+
+#: src/nightexpress/views/main_window.py
+#, python-brace-format
+msgid "Пакет workspace: {name}…"
+msgstr "工作区包：{name}…"
+
+#: src/nightexpress/views/main_window.py
+msgid "Виберіть пакет для збірки й прошивання:"
+msgstr "选择要构建和烧录的包："
+
+#: src/nightexpress/views/main_window.py
+#, python-brace-format
+msgid "Для плати: {board}"
+msgstr "适用于开发板：{board}"
+
+#: src/nightexpress/views/main_window.py
+msgid "Для цієї плати ще немає прикладів"
+msgstr "这块开发板暂时还没有示例"
+
+#: src/nightexpress/views/main_window.py src/nightexpress/views/panels/problems_panel.py
+msgid "Проблем немає"
+msgstr "没有问题"
+
+#: src/nightexpress/views/main_window.py src/nightexpress/views/settings_panel.py
+msgid "Редактор"
+msgstr "编辑器"
+
+#: src/nightexpress/views/main_window.py
+msgid "Виберіть пристрій"
+msgstr "选择设备"
+
+#: src/nightexpress/views/main_window.py
+msgid "Підключіть ST-Link або USB-TTL адаптер і виберіть його тут — через нього піде прошивка."
+msgstr "连接 ST-Link 或 USB-TTL 适配器并在这里选择它——固件将通过它烧录。"
+
+#: src/nightexpress/views/editor/editor_tabs.py src/nightexpress/views/main_window.py
+#: src/nightexpress/views/menu_spec.py src/nightexpress/views/toolbar_view.py
+msgid "Зібрати й прошити"
+msgstr "构建并烧录"
+
+#: src/nightexpress/views/main_window.py
+#, python-brace-format
+msgid "Одна кнопка: збірка, прошивання й запуск програми на платі ({shortcut})."
+msgstr "一个按钮：构建、烧录并在开发板上启动程序（{shortcut}）。"
+
+#: src/nightexpress/views/main_window.py
+msgid "Вивід плати — у вкладці UART"
+msgstr "开发板的输出在 UART 标签页中"
+
+#: src/nightexpress/views/main_window.py
+msgid "Те, що програма надсилає через UART (як приклад Serial Hello), з'являється тут."
+msgstr "程序通过 UART 发送的内容（如 Serial Hello 示例）会显示在这里。"
+
+#: src/nightexpress/views/dialogs/board_chooser.py src/nightexpress/views/dialogs/boot_mode_dialog.py
+#: src/nightexpress/views/dialogs/module_dialog.py src/nightexpress/views/dialogs/new_project_wizard.py
+#: src/nightexpress/views/main_window.py
+msgid "Скасувати"
+msgstr "取消"
+
+#: src/nightexpress/views/main_window.py
+msgid "Незбережені зміни"
+msgstr "未保存的更改"
+
+#: src/nightexpress/views/main_window.py
+msgid "Зберегти зміни перед закриттям?"
+msgstr "关闭前保存更改吗？"
+
+#: src/nightexpress/views/main_window.py src/nightexpress/views/menu_spec.py
+msgid "Зберегти"
+msgstr "保存"
+
+#: src/nightexpress/views/main_window.py
+msgid "Не зберігати"
+msgstr "不保存"
+
+#: src/nightexpress/views/main_window.py
+msgid "Не вдалося відкрити системний термінал."
+msgstr "无法打开系统终端。"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Файл"
+msgstr "文件"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Новий проєкт…"
+msgstr "新建项目…"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Відкрити проєкт…"
+msgstr "打开项目…"
+
+#: src/nightexpress/views/menu_spec.py src/nightexpress/views/welcome_view.py
+msgid "Недавні проєкти"
+msgstr "最近的项目"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Приклади"
+msgstr "示例"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Перейти до файлу…"
+msgstr "转到文件…"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Зберегти все"
+msgstr "全部保存"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Закрити вкладку"
+msgstr "关闭标签页"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Закрити проєкт"
+msgstr "关闭项目"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Налаштування…"
+msgstr "设置…"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Вихід"
+msgstr "退出"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Правка"
+msgstr "编辑"
+
+#: src/nightexpress/views/menu_spec.py
+msgctxt "undo"
+msgid "Скасувати"
+msgstr "撤销"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Повторити"
+msgstr "重做"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Вирізати"
+msgstr "剪切"
+
+#: src/nightexpress/views/editor/markdown_preview.py src/nightexpress/views/menu_spec.py
+msgid "Копіювати"
+msgstr "复制"
+
+#: src/nightexpress/views/editor/markdown_preview.py src/nightexpress/views/menu_spec.py
+msgid "Виділити все"
+msgstr "全选"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Знайти…"
+msgstr "查找…"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Замінити…"
+msgstr "替换…"
+
+#: src/nightexpress/views/menu_spec.py src/nightexpress/views/status_bar_view.py
+msgid "Перейти до рядка…"
+msgstr "转到行…"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Палітра команд…"
+msgstr "命令面板…"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Знайти в проєкті…"
+msgstr "在项目中查找…"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Замінити в проєкті…"
+msgstr "在项目中替换…"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Форматувати документ"
+msgstr "格式化文档"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Перегляд"
+msgstr "视图"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Перейти до дерева файлів"
+msgstr "转到文件树"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Панель «Проєкт»"
+msgstr "“项目”面板"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Панель «Ціль»"
+msgstr "“目标”面板"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Нижня панель"
+msgstr "底部面板"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Наступна вкладка"
+msgstr "下一个标签页"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Попередня вкладка"
+msgstr "上一个标签页"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Наступна проблема"
+msgstr "下一个问题"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Попередня проблема"
+msgstr "上一个问题"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Збільшити шрифт"
+msgstr "增大字体"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Зменшити шрифт"
+msgstr "减小字体"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Звичайний розмір шрифту"
+msgstr "默认字体大小"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Пакет workspace…"
+msgstr "工作区包…"
+
+#: src/nightexpress/views/editor/editor_tabs.py src/nightexpress/views/menu_spec.py
+#: src/nightexpress/views/toolbar_view.py
+msgid "Зібрати"
+msgstr "构建"
+
+#: src/nightexpress/views/dialogs/project_search_dialog.py src/nightexpress/views/menu_spec.py
+#: src/nightexpress/views/toolbar_view.py
+msgid "Зупинити"
+msgstr "停止"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Очистити збірку"
+msgstr "清理构建"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Змінити плату…"
+msgstr "更换开发板…"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Додати модуль…"
+msgstr "添加模块…"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Відкрити теку проєкту"
+msgstr "打开项目文件夹"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Відкрити в системному терміналі"
+msgstr "在系统终端中打开"
+
+#: src/nightexpress/views/menu_spec.py src/nightexpress/views/panels/uart_panel.py
+msgid "Пауза"
+msgstr "暂停"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Крок через рядок"
+msgstr "单步跳过"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Крок у функцію"
+msgstr "单步进入"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Крок назовні"
+msgstr "单步跳出"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Перезапустити"
+msgstr "重新启动"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Зупинити налагодження"
+msgstr "停止调试"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Поставити або зняти точку зупинки"
+msgstr "设置或取消断点"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Прибрати всі точки зупинки"
+msgstr "移除所有断点"
+
+#: src/nightexpress/views/editor/editor_tabs.py src/nightexpress/views/menu_spec.py
+msgid "Монітор UART"
+msgstr "UART 监视器"
+
+#: src/nightexpress/views/dialogs/help_dialog.py src/nightexpress/views/menu_spec.py
+msgid "Довідка"
+msgstr "帮助"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Статті довідки…"
+msgstr "帮助文章…"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Як підключити USB-TTL"
+msgstr "如何连接 USB-TTL 适配器"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Як прошити через USB (DFU)"
+msgstr "如何通过 USB（DFU）烧录"
+
+#: src/nightexpress/views/dialogs/shortcuts_dialog.py src/nightexpress/views/menu_spec.py
+msgid "Гарячі клавіші"
+msgstr "键盘快捷键"
+
+#: src/nightexpress/views/menu_spec.py
+msgid "Перевірити інструменти Rust…"
+msgstr "检查 Rust 工具…"
+
+#: src/nightexpress/views/dialogs/about_dialog.py src/nightexpress/views/menu_spec.py
+msgid "Про програму"
+msgstr "关于"
+
+#: src/nightexpress/views/panels/debug_panel.py
+msgid ""
+"Поставте точку зупинки кліком біля номера рядка й натисніть F5 — програма зупиниться на ній, а "
+"тут з'являться стек викликів і змінні."
+msgstr "在行号旁单击设置断点，然后按 F5：程序会停在那里，调用栈和变量会显示在这里。"
+
+#: src/nightexpress/views/panels/debug_panel.py
+msgid "Програма виконується. Пауза — F6."
+msgstr "程序正在运行。暂停：F6。"
+
+#: src/nightexpress/views/panels/debug_panel.py
+msgid "Назва"
+msgstr "名称"
+
+#: src/nightexpress/views/panels/debug_panel.py
+msgid "Значення"
+msgstr "值"
+
+#: src/nightexpress/views/panels/debug_panel.py
+msgid "Тип"
+msgstr "类型"
+
+#: src/nightexpress/views/panels/log_toolbar.py
+msgid "Пошук у журналі"
+msgstr "搜索日志"
+
+#: src/nightexpress/views/panels/log_toolbar.py
+msgid "Попередній збіг (Shift+Enter)"
+msgstr "上一个匹配（Shift+Enter）"
+
+#: src/nightexpress/views/panels/log_toolbar.py
+msgid "Наступний збіг (Enter)"
+msgstr "下一个匹配（Enter）"
+
+#: src/nightexpress/views/panels/log_toolbar.py
+msgid "Переносити довгі рядки"
+msgstr "自动换行"
+
+#: src/nightexpress/views/panels/log_toolbar.py
+msgid "Скопіювати все"
+msgstr "全部复制"
+
+#: src/nightexpress/views/panels/log_toolbar.py
+msgctxt "search"
+msgid "немає"
+msgstr "无"
+
+#: src/nightexpress/views/panels/output_panel.py
+msgid "Відкрити в редакторі"
+msgstr "在编辑器中打开"
+
+#: src/nightexpress/views/panels/problems_panel.py
+msgid "Помилки й попередження компілятора з'являться тут після збірки."
+msgstr "构建后，编译器的错误和警告会显示在这里。"
+
+#: src/nightexpress/views/panels/rtt_panel.py
+msgid "Не підключено. Прошийте через ST-Link проєкт із defmt (приклад «RTT Hello») — вивід з'явиться тут."
+msgstr "未连接。通过 ST-Link 烧录一个使用 defmt 的项目（“RTT Hello”示例），它的输出就会显示在这里。"
+
+#: src/nightexpress/views/panels/rtt_panel.py src/nightexpress/views/panels/uart_panel.py
+msgid "Відключити"
+msgstr "断开"
+
+#: src/nightexpress/views/panels/rtt_panel.py src/nightexpress/views/panels/uart_panel.py
+msgid "Підключити"
+msgstr "连接"
+
+#: src/nightexpress/views/panels/target_panel.py
+msgid "З'явиться після збірки"
+msgstr "构建后显示"
+
+#: src/nightexpress/views/panels/target_panel.py
+msgid "USB-TTL (UART-бутлоадер)"
+msgstr "USB-TTL（UART 引导加载程序）"
+
+#: src/nightexpress/views/panels/target_panel.py
+msgid "USB плати (DFU)"
+msgstr "开发板 USB（DFU）"
+
+#: src/nightexpress/views/panels/target_panel.py
+#, python-brace-format
+msgid "{used} / {total} байт ({percent})"
+msgstr "{used} / {total} 字节（{percent}）"
+
+#: src/nightexpress/views/panels/target_panel.py
+msgid "Ядро:"
+msgstr "内核："
+
+#: src/nightexpress/views/panels/target_panel.py
+msgid "Flash:"
+msgstr "闪存："
+
+#: src/nightexpress/views/panels/target_panel.py
+msgid "RAM:"
+msgstr "RAM："
+
+#: src/nightexpress/views/panels/target_panel.py
+msgid "Пробник:"
+msgstr "探针："
+
+#: src/nightexpress/views/panels/target_panel.py
+msgid "Ціль (target):"
+msgstr "目标："
+
+#: src/nightexpress/views/panels/target_panel.py
+msgid "Докладніше  ›"
+msgstr "详情  ›"
+
+#: src/nightexpress/views/panels/target_panel.py
+msgid "Світлодіод:"
+msgstr "LED："
+
+#: src/nightexpress/views/panels/target_panel.py
+msgid "Кнопка:"
+msgstr "按键："
+
+#: src/nightexpress/views/panels/target_panel.py
+msgid "UART:"
+msgstr "UART："
+
+#: src/nightexpress/views/panels/target_panel.py
+msgid "Остання прошивка"
+msgstr "上次烧录"
+
+#: src/nightexpress/views/panels/target_panel.py
+msgid "Пам'ять"
+msgstr "内存"
+
+#: src/nightexpress/views/panels/target_panel.py
+msgid "не вибрано"
+msgstr "未选择"
+
+#: src/nightexpress/views/panels/target_panel.py
+msgid "немає"
+msgstr "无"
+
+#: src/nightexpress/views/panels/target_panel.py
+#, python-brace-format
+msgid "{pin} · світить при низькому рівні"
+msgstr "{pin} · 低电平点亮"
+
+#: src/nightexpress/views/panels/target_panel.py
+#, python-brace-format
+msgid "{pin} · світить при високому рівні"
+msgstr "{pin} · 高电平点亮"
+
+#: src/nightexpress/views/panels/target_panel.py
+#, python-brace-format
+msgid "{pin} · на платі"
+msgstr "{pin} · 板载"
+
+#: src/nightexpress/views/panels/target_panel.py
+#, python-brace-format
+msgid "Клацніть, щоб скопіювати «{pin}»"
+msgstr "单击复制“{pin}”"
+
+#: src/nightexpress/views/panels/target_panel.py
+msgid "Пристрій не вибрано — показано типовий спосіб для цієї плати."
+msgstr "未选择设备——显示的是这块开发板常用的烧录方式。"
+
+#: src/nightexpress/views/panels/target_panel.py
+msgid "Перемичка BOOT0 = 0."
+msgstr "跳线 BOOT0 = 0。"
+
+#: src/nightexpress/views/panels/target_panel.py
+msgid "Перед прошиванням: BOOT0 = 1 і Reset. Після — поверніть BOOT0 = 0."
+msgstr "烧录前：BOOT0 = 1 并按 Reset。烧录后将 BOOT0 重新设为 0。"
+
+#: src/nightexpress/views/panels/target_panel.py
+msgid "Перед прошиванням: затисніть BOOT0, натисніть Reset, відпустіть BOOT0."
+msgstr "烧录前：按住 BOOT0，按下 Reset，再松开 BOOT0。"
+
+#: src/nightexpress/views/panels/terminal_panel.py
+#, python-brace-format
+msgid "Термінал не встановлено: виконайте {command}."
+msgstr "未安装终端：请运行 {command}。"
+
+#: src/nightexpress/views/panels/uart_panel.py
+msgid "Виберіть адаптер"
+msgstr "选择适配器"
+
+#: src/nightexpress/views/panels/uart_panel.py
+msgid "Адаптерів не знайдено"
+msgstr "未找到适配器"
+
+#: src/nightexpress/views/panels/uart_panel.py
+msgid "Без закінчення"
+msgstr "无行尾"
+
+#: src/nightexpress/views/panels/uart_panel.py
+msgid "UART-адаптер"
+msgstr "UART 适配器"
+
+#: src/nightexpress/views/panels/uart_panel.py
+msgid "Текст"
+msgstr "文本"
+
+#: src/nightexpress/views/panels/uart_panel.py
+msgid "Час"
+msgstr "时间"
+
+#: src/nightexpress/views/panels/uart_panel.py
+msgid "Автопрокрутка"
+msgstr "自动滚动"
+
+#: src/nightexpress/views/panels/uart_panel.py
+msgid "Пауза: не показувати нові дані, доки не зняти"
+msgstr "暂停：在恢复之前不显示新数据"
+
+#: src/nightexpress/views/panels/uart_panel.py
+msgid "Зберегти вивід у файл…"
+msgstr "将输出保存到文件…"
+
+#: src/nightexpress/views/panels/uart_panel.py
+msgid "Надіслати на плату…  (↑ ↓ — попередні рядки)"
+msgstr "发送到开发板…  （↑ ↓ — 之前的行）"
+
+#: src/nightexpress/views/panels/uart_panel.py
+msgid "Надіслати"
+msgstr "发送"
+
+#: src/nightexpress/views/panels/uart_panel.py
+#, python-brace-format
+msgid "{baud} бод"
+msgstr "{baud} 波特"
+
+#: src/nightexpress/views/panels/uart_panel.py
+msgid "Продовжити показ"
+msgstr "恢复"
+
+#: src/nightexpress/views/settings_panel.py
+msgid "Форматувати файли .rs під час збереження (rustfmt)"
+msgstr "保存时格式化 .rs 文件（rustfmt）"
+
+#: src/nightexpress/views/settings_panel.py
+msgid "Показувати напрямні парних дужок"
+msgstr "显示括号配对辅助线"
+
+#: src/nightexpress/views/settings_panel.py
+msgid "Показувати мінікарту коду праворуч"
+msgstr "在右侧显示代码缩略图"
+
+#: src/nightexpress/views/settings_panel.py
+msgid "Зберігати змінені файли перед збіркою"
+msgstr "构建前保存已更改的文件"
+
+#: src/nightexpress/views/settings_panel.py
+msgid "Відкривати останній проєкт під час запуску"
+msgstr "启动时打开上一个项目"
+
+#: src/nightexpress/views/settings_panel.py
+msgid "Журнали збірки й прошивання"
+msgstr "构建和烧录日志"
+
+#: src/nightexpress/views/settings_panel.py
+msgid "Шрифт редактора:"
+msgstr "编辑器字体："
+
+#: src/nightexpress/views/settings_panel.py
+msgid "Шрифт термінала:"
+msgstr "终端字体："
+
+#: src/nightexpress/views/settings_panel.py
+msgid "Шрифт UART:"
+msgstr "UART 字体："
+
+#: src/nightexpress/views/settings_panel.py
+msgid "Шрифт журналів збірки:"
+msgstr "构建日志字体："
+
+#: src/nightexpress/views/settings_panel.py
+msgid "Один розмір для редактора, термінала, UART і журналів"
+msgstr "编辑器、终端、UART 和日志使用同一字号"
+
+#: src/nightexpress/views/settings_panel.py
+msgid "Змінити…"
+msgstr "更改…"
+
+#: src/nightexpress/views/settings_panel.py
+msgid "Вигляд"
+msgstr "外观"
+
+#: src/nightexpress/views/settings_panel.py
+msgid "Тема:"
+msgstr "主题："
+
+#: src/nightexpress/views/settings_panel.py
+msgid "Мова:"
+msgstr "语言："
+
+#: src/nightexpress/views/settings_panel.py
+msgid "Робота з проєктом"
+msgstr "项目工作"
+
+#: src/nightexpress/views/dialogs/toolchain_dialog.py src/nightexpress/views/settings_panel.py
+msgid "Інструменти"
+msgstr "工具"
+
+#: src/nightexpress/views/dialogs/toolchain_dialog.py src/nightexpress/views/settings_panel.py
+msgid "Перевірити знову"
+msgstr "重新检查"
+
+#: src/nightexpress/views/dialogs/settings_dialog.py src/nightexpress/views/settings_panel.py
+#: src/nightexpress/views/welcome_view.py
+msgid "Налаштування"
+msgstr "设置"
+
+#: src/nightexpress/views/settings_panel.py
+msgid "Розмір шрифту:"
+msgstr "字体大小："
+
+#: src/nightexpress/views/dialogs/toolchain_dialog.py src/nightexpress/views/settings_panel.py
+msgid "не працює"
+msgstr "无法工作"
+
+#: src/nightexpress/views/dialogs/toolchain_dialog.py src/nightexpress/views/settings_panel.py
+#: src/nightexpress/views/welcome_view.py
+msgid "не знайдено"
+msgstr "未找到"
+
+#: src/nightexpress/views/status_bar_view.py
+msgid "Показати стан інструментів Rust"
+msgstr "显示 Rust 工具的状态"
+
+#: src/nightexpress/views/status_bar_view.py
+msgid "Вибрати пристрій для прошивання"
+msgstr "选择用于烧录的设备"
+
+#: src/nightexpress/views/status_bar_view.py
+msgid "0 помилок"
+msgstr "0 个错误"
+
+#: src/nightexpress/views/status_bar_view.py
+msgid "Показати вкладку «Проблеми»"
+msgstr "显示“问题”标签页"
+
+#: src/nightexpress/views/status_bar_view.py
+msgid "Показати подробиці"
+msgstr "显示详情"
+
+#: src/nightexpress/views/status_bar_view.py
+#, python-brace-format
+msgid "Ряд {line}, Стовп {column}"
+msgstr "行 {line}，列 {column}"
+
+#: src/nightexpress/views/status_bar_view.py
+msgid "не підключено"
+msgstr "未连接"
+
+#: src/nightexpress/views/status_bar_view.py
+#, python-brace-format
+msgid "{count} помилка"
+msgid_plural "{count} помилок"
+msgstr[0] "{count} 个错误"
+
+#: src/nightexpress/views/status_bar_view.py
+#, python-brace-format
+msgid "{count} попередження"
+msgid_plural "{count} попереджень"
+msgstr[0] "{count} 个警告"
+
+#: src/nightexpress/views/tips.py
+msgid "Пропустити"
+msgstr "跳过"
+
+#: src/nightexpress/views/dialogs/new_project_wizard.py src/nightexpress/views/tips.py
+msgid "Далі"
+msgstr "下一步"
+
+#: src/nightexpress/views/panels/log_toolbar.py src/nightexpress/views/tips.py
+#, python-brace-format
+msgid "{current} з {total}"
+msgstr "{current} / {total}"
+
+#: src/nightexpress/views/tips.py
+msgid "Зрозуміло"
+msgstr "知道了"
+
+#: src/nightexpress/views/dialogs/about_dialog.py src/nightexpress/views/dialogs/help_dialog.py
+#: src/nightexpress/views/dialogs/project_search_dialog.py
+#: src/nightexpress/views/dialogs/shortcuts_dialog.py
+#: src/nightexpress/views/dialogs/toolchain_dialog.py src/nightexpress/views/editor/editor_tabs.py
+#: src/nightexpress/views/toast.py
+msgid "Закрити"
+msgstr "关闭"
+
+#. {key} is the keyboard shortcut as the system writes it: ⌘B on macOS, Ctrl+B on Windows.
+#: src/nightexpress/views/toolbar_view.py
+#, python-brace-format
+msgid "Зібрати проєкт ({key})"
+msgstr "构建项目（{key}）"
+
+#. {key} is the keyboard shortcut as the system writes it: ⌘U on macOS, Ctrl+U on Windows.
+#: src/nightexpress/views/toolbar_view.py
+#, python-brace-format
+msgid "Зібрати й прошити плату ({key})"
+msgstr "构建并烧录开发板（{key}）"
+
+#. {key} is the keyboard shortcut as the system writes it: ⌘. on macOS, Ctrl+. on Windows.
+#: src/nightexpress/views/toolbar_view.py
+#, python-brace-format
+msgid "Зупинити поточну операцію ({key})"
+msgstr "停止当前操作（{key}）"
+
+#: src/nightexpress/views/toolbar_view.py
+msgid "Програматори"
+msgstr "编程器"
+
+#: src/nightexpress/views/toolbar_view.py
+msgid "USB-TTL адаптери"
+msgstr "USB-TTL 适配器"
+
+#: src/nightexpress/views/toolbar_view.py
+msgid "Плати в режимі DFU (USB)"
+msgstr "处于 DFU 模式的开发板（USB）"
+
+#: src/nightexpress/views/toolbar_view.py
+msgid "Плата (чип)"
+msgstr "开发板（芯片）"
+
+#: src/nightexpress/views/toolbar_view.py
+msgid "Ціль компіляції: визначається чипом"
+msgstr "编译目标：由芯片决定"
+
+#: src/nightexpress/views/dialogs/settings_dialog.py src/nightexpress/views/toolbar_view.py
+msgid "Профіль збірки"
+msgstr "构建配置"
+
+#: src/nightexpress/views/toolbar_view.py
+msgid "Вибрати програматор або адаптер для прошивання"
+msgstr "选择用于烧录的编程器或适配器"
+
+#: src/nightexpress/views/toolbar_view.py
+msgid "Пауза (F6)"
+msgstr "暂停（F6）"
+
+#: src/nightexpress/views/toolbar_view.py
+msgid "Продовжити (F5)"
+msgstr "继续（F5）"
+
+#: src/nightexpress/views/toolbar_view.py
+msgid "Крок через рядок (F10)"
+msgstr "单步跳过（F10）"
+
+#: src/nightexpress/views/toolbar_view.py
+msgid "Крок у функцію (F11)"
+msgstr "单步进入（F11）"
+
+#. {key} is the keyboard shortcut as the system writes it: ⇧F11 on macOS.
+#: src/nightexpress/views/toolbar_view.py
+#, python-brace-format
+msgid "Крок назовні ({key})"
+msgstr "单步跳出（{key}）"
+
+#: src/nightexpress/views/toolbar_view.py
+msgid "Перезапустити налагодження"
+msgstr "重新启动调试"
+
+#. {key} is the keyboard shortcut as the system writes it: ⇧F5 on macOS.
+#: src/nightexpress/views/toolbar_view.py
+#, python-brace-format
+msgid "Зупинити налагодження ({key})"
+msgstr "停止调试（{key}）"
+
+#: src/nightexpress/views/toolbar_view.py
+msgid "Налагодити (F5): зібрати, прошити через ST-Link і зупинитися на точках зупинки"
+msgstr "调试（F5）：构建，通过 ST-Link 烧录，并在断点处停下"
+
+#: src/nightexpress/views/toolbar_view.py
+msgid "Налагодити"
+msgstr "调试"
+
+#: src/nightexpress/views/toolbar_view.py src/nightexpress/views/welcome_view.py
+msgid "Відкрити…"
+msgstr "打开…"
+
+#: src/nightexpress/views/toolbar_view.py
+#, python-brace-format
+msgid "{device} підключено"
+msgstr "{device} 已连接"
+
+#: src/nightexpress/views/toolbar_view.py
+msgid "Пристроїв не знайдено"
+msgstr "未找到设备"
+
+#: src/nightexpress/views/toolbar_view.py
+msgid "Назвати пристрій…"
+msgstr "为设备命名…"
+
+#: src/nightexpress/views/toolbar_view.py
+msgid "Від'єднати"
+msgstr "断开"
+
+#: src/nightexpress/views/welcome_view.py
+msgid "необов'язково"
+msgstr "可选"
+
+#: src/nightexpress/views/welcome_view.py
+#, python-brace-format
+msgid "Теки {path} більше немає. Клацніть правою кнопкою, щоб прибрати проєкт зі списку."
+msgstr "文件夹 {path} 已不存在。右键单击可将项目从列表中移除。"
+
+#: src/nightexpress/views/welcome_view.py
+msgid "Відкрити"
+msgstr "打开"
+
+#: src/nightexpress/views/welcome_view.py
+msgid "Прибрати зі списку"
+msgstr "从列表中移除"
+
+#: src/nightexpress/views/welcome_view.py
+#, python-brace-format
+msgid "Створити проєкт із прикладу «{title}»"
+msgstr "从示例“{title}”创建项目"
+
+#: src/nightexpress/views/welcome_view.py
+msgid "Перевіряю середовище…"
+msgstr "正在检查环境…"
+
+#: src/nightexpress/views/welcome_view.py
+msgid "Перевірити налаштування  ›"
+msgstr "检查环境配置  ›"
+
+#: src/nightexpress/views/welcome_view.py
+msgid "Поки не потрібен: підказки в редакторі з'являться після MVP."
+msgstr "暂时不需要：编辑器中的提示将在 MVP 之后提供。"
+
+#: src/nightexpress/views/welcome_view.py
+msgid "не перевірено"
+msgstr "未检查"
+
+#: src/nightexpress/views/dialogs/toolchain_dialog.py src/nightexpress/views/welcome_view.py
+msgid "Потрібне налаштування"
+msgstr "需要配置"
+
+#: src/nightexpress/views/dialogs/toolchain_dialog.py src/nightexpress/views/welcome_view.py
+msgid "Середовище готове"
+msgstr "环境已就绪"
+
+#: src/nightexpress/views/welcome_view.py
+msgid "Вітаємо у NightExpress"
+msgstr "欢迎使用 NightExpress"
+
+#: src/nightexpress/views/welcome_view.py
+msgid "Rust для STM32 — почніть із нового проєкту або продовжте роботу"
+msgstr "用 Rust 开发 STM32——新建项目，或继续之前的工作"
+
+#: src/nightexpress/views/dialogs/new_project_wizard.py src/nightexpress/views/welcome_view.py
+msgid "Новий проєкт"
+msgstr "新建项目"
+
+#: src/nightexpress/views/welcome_view.py
+msgid "Створити Cargo-проєкт для STM32"
+msgstr "为 STM32 创建 Cargo 项目"
+
+#: src/nightexpress/views/welcome_view.py
+msgid "Відкрити наявну теку Cargo"
+msgstr "打开已有的 Cargo 文件夹"
+
+#: src/nightexpress/views/welcome_view.py
+msgid "Поки порожньо. Створіть перший проєкт кнопкою «Новий проєкт» вище або почніть із прикладу нижче."
+msgstr "这里还什么都没有。用上方的“新建项目”按钮创建你的第一个项目，或者从下面的示例开始。"
+
+#: src/nightexpress/views/welcome_view.py
+msgid "Почати з прикладу"
+msgstr "从示例开始"
+
+#: src/nightexpress/views/welcome_view.py
+msgid "Проєкти"
+msgstr "项目"
+
+#: src/nightexpress/views/welcome_view.py
+msgid "Проєктів поки немає — створіть перший."
+msgstr "还没有项目——创建第一个吧。"
+
+#: src/nightexpress/views/welcome_view.py
+msgid "Початок"
+msgstr "主页"
+

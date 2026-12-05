@@ -9,8 +9,9 @@ from __future__ import annotations
 
 import json
 import logging
+from bisect import bisect_left
 from collections import defaultdict
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
 from enum import Enum
 from importlib import resources
 from pathlib import Path
@@ -47,6 +48,8 @@ COMMANDS = (
     "upload",
     "serial_monitor",
     "quick_open",
+    "project_search",
+    "project_replace",
     "close_tab",
     "next_tab",
     "previous_tab",
@@ -57,6 +60,14 @@ COMMANDS = (
     "zoom_reset",
     "next_problem",
     "previous_problem",
+    "debug_start",
+    "debug_stop",
+    "debug_restart",
+    "debug_pause",
+    "toggle_breakpoint",  # sent by editor.js as breakpointToggled, with the cursor line
+    "step_over",
+    "step_in",
+    "step_out",
 )
 
 
@@ -136,6 +147,8 @@ def monaco_theme(theme: Theme) -> dict[str, Any]:
             "pickerGroup.foreground": theme.color("text_muted"),
             **theme.editor_colors,
         },
+        # Not a Monaco theme key: editor.js turns it into the colours of the debugger marks.
+        "debug": palette.debug_colors(theme),
     }
 
 
@@ -144,8 +157,12 @@ class _Bridge(QObject):
 
     ready = Signal()
     content_changed = Signal(str, str, int)
+    content_patched = Signal(str, list, int, int)
+    document_reset = Signal(str, str, int, int)
     cursor_changed = Signal(int, int)
     command = Signal(str)
+    breakpoint_toggled = Signal(str, int)
+    breakpoints_moved = Signal(str, list)
 
     def __init__(self, parent: QObject | None = None) -> None:
         super().__init__(parent)
@@ -163,6 +180,14 @@ class _Bridge(QObject):
     def contentChanged(self, path: str, text: str, version: int) -> None:  # noqa: N802 - JS-facing name
         self.content_changed.emit(path, text, version)
 
+    @Slot(str, "QVariantList", int, int)
+    def contentPatched(self, path: str, changes: list, version: int, revision: int) -> None:  # noqa: N802
+        self.content_patched.emit(path, changes, version, revision)
+
+    @Slot(str, str, int, int)
+    def documentReset(self, path: str, text: str, version: int, revision: int) -> None:  # noqa: N802
+        self.document_reset.emit(path, text, version, revision)
+
     @Slot(int, int)
     def cursorChanged(self, line: int, column: int) -> None:  # noqa: N802 - JS-facing name
         self.cursor_changed.emit(line, column)
@@ -170,6 +195,14 @@ class _Bridge(QObject):
     @Slot(str)
     def commandRequested(self, name: str) -> None:  # noqa: N802 - JS-facing name
         self.command.emit(name)
+
+    @Slot(str, int)
+    def breakpointToggled(self, path: str, line: int) -> None:  # noqa: N802 - JS-facing name
+        self.breakpoint_toggled.emit(path, line)
+
+    @Slot(str, "QVariantList")
+    def breakpointsMoved(self, path: str, lines: list) -> None:  # noqa: N802 - JS-facing name
+        self.breakpoints_moved.emit(path, [int(line) for line in lines])
 
 
 class _Page(QWebEnginePage):
@@ -194,6 +227,11 @@ class MonacoEditor(QWidget):
     content_changed = Signal(object, str)  # (Path, text) after every user edit
     cursor_moved = Signal(int, int)  # 1-based line, column
     command_requested = Signal(str)  # one of COMMANDS, from shortcuts pressed inside the editor
+    # (Path, 1-based line): a click in the glyph margin or on a line number. Nothing changes
+    # by itself: the owner decides and shows the result with set_breakpoints.
+    breakpoint_toggled = Signal(object, int)
+    # (Path, lines): an edit moved the breakpoints of a document along with their code.
+    breakpoints_moved = Signal(object, object)
 
     def __init__(self, parent: QWidget | None = None, directory: Path | None = None) -> None:
         super().__init__(parent)
@@ -201,6 +239,10 @@ class MonacoEditor(QWidget):
         self._ready = False
         self._pending: list[str] = []
         self._texts: dict[Path, str] = {}
+        self._surrogates: dict[Path, list[int]] = {}  # UTF-16 offsets of non-BMP characters
+        self._revisions: dict[Path, int] = {}
+        self._versions: dict[Path, int] = {}
+        self._revision_serial = 0
         self._active: Path | None = None
         self._markers: dict[Path, list[dict[str, Any]]] = {}
 
@@ -220,8 +262,14 @@ class MonacoEditor(QWidget):
         self._bridge.theme = json.dumps(monaco_theme(palette.current()))
         self._bridge.ready.connect(self._on_ready)
         self._bridge.content_changed.connect(self._on_content_changed)
+        self._bridge.content_patched.connect(self._on_content_patched)
+        self._bridge.document_reset.connect(self._on_document_reset)
         self._bridge.cursor_changed.connect(self.cursor_moved)
         self._bridge.command.connect(self._on_command)
+        self._bridge.breakpoint_toggled.connect(self._on_breakpoint_toggled)
+        self._bridge.breakpoints_moved.connect(
+            lambda path, lines: self.breakpoints_moved.emit(Path(path), tuple(lines))
+        )
         self._channel = QWebChannel(self._page)
         self._channel.registerObject("bridge", self._bridge)
         self._page.setWebChannel(self._channel)
@@ -269,9 +317,10 @@ class MonacoEditor(QWidget):
     def open_document(self, path: Path, text: str) -> None:
         new = path not in self._texts
         if new:
-            self._texts[path] = text
+            self._set_text(path, text)
+            self._next_revision(path)
         self._active = path
-        self._call("openDocument", str(path), text, language_for(path))
+        self._call("openDocument", str(path), text, language_for(path), self._revisions[path])
         if new and self._markers.get(path):
             self._call("setMarkers", str(path), self._markers[path])
 
@@ -284,15 +333,63 @@ class MonacoEditor(QWidget):
     def replace_text(self, path: Path, text: str) -> None:
         if path not in self._texts:
             raise KeyError(f"{path} is not open")
-        self._texts[path] = text
-        self._call("replaceText", str(path), text)
+        self._set_text(path, text)
+        self._next_revision(path)
+        self._call("replaceText", str(path), text, self._revisions[path])
 
     def close_document(self, path: Path) -> None:
         if self._texts.pop(path, None) is None:
             return
+        self._surrogates.pop(path, None)
+        self._revisions.pop(path, None)
+        self._versions.pop(path, None)
         if self._active == path:
             self._active = None
         self._call("closeDocument", str(path))
+
+    def replace_text_if_unchanged(
+        self, path: Path, expected: str, text: str, done: Callable[[bool], None]
+    ) -> None:
+        """Check the live JS buffer too: its last keystroke may still be crossing the bridge."""
+        if not self._ready or self._texts.get(path) != expected:
+            done(False)
+            return
+        self._set_text(path, text)
+        self._next_revision(path)
+        revision = self._revisions[path]
+        args = ", ".join(json.dumps(a) for a in (str(path), text, revision, expected))
+        # JSON: PySide hands JS arrays to Python as an empty string.
+        script = (
+            f"JSON.stringify([window.stmr.replaceText({args}), "
+            f"window.stmr.documentState({json.dumps(str(path))})]);"
+        )
+
+        def finished(reply: object) -> None:
+            try:
+                result = json.loads(reply) if isinstance(reply, str) else None
+            except ValueError:
+                result = None
+            applied, state = result if isinstance(result, list) and len(result) == 2 else (0, 0)
+            if self._revisions.get(path) != revision:
+                done(False)
+                return
+            # Take the live buffer from this reply at once: the bridge's documentReset may still
+            # be on its way, and until then the optimistic text above is not what Monaco holds.
+            if (
+                isinstance(state, list)
+                and len(state) == 3
+                and isinstance(state[0], str)
+                and state[2] == revision
+            ):
+                version = int(state[1])
+                if version >= self._versions.get(path, 0):
+                    self._versions[path] = version
+                    self._on_content_changed(str(path), state[0], version)
+            elif not applied:
+                self._set_text(path, expected)
+            done(bool(applied))
+
+        self._page.runJavaScript(script, finished)
 
     # --- decorations / navigation ----------------------------------------------------------
 
@@ -313,6 +410,19 @@ class MonacoEditor(QWidget):
         self._markers = dict(by_file)
         for path in self._texts:
             self._call("setMarkers", str(path), by_file.get(path, []))
+
+    def set_breakpoints(self, path: Path, lines: Iterable[int], verified: Iterable[int]) -> None:
+        """Draw the breakpoints of ``path`` (replacing its previous ones); lines missing from
+        ``verified`` are drawn as not confirmed by the debugger. Works for documents that are
+        not open yet: they show the breakpoints once opened."""
+        self._call("setBreakpoints", str(path), sorted(set(lines)), sorted(set(verified)))
+
+    def set_execution_line(self, path: Path | None, line: int | None) -> None:
+        """Mark the line where the debugger stopped; ``None`` clears the mark everywhere."""
+        if path is None or line is None:
+            self._call("setExecutionLine", None, None)
+        else:
+            self._call("setExecutionLine", str(path), line)
 
     def reveal(self, path: Path, line: int, column: int = 1) -> None:
         if path not in self._texts:
@@ -370,8 +480,67 @@ class MonacoEditor(QWidget):
     def _on_content_changed(self, path: str, text: str, _version: int) -> None:
         key = Path(path)
         if key in self._texts and self._texts[key] != text:
+            self._set_text(key, text)
+            self.content_changed.emit(key, text)
+
+    @staticmethod
+    def _surrogate_offsets(text: str) -> list[int]:
+        if text.isascii():
+            return []
+        positions = []
+        for index, char in enumerate(text):
+            if ord(char) > 0xFFFF:
+                positions.append(index + len(positions))
+        return positions
+
+    def _set_text(self, path: Path, text: str) -> None:
+        self._texts[path] = text
+        self._surrogates[path] = self._surrogate_offsets(text)
+
+    def _next_revision(self, path: Path) -> None:
+        # An already-queued edit from the previous buffer must not overwrite a replacement,
+        # or a document that has since been closed and reopened under the same path.
+        self._revision_serial += 1
+        self._revisions[path] = self._revision_serial
+        self._versions[path] = 0
+
+    def _on_document_reset(self, path: str, text: str, version: int, revision: int) -> None:
+        key = Path(path)
+        if self._revisions.get(key) != revision or version < self._versions.get(key, 0):
+            return
+        self._versions[key] = version
+        self._on_content_changed(path, text, version)
+
+    def _on_content_patched(self, path: str, changes: list, version: int, revision: int) -> None:
+        key = Path(path)
+        if self._revisions.get(key) != revision or version <= self._versions.get(key, 0):
+            return
+        text = self._texts[key]
+        positions = self._surrogates[key]
+        # Monaco's offsets refer to the document before the event, including multi-cursor
+        # edits. Applying from right to left preserves those offsets.
+        for change in sorted(changes, key=lambda c: c["offset"], reverse=True):
+            offset, length, inserted = change["offset"], change["length"], change["text"]
+            start = offset - bisect_left(positions, offset)
+            end = offset + length - bisect_left(positions, offset + length)
+            extra = self._surrogate_offsets(inserted)
+            shift = len(inserted) + len(extra) - length
+            positions = (
+                [p for p in positions if p < offset]
+                + [offset + p for p in extra]
+                + [p + shift for p in positions if p >= offset + length]
+            )
+            text = text[:start] + inserted + text[end:]
+        self._versions[key] = version
+        self._surrogates[key] = positions
+        if self._texts[key] != text:
             self._texts[key] = text
             self.content_changed.emit(key, text)
+
+    def _on_breakpoint_toggled(self, path: str, line: int) -> None:
+        key = Path(path)
+        if key in self._texts and line >= 1:
+            self.breakpoint_toggled.emit(key, line)
 
     def _on_command(self, name: str) -> None:
         if name in COMMANDS:

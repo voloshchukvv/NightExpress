@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import json
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
@@ -51,6 +51,7 @@ class DiagnosticEvent:
 class ArtifactEvent:
     executable: Path
     package_name: str
+    manifest_path: Path | None = field(default=None, compare=False)
 
 
 @dataclass(frozen=True)
@@ -134,4 +135,9 @@ class CargoMessageParser:
         target = data.get("target") or {}
         if not executable or "bin" not in (target.get("kind") or []):
             return None
-        return ArtifactEvent(Path(executable), str(target.get("name", "")))
+        manifest_path = data.get("manifest_path")
+        return ArtifactEvent(
+            Path(executable),
+            str(target.get("name", "")),
+            Path(manifest_path) if isinstance(manifest_path, str) else None,
+        )

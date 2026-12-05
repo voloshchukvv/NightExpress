@@ -18,11 +18,13 @@ from nightexpress.controllers.app_controller import AppController
 from nightexpress.controllers.board_controller import BoardController
 from nightexpress.controllers.build_controller import BuildController
 from nightexpress.controllers.busy_tracker import BusyTracker
+from nightexpress.controllers.debug_controller import DebugController
 from nightexpress.controllers.examples_controller import ExamplesController
 from nightexpress.controllers.language_controller import LanguageController
-from nightexpress.controllers.peripheral_controller import PeripheralController
+from nightexpress.controllers.module_controller import ModuleController
 from nightexpress.controllers.ports_controller import PortsController
 from nightexpress.controllers.project_controller import ProjectController
+from nightexpress.controllers.project_search_controller import ProjectSearchController
 from nightexpress.controllers.rtt_controller import RttController
 from nightexpress.controllers.serial_monitor_controller import SerialMonitorController
 from nightexpress.controllers.terminal_controller import TerminalController
@@ -32,6 +34,7 @@ from nightexpress.controllers.upload_controller import UploadController
 from nightexpress.models.state import (
     AppModel,
     BuildModel,
+    DebugModel,
     PortsModel,
     ProjectModel,
     SerialMonitorModel,
@@ -41,6 +44,8 @@ from nightexpress.models.state import (
 from nightexpress.services.board_catalog import BoardCatalog
 from nightexpress.services.board_migration import BoardMigration
 from nightexpress.services.cargo_service import CargoService
+from nightexpress.services.dap_client import DapClient
+from nightexpress.services.debug_session import DebugSession
 from nightexpress.services.dfu_util import DfuService
 from nightexpress.services.file_service import FileService
 from nightexpress.services.language_catalog import LanguageCatalog
@@ -54,6 +59,7 @@ from nightexpress.services.serial_port_service import SerialPortService
 from nightexpress.services.settings_store import SettingsStore
 from nightexpress.services.theme_catalog import ThemeCatalog
 from nightexpress.services.toolchain_probe import ToolchainProbe, install_hint, install_info
+from nightexpress.views import icons
 from nightexpress.views.main_window import MainWindow
 
 _QT_TRANSLATOR = "nightexpressQtTranslator"  # the property of the application that holds it
@@ -91,6 +97,7 @@ def build_app(
     qapp.setApplicationName(APP_NAME)
     qapp.setOrganizationName(APP_NAME)
     qapp.setApplicationVersion(__version__)
+    qapp.setWindowIcon(icons.app_icon())
 
     # Services
     settings = settings or SettingsStore()
@@ -139,6 +146,8 @@ def build_app(
         tool_env={**os.environ, "PATH": probe.search_path},
     )
     ExamplesController(window, project_model, catalog, projects)
+    searches = ProjectSearchController(window, project_model, projects)
+    qapp.aboutToQuit.connect(searches.cancel)
     toolchain = ToolchainController(toolchain_model, probe, window)
     if check_tools_on_start:
         # The hints of missing tools are written in the language of the check.
@@ -186,6 +195,23 @@ def build_app(
     rtt_service = RttService(search_path=probe.search_path, parent=window)
     qapp.aboutToQuit.connect(rtt_service.shutdown)  # free the probe
     rtt = RttController(window, project_model, upload_model, rtt_service, probe_rs_command)
+    debug_session = DebugSession(DapClient(search_path=probe.search_path), parent=window)
+    qapp.aboutToQuit.connect(debug_session.kill)  # free the probe
+    debug = DebugController(
+        window,
+        project_model,
+        DebugModel(),
+        ports_model,
+        catalog,
+        builds,
+        probe_rs,
+        debug_session,
+        probe_rs_command,
+        rtt=rtt,
+        settings=settings,
+        is_busy=lambda: builds.is_busy or uploads.is_busy,
+        install_hint=install_hint("probe-rs"),
+    )
     uploads = UploadController(
         window,
         project_model,
@@ -199,7 +225,7 @@ def build_app(
         serial_flash=serial_flash,
         settings=settings,
         serial_monitor=monitor,
-        probe_user=rtt,  # it steps aside before flashing
+        probe_user=debug,  # the debug session and the RTT reader step aside before flashing
         dfu=dfu,
         dfu_command=dfu_util_command,
         dfu_install_hint=install_hint("dfu-util"),
@@ -216,16 +242,16 @@ def build_app(
         config_repository,
         save_all=projects.save_all,
         refresh_files=projects.check_external_changes,
-        is_busy=lambda: busy.busy,
+        is_busy=lambda: busy.busy or debug.in_session,
     )
-    PeripheralController(
+    ModuleController(
         window,
         project_model,
         catalog,
         save_all=projects.save_all,
         refresh_files=projects.check_external_changes,
         open_file=projects.open_file,
-        is_busy=lambda: busy.busy,
+        is_busy=lambda: busy.busy or debug.in_session,
         files=files,
     )
     PortsController(
@@ -236,7 +262,7 @@ def build_app(
         SerialPortService(),
         settings,
         probe_rs_command,
-        is_busy=lambda: busy.busy,
+        is_busy=lambda: busy.busy or debug.in_session,
         dfu=dfu,
         dfu_command=dfu_util_command,
     )

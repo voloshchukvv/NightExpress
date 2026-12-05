@@ -173,7 +173,8 @@ def _populated_window(dispose, project: Path):
     from nightexpress.models.entities import BuildSummary, ToolStatus, UploadMethod
     from nightexpress.models.state import BuildModel, Screen
     from nightexpress.services.board_catalog import BoardCatalog
-    from nightexpress.views.main_window import FLASH_TAB, MainWindow
+    from nightexpress.views.bottom_panel_view import FLASH_TAB
+    from nightexpress.views.main_window import MainWindow
 
     window = MainWindow("NightExpress", "0.1.0")
     dispose(window)
@@ -234,10 +235,11 @@ def _pictures(qtbot, window) -> dict[str, object]:
     }
     pictures = {name: widget.grab().toImage() for name, widget in parts.items()}
     for index, name in ((0, "problems"), (1, "build"), (2, "flash"), (3, "uart")):
-        window.bottom_tabs.setCurrentIndex(index)
+        window.bottom_panel.tabs.setCurrentIndex(index)
         qtbot.wait(20)
-        pictures[name] = window.bottom_tabs.currentWidget().grab().toImage()
-    pictures["tabs"] = window.bottom_tabs.tabBar().grab().toImage()  # every tab visited by now
+        pictures[name] = window.bottom_panel.tabs.currentWidget().grab().toImage()
+    # Every tab visited by now.
+    pictures["tabs"] = window.bottom_panel.tabs.tabBar().grab().toImage()
     return pictures
 
 

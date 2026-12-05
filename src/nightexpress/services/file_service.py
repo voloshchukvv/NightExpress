@@ -6,16 +6,22 @@ import contextlib
 import os
 import stat
 import tempfile
-from collections.abc import Collection
+import time
+from collections.abc import Callable, Collection
 from pathlib import Path
 
 from PySide6.QtCore import QFile
 
+from nightexpress import system
 from nightexpress.i18n import _
 
 MAX_EDITOR_FILE_BYTES = 2 * 1024 * 1024
 MAX_LISTED_FILES = 5000
 FORBIDDEN_NAME_CHARS = '/\\:*?"<>|'
+
+# Windows: while an antivirus scans the file or another program reads it, replacing it fails with
+# "access denied" for a moment; short retries ride that out (0.77 s in all before giving up).
+REPLACE_RETRY_DELAYS_S = (0.02, 0.05, 0.1, 0.2, 0.4)
 
 FileSignature = tuple[int, int]  # (modification time in ns, size): cheap "did it change?"
 
@@ -80,7 +86,7 @@ class FileService:
             # mkstemp makes the file private (0600): keep the mode of the file being replaced,
             # and give a new file the usual one.
             os.chmod(temp, mode if mode is not None else 0o666 & ~_umask())
-            os.replace(temp, path)
+            replace_with_retries(temp, path)
         except OSError as exc:
             Path(temp).unlink(missing_ok=True)
             raise FileServiceError(
@@ -97,6 +103,12 @@ class FileService:
         bad = sorted({c for c in name if c in FORBIDDEN_NAME_CHARS or ord(c) < 32})
         if bad:
             raise FileServiceError(_("Назва не може містити: {bad}").format(bad=" ".join(bad)))
+        if name.endswith((".", " ")):  # Windows drops them, so the file would get another name
+            raise FileServiceError(_("Назва не може закінчуватися крапкою чи пробілом."))
+        if system.windows_device_name(name):
+            raise FileServiceError(
+                _("«{name}» — назва, зарезервована у Windows, виберіть іншу.").format(name=name)
+            )
 
     def create_directory(self, path: Path) -> None:
         if path.exists():
@@ -160,6 +172,25 @@ class FileService:
         except OSError:
             return None
         return info.st_mtime_ns, info.st_size
+
+
+def replace_with_retries(
+    source: str | Path,
+    target: str | Path,
+    system_name: str = system.CURRENT,
+    replace: Callable[[str | Path, str | Path], None] = os.replace,
+    sleep: Callable[[float], None] = time.sleep,
+) -> None:
+    """``os.replace``, retried on Windows while the target is held by another program."""
+    delays = REPLACE_RETRY_DELAYS_S if system_name == system.WINDOWS else ()
+    for delay in delays:
+        try:
+            replace(source, target)
+        except PermissionError:
+            sleep(delay)
+        else:
+            return
+    replace(source, target)
 
 
 def _umask() -> int:

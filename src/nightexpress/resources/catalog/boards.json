@@ -11,6 +11,7 @@
       "button": { "pin": "PA0", "active_low": true, "on_board": false },
       "uart": { "peripheral": "USART1", "tx_pin": "PA9", "rx_pin": "PA10" },
       "i2c": { "peripheral": "I2C1", "scl_pin": "PB6", "sda_pin": "PB7" },
+      "spi": { "peripheral": "SPI1", "sck_pin": "PA5", "mosi_pin": "PA7", "cs_pin": "PA4", "dc_pin": "PB0", "rst_pin": "PB1" },
       "upload_methods": [
         { "method": "probe-rs", "status": "verified" },
         { "method": "serial-bootloader", "status": "experimental" }
@@ -25,10 +26,15 @@
       "chip": "STM32F103C8",
       "aliases": ["STM32F103C8T6"],
       "nicknames": ["Blue Pill", "Blue Pill F103C8"],
+      "features": [
+        { "kind": "usb", "value": "micro-USB" },
+        { "kind": "crystal", "value": "8" }
+      ],
       "led": { "pin": "PC13", "active_low": true },
       "button": { "pin": "PA0", "active_low": true, "on_board": false },
       "uart": { "peripheral": "USART1", "tx_pin": "PA9", "rx_pin": "PA10" },
       "i2c": { "peripheral": "I2C1", "scl_pin": "PB6", "sda_pin": "PB7" },
+      "spi": { "peripheral": "SPI1", "sck_pin": "PA5", "mosi_pin": "PA7", "cs_pin": "PA4", "dc_pin": "PB0", "rst_pin": "PB1" },
       "upload_methods": [
         { "method": "probe-rs", "status": "experimental" },
         { "method": "serial-bootloader", "status": "experimental" }
@@ -43,10 +49,14 @@
       "chip": "STM32F401CC",
       "aliases": ["STM32F401CCU6"],
       "nicknames": ["Black Pill", "Black Pill F401", "WeAct Black Pill"],
+      "features": [
+        { "kind": "usb", "value": "USB-C" }
+      ],
       "led": { "pin": "PC13", "active_low": true },
       "button": { "pin": "PA0", "active_low": true, "on_board": true },
       "uart": { "peripheral": "USART1", "tx_pin": "PA9", "rx_pin": "PA10" },
       "i2c": { "peripheral": "I2C1", "scl_pin": "PB6", "sda_pin": "PB7" },
+      "spi": { "peripheral": "SPI1", "sck_pin": "PA5", "mosi_pin": "PA7", "cs_pin": "PA4", "dc_pin": "PB0", "rst_pin": "PB1" },
       "upload_methods": [
         { "method": "probe-rs", "status": "experimental" },
         { "method": "serial-bootloader", "status": "experimental" },
@@ -62,10 +72,14 @@
       "chip": "STM32F411CE",
       "aliases": ["STM32F411CEU6"],
       "nicknames": ["Black Pill", "Black Pill F411", "WeAct Black Pill"],
+      "features": [
+        { "kind": "usb", "value": "USB-C" }
+      ],
       "led": { "pin": "PC13", "active_low": true },
       "button": { "pin": "PA0", "active_low": true, "on_board": true },
       "uart": { "peripheral": "USART1", "tx_pin": "PA9", "rx_pin": "PA10" },
       "i2c": { "peripheral": "I2C1", "scl_pin": "PB6", "sda_pin": "PB7" },
+      "spi": { "peripheral": "SPI1", "sck_pin": "PA5", "mosi_pin": "PA7", "cs_pin": "PA4", "dc_pin": "PB0", "rst_pin": "PB1" },
       "upload_methods": [
         { "method": "probe-rs", "status": "experimental" },
         { "method": "serial-bootloader", "status": "experimental" },
@@ -76,15 +90,43 @@
       "notes": "Not verified on hardware: WeAct Black Pill V3.x from its schematic (LED C13 active low, KEY button A0 to GND, BOOT0 button) and the STM32F411xC/xE documentation (512 KB flash, 128 KB RAM, DEV_ID 0x431)."
     },
     {
+      "id": "stm32f405rg-weact",
+      "display_name": "STM32F405RG",
+      "chip": "STM32F405RG",
+      "aliases": ["STM32F405RGT6"],
+      "nicknames": ["WeAct F405", "WeAct STM32F405", "WeAct STM32F4 64Pin Core Board"],
+      "features": [
+        { "kind": "usb", "value": "USB-C" },
+        { "kind": "crystal", "value": "8" }
+      ],
+      "led": { "pin": "PB2", "active_low": false },
+      "button": { "pin": "PC13", "active_low": false, "on_board": true },
+      "uart": { "peripheral": "USART1", "tx_pin": "PA9", "rx_pin": "PA10" },
+      "i2c": { "peripheral": "I2C1", "scl_pin": "PB6", "sda_pin": "PB7" },
+      "spi": { "peripheral": "SPI1", "sck_pin": "PA5", "mosi_pin": "PA7", "cs_pin": "PA4", "dc_pin": "PB0", "rst_pin": "PB1" },
+      "upload_methods": [
+        { "method": "probe-rs", "status": "experimental" },
+        { "method": "serial-bootloader", "status": "experimental" },
+        { "method": "usb-dfu", "status": "experimental" }
+      ],
+      "default_upload_method": "probe-rs",
+      "status": "experimental",
+      "notes": "Not verified on hardware: WeAct STM32F4 64Pin Core Board V1.1 from its MicroPython board definition (blue LED on PB2 active high, KEY on PC13 with pull-down, pressed = HIGH, 8 MHz HSE, USB FS) and the STM32F405xx documentation (1 MB flash, 128 KB SRAM (+64 KB CCM), DEV_ID 0x413)."
+    },
+    {
       "id": "nucleo-f103rb",
       "display_name": "STM32F103RB",
       "chip": "STM32F103RB",
       "aliases": ["STM32F103RBT6"],
       "nicknames": ["Nucleo-F103RB", "Nucleo F103", "NUCLEO-F103RB"],
+      "features": [
+        { "kind": "stlink" }
+      ],
       "led": { "pin": "PA5", "active_low": false },
       "button": { "pin": "PC13", "active_low": true, "on_board": true },
       "uart": { "peripheral": "USART2", "tx_pin": "PA2", "rx_pin": "PA3" },
       "i2c": { "peripheral": "I2C1", "scl_pin": "PB8", "sda_pin": "PB9" },
+      "spi": { "peripheral": "SPI2", "sck_pin": "PB13", "mosi_pin": "PB15", "cs_pin": "PB12", "dc_pin": "PB1", "rst_pin": "PB2" },
       "upload_methods": [
         { "method": "probe-rs", "status": "experimental" }
       ],
@@ -98,10 +140,14 @@
       "chip": "STM32F401RE",
       "aliases": ["STM32F401RET6"],
       "nicknames": ["Nucleo-F401RE", "Nucleo F401", "NUCLEO-F401RE"],
+      "features": [
+        { "kind": "stlink" }
+      ],
       "led": { "pin": "PA5", "active_low": false },
       "button": { "pin": "PC13", "active_low": true, "on_board": true },
       "uart": { "peripheral": "USART2", "tx_pin": "PA2", "rx_pin": "PA3" },
       "i2c": { "peripheral": "I2C1", "scl_pin": "PB8", "sda_pin": "PB9" },
+      "spi": { "peripheral": "SPI2", "sck_pin": "PB13", "mosi_pin": "PB15", "cs_pin": "PB12", "dc_pin": "PB1", "rst_pin": "PB2" },
       "upload_methods": [
         { "method": "probe-rs", "status": "experimental" }
       ],
@@ -115,10 +161,14 @@
       "chip": "STM32F411RE",
       "aliases": ["STM32F411RET6"],
       "nicknames": ["Nucleo-F411RE", "Nucleo F411", "NUCLEO-F411RE"],
+      "features": [
+        { "kind": "stlink" }
+      ],
       "led": { "pin": "PA5", "active_low": false },
       "button": { "pin": "PC13", "active_low": true, "on_board": true },
       "uart": { "peripheral": "USART2", "tx_pin": "PA2", "rx_pin": "PA3" },
       "i2c": { "peripheral": "I2C1", "scl_pin": "PB8", "sda_pin": "PB9" },
+      "spi": { "peripheral": "SPI2", "sck_pin": "PB13", "mosi_pin": "PB15", "cs_pin": "PB12", "dc_pin": "PB1", "rst_pin": "PB2" },
       "upload_methods": [
         { "method": "probe-rs", "status": "experimental" }
       ],
@@ -132,10 +182,14 @@
       "chip": "STM32F446RE",
       "aliases": ["STM32F446RET6"],
       "nicknames": ["Nucleo-F446RE", "Nucleo F446", "NUCLEO-F446RE"],
+      "features": [
+        { "kind": "stlink" }
+      ],
       "led": { "pin": "PA5", "active_low": false },
       "button": { "pin": "PC13", "active_low": true, "on_board": true },
       "uart": { "peripheral": "USART2", "tx_pin": "PA2", "rx_pin": "PA3" },
       "i2c": { "peripheral": "I2C1", "scl_pin": "PB8", "sda_pin": "PB9" },
+      "spi": { "peripheral": "SPI2", "sck_pin": "PB13", "mosi_pin": "PB15", "cs_pin": "PB12", "dc_pin": "PB1", "rst_pin": "PB2" },
       "upload_methods": [
         { "method": "probe-rs", "status": "experimental" }
       ],
@@ -149,16 +203,614 @@
       "chip": "STM32L476RG",
       "aliases": ["STM32L476RGT6"],
       "nicknames": ["Nucleo-L476RG", "Nucleo L476", "NUCLEO-L476RG"],
+      "features": [
+        { "kind": "stlink" }
+      ],
       "led": { "pin": "PA5", "active_low": false },
       "button": { "pin": "PC13", "active_low": true, "on_board": true },
       "uart": { "peripheral": "USART2", "tx_pin": "PA2", "rx_pin": "PA3" },
       "i2c": { "peripheral": "I2C1", "scl_pin": "PB8", "sda_pin": "PB9" },
+      "spi": { "peripheral": "SPI2", "sck_pin": "PB13", "mosi_pin": "PB15", "cs_pin": "PB12", "dc_pin": "PB1", "rst_pin": "PB2" },
       "upload_methods": [
         { "method": "probe-rs", "status": "experimental" }
       ],
       "default_upload_method": "probe-rs",
       "status": "experimental",
       "notes": "Not verified on hardware: NUCLEO-64 user manual UM1724 (on-board ST-LINK/V2-1, LD2 on PA5 active high, B1 on PC13 active low, USART2 PA2/PA3 to the ST-LINK virtual COM port) and the STM32L476xx documentation (1 MB flash, 96 KB SRAM1 (+32 KB SRAM2), DEV_ID 0x415, MSI 4 MHz after reset)."
+    },
+    {
+      "id": "stm32f103cb-bluepill-plus",
+      "display_name": "STM32F103CB",
+      "chip": "STM32F103CB",
+      "aliases": ["STM32F103CBT6"],
+      "nicknames": ["Blue Pill Plus", "WeAct BluePill Plus"],
+      "features": [
+        { "kind": "usb", "value": "USB-C" }
+      ],
+      "led": { "pin": "PB2", "active_low": false },
+      "button": { "pin": "PA0", "active_low": true, "on_board": true },
+      "uart": { "peripheral": "USART1", "tx_pin": "PA9", "rx_pin": "PA10" },
+      "i2c": { "peripheral": "I2C1", "scl_pin": "PB6", "sda_pin": "PB7" },
+      "spi": { "peripheral": "SPI1", "sck_pin": "PA5", "mosi_pin": "PA7", "cs_pin": "PA4", "dc_pin": "PB0", "rst_pin": "PB1" },
+      "upload_methods": [
+        { "method": "probe-rs", "status": "experimental" },
+        { "method": "serial-bootloader", "status": "experimental" }
+      ],
+      "default_upload_method": "probe-rs",
+      "status": "experimental",
+      "notes": "Not verified on hardware. LED and button from the board's silkscreen in the seller's photos; LED marked PB2, KEY button (A0, to GND). STM32F103xB: 128 KB flash, 20 KB RAM, DEV_ID 0x410."
+    },
+    {
+      "id": "stm32f103c8-bluepill-plus",
+      "display_name": "STM32F103C8",
+      "chip": "STM32F103C8",
+      "aliases": ["STM32F103C8T6"],
+      "nicknames": ["Blue Pill Plus", "WeAct BluePill Plus F103C8"],
+      "features": [
+        { "kind": "usb", "value": "USB-C" }
+      ],
+      "led": { "pin": "PB2", "active_low": false },
+      "button": { "pin": "PA0", "active_low": true, "on_board": true },
+      "uart": { "peripheral": "USART1", "tx_pin": "PA9", "rx_pin": "PA10" },
+      "i2c": { "peripheral": "I2C1", "scl_pin": "PB6", "sda_pin": "PB7" },
+      "spi": { "peripheral": "SPI1", "sck_pin": "PA5", "mosi_pin": "PA7", "cs_pin": "PA4", "dc_pin": "PB0", "rst_pin": "PB1" },
+      "upload_methods": [
+        { "method": "probe-rs", "status": "experimental" },
+        { "method": "serial-bootloader", "status": "experimental" }
+      ],
+      "default_upload_method": "probe-rs",
+      "status": "experimental",
+      "notes": "Not verified on hardware. LED and button from the board's silkscreen in the seller's photos; LED marked PB2, KEY button (A0, to GND). Unlike the classic Blue Pill, the LED is not on PC13."
+    },
+    {
+      "id": "stm32f407ve-black",
+      "display_name": "STM32F407VE",
+      "chip": "STM32F407VE",
+      "aliases": ["STM32F407VET6"],
+      "nicknames": ["STM32F407VET6 black board", "STM32_F4VE"],
+      "features": [
+        { "kind": "spi_flash", "value": "2 MB" },
+        { "kind": "microsd" },
+        { "kind": "rtc_battery" },
+        { "kind": "usb", "value": "micro-USB" }
+      ],
+      "led": { "pin": "PA6", "active_low": true },
+      "button": { "pin": "PE4", "active_low": true, "on_board": true },
+      "uart": { "peripheral": "USART1", "tx_pin": "PA9", "rx_pin": "PA10" },
+      "i2c": { "peripheral": "I2C1", "scl_pin": "PB6", "sda_pin": "PB7" },
+      "spi": { "peripheral": "SPI2", "sck_pin": "PB13", "mosi_pin": "PB15", "cs_pin": "PB12", "dc_pin": "PB0", "rst_pin": "PB1" },
+      "upload_methods": [
+        { "method": "probe-rs", "status": "experimental" },
+        { "method": "serial-bootloader", "status": "experimental" },
+        { "method": "usb-dfu", "status": "experimental" }
+      ],
+      "default_upload_method": "probe-rs",
+      "status": "experimental",
+      "notes": "Not verified on hardware. The common black STM32F407VET6 board (STM32_F4VE): LEDs D2 PA6 and D3 PA7 to 3.3 V (active low), K0 PE4 and K1 PE3 to GND; SPI2 for displays, since PA6/PA7 are the LEDs. DEV_ID 0x413."
+    },
+    {
+      "id": "stm32f407zg-core",
+      "display_name": "STM32F407ZG",
+      "chip": "STM32F407ZG",
+      "aliases": ["STM32F407ZGT6"],
+      "nicknames": ["STM32F407ZGT6 development board"],
+      "uart": { "peripheral": "USART1", "tx_pin": "PA9", "rx_pin": "PA10" },
+      "i2c": { "peripheral": "I2C1", "scl_pin": "PB6", "sda_pin": "PB7" },
+      "spi": { "peripheral": "SPI1", "sck_pin": "PA5", "mosi_pin": "PA7", "cs_pin": "PA4", "dc_pin": "PB0", "rst_pin": "PB1" },
+      "upload_methods": [
+        { "method": "probe-rs", "status": "experimental" },
+        { "method": "serial-bootloader", "status": "experimental" },
+        { "method": "usb-dfu", "status": "experimental" }
+      ],
+      "default_upload_method": "probe-rs",
+      "status": "experimental",
+      "notes": "Not verified on hardware. The board's LED and button pins are not known, so Blink and Button are not offered: add them in boards.json when you know them; DEV_ID 0x413."
+    },
+    {
+      "id": "stm32f412re-weact",
+      "display_name": "STM32F412RE",
+      "chip": "STM32F412RE",
+      "aliases": ["STM32F412RET6"],
+      "nicknames": ["WeAct F412", "WeAct STM32F4 64Pin Core Board"],
+      "features": [
+        { "kind": "usb", "value": "USB-C" }
+      ],
+      "led": { "pin": "PB2", "active_low": false },
+      "button": { "pin": "PC13", "active_low": false, "on_board": true },
+      "uart": { "peripheral": "USART1", "tx_pin": "PA9", "rx_pin": "PA10" },
+      "i2c": { "peripheral": "I2C1", "scl_pin": "PB6", "sda_pin": "PB7" },
+      "spi": { "peripheral": "SPI1", "sck_pin": "PA5", "mosi_pin": "PA7", "cs_pin": "PA4", "dc_pin": "PB0", "rst_pin": "PB1" },
+      "upload_methods": [
+        { "method": "probe-rs", "status": "experimental" },
+        { "method": "serial-bootloader", "status": "experimental" },
+        { "method": "usb-dfu", "status": "experimental" }
+      ],
+      "default_upload_method": "probe-rs",
+      "status": "experimental",
+      "notes": "Not verified on hardware. Same board as the WeAct F405 (64-pin core board): LED PB2 active high, KEY on PC13, pressed = HIGH. STM32F412xE: 512 KB flash, 256 KB RAM, DEV_ID 0x441."
+    },
+    {
+      "id": "stm32f446re-weact",
+      "display_name": "STM32F446RE",
+      "chip": "STM32F446RE",
+      "aliases": ["STM32F446RET6"],
+      "nicknames": ["WeAct F446", "WeAct STM32F4 64Pin Core Board"],
+      "features": [
+        { "kind": "usb", "value": "USB-C" }
+      ],
+      "led": { "pin": "PB2", "active_low": false },
+      "button": { "pin": "PC13", "active_low": false, "on_board": true },
+      "uart": { "peripheral": "USART1", "tx_pin": "PA9", "rx_pin": "PA10" },
+      "i2c": { "peripheral": "I2C1", "scl_pin": "PB6", "sda_pin": "PB7" },
+      "spi": { "peripheral": "SPI1", "sck_pin": "PA5", "mosi_pin": "PA7", "cs_pin": "PA4", "dc_pin": "PB0", "rst_pin": "PB1" },
+      "upload_methods": [
+        { "method": "probe-rs", "status": "experimental" },
+        { "method": "serial-bootloader", "status": "experimental" },
+        { "method": "usb-dfu", "status": "experimental" }
+      ],
+      "default_upload_method": "probe-rs",
+      "status": "experimental",
+      "notes": "Not verified on hardware. Same board as the WeAct F405 (64-pin core board; buttons NR, B0, C13 on the silkscreen): LED PB2 active high, KEY on PC13, pressed = HIGH. DEV_ID 0x421."
+    },
+    {
+      "id": "stm32f429ig-core",
+      "display_name": "STM32F429IG",
+      "chip": "STM32F429IG",
+      "aliases": ["STM32F429IGT6"],
+      "nicknames": ["STM32F429IGT6 core board"],
+      "features": [
+        { "kind": "sdram" },
+        { "kind": "usb", "value": "USB-C" }
+      ],
+      "uart": { "peripheral": "USART1", "tx_pin": "PA9", "rx_pin": "PA10" },
+      "i2c": { "peripheral": "I2C1", "scl_pin": "PB6", "sda_pin": "PB7" },
+      "spi": { "peripheral": "SPI1", "sck_pin": "PA5", "mosi_pin": "PA7", "cs_pin": "PA4", "dc_pin": "PB0", "rst_pin": "PB1" },
+      "upload_methods": [
+        { "method": "probe-rs", "status": "experimental" },
+        { "method": "serial-bootloader", "status": "experimental" },
+        { "method": "usb-dfu", "status": "experimental" }
+      ],
+      "default_upload_method": "probe-rs",
+      "status": "experimental",
+      "notes": "Not verified on hardware. The board's LED and button pins are not known, so Blink and Button are not offered: add them in boards.json when you know them; the SDRAM on the board is not set up. DEV_ID 0x419."
+    },
+    {
+      "id": "stm32c011f6-weact",
+      "display_name": "STM32C011F6",
+      "chip": "STM32C011F6",
+      "aliases": ["STM32C011F6P6"],
+      "nicknames": ["WeAct C011 Mini"],
+      "uart": { "peripheral": "USART2", "tx_pin": "PA2", "rx_pin": "PA3" },
+      "i2c": { "peripheral": "I2C1", "scl_pin": "PB6", "sda_pin": "PB7" },
+      "spi": { "peripheral": "SPI1", "sck_pin": "PA5", "mosi_pin": "PA7", "cs_pin": "PA4", "dc_pin": "PA6", "rst_pin": "PA8" },
+      "upload_methods": [
+        { "method": "probe-rs", "status": "experimental" }
+      ],
+      "default_upload_method": "probe-rs",
+      "status": "experimental",
+      "notes": "Not verified on hardware. TSSOP20; the board's LED and button pins are not known, so Blink and Button are not offered: add them in boards.json when you know them; the button marked A14 is the SWD clock pin. 32 KB flash, 6 KB RAM, DEV_ID 0x443."
+    },
+    {
+      "id": "stm32g030f6-weact",
+      "display_name": "STM32G030F6",
+      "chip": "STM32G030F6",
+      "aliases": ["STM32G030F6P6"],
+      "nicknames": ["WeAct G030 Mini"],
+      "uart": { "peripheral": "USART2", "tx_pin": "PA2", "rx_pin": "PA3" },
+      "i2c": { "peripheral": "I2C1", "scl_pin": "PB6", "sda_pin": "PB7" },
+      "spi": { "peripheral": "SPI1", "sck_pin": "PA5", "mosi_pin": "PA7", "cs_pin": "PA4", "dc_pin": "PA6", "rst_pin": "PA8" },
+      "upload_methods": [
+        { "method": "probe-rs", "status": "experimental" }
+      ],
+      "default_upload_method": "probe-rs",
+      "status": "experimental",
+      "notes": "Not verified on hardware. TSSOP20; the board's LED and button pins are not known, so Blink and Button are not offered: add them in boards.json when you know them; the button marked A14 is the SWD clock pin. DEV_ID 0x466."
+    },
+    {
+      "id": "stm32g031f6-weact",
+      "display_name": "STM32G031F6",
+      "chip": "STM32G031F6",
+      "aliases": ["STM32G031F6P6"],
+      "nicknames": ["WeAct G031 Mini"],
+      "uart": { "peripheral": "USART2", "tx_pin": "PA2", "rx_pin": "PA3" },
+      "i2c": { "peripheral": "I2C1", "scl_pin": "PB6", "sda_pin": "PB7" },
+      "spi": { "peripheral": "SPI1", "sck_pin": "PA5", "mosi_pin": "PA7", "cs_pin": "PA4", "dc_pin": "PA6", "rst_pin": "PA8" },
+      "upload_methods": [
+        { "method": "probe-rs", "status": "experimental" }
+      ],
+      "default_upload_method": "probe-rs",
+      "status": "experimental",
+      "notes": "Not verified on hardware. TSSOP20; the board's LED and button pins are not known, so Blink and Button are not offered: add them in boards.json when you know them; the button marked A14 is the SWD clock pin. DEV_ID 0x466."
+    },
+    {
+      "id": "stm32g031f8-weact",
+      "display_name": "STM32G031F8",
+      "chip": "STM32G031F8",
+      "aliases": ["STM32G031F8P6"],
+      "nicknames": ["WeAct G031 Mini"],
+      "uart": { "peripheral": "USART2", "tx_pin": "PA2", "rx_pin": "PA3" },
+      "i2c": { "peripheral": "I2C1", "scl_pin": "PB6", "sda_pin": "PB7" },
+      "spi": { "peripheral": "SPI1", "sck_pin": "PA5", "mosi_pin": "PA7", "cs_pin": "PA4", "dc_pin": "PA6", "rst_pin": "PA8" },
+      "upload_methods": [
+        { "method": "probe-rs", "status": "experimental" }
+      ],
+      "default_upload_method": "probe-rs",
+      "status": "experimental",
+      "notes": "Not verified on hardware. TSSOP20; the board's LED and button pins are not known, so Blink and Button are not offered: add them in boards.json when you know them; the button marked A14 is the SWD clock pin. DEV_ID 0x466."
+    },
+    {
+      "id": "stm32g0b1cb-weact",
+      "display_name": "STM32G0B1CB",
+      "chip": "STM32G0B1CB",
+      "aliases": ["STM32G0B1CBT6"],
+      "nicknames": ["WeAct G0B1"],
+      "features": [
+        { "kind": "usb", "value": "USB-C" }
+      ],
+      "led": { "pin": "PC6", "active_low": false },
+      "button": { "pin": "PC13", "active_low": false, "on_board": true },
+      "uart": { "peripheral": "USART1", "tx_pin": "PA9", "rx_pin": "PA10" },
+      "i2c": { "peripheral": "I2C1", "scl_pin": "PB6", "sda_pin": "PB7" },
+      "spi": { "peripheral": "SPI1", "sck_pin": "PA5", "mosi_pin": "PA7", "cs_pin": "PA4", "dc_pin": "PB0", "rst_pin": "PB1" },
+      "upload_methods": [
+        { "method": "probe-rs", "status": "experimental" }
+      ],
+      "default_upload_method": "probe-rs",
+      "status": "experimental",
+      "notes": "Not verified on hardware. LED and button from the board's silkscreen in the seller's photos; LED marked PC6, button marked PC13; their active levels are assumed (LED to GND, key to 3.3 V). DEV_ID 0x467."
+    },
+    {
+      "id": "stm32g431cb-weact",
+      "display_name": "STM32G431CB",
+      "chip": "STM32G431CB",
+      "aliases": ["STM32G431CBU6", "STM32G431CBT6"],
+      "nicknames": ["WeAct G431"],
+      "features": [
+        { "kind": "usb", "value": "USB-C" }
+      ],
+      "led": { "pin": "PC6", "active_low": false },
+      "button": { "pin": "PC13", "active_low": false, "on_board": true },
+      "uart": { "peripheral": "USART1", "tx_pin": "PA9", "rx_pin": "PA10" },
+      "i2c": { "peripheral": "I2C1", "scl_pin": "PA15", "sda_pin": "PB7" },
+      "spi": { "peripheral": "SPI1", "sck_pin": "PA5", "mosi_pin": "PA7", "cs_pin": "PA4", "dc_pin": "PB0", "rst_pin": "PB1" },
+      "upload_methods": [
+        { "method": "probe-rs", "status": "experimental" }
+      ],
+      "default_upload_method": "probe-rs",
+      "status": "experimental",
+      "notes": "Not verified on hardware. LED and button from the board's silkscreen in the seller's photos; LED marked C6, KEY marked C13 (mini board); the long board is assumed to be the same. Active levels assumed. DEV_ID 0x468. I2C on PA15/PB7: PB8 is also BOOT0 on the G4, and a pulled-up SCL there could start the bootloader."
+    },
+    {
+      "id": "stm32g474ce-weact",
+      "display_name": "STM32G474CE",
+      "chip": "STM32G474CE",
+      "aliases": ["STM32G474CEU6"],
+      "nicknames": ["WeAct G474"],
+      "features": [
+        { "kind": "usb", "value": "USB-C" }
+      ],
+      "led": { "pin": "PC6", "active_low": false },
+      "button": { "pin": "PC13", "active_low": false, "on_board": true },
+      "uart": { "peripheral": "USART1", "tx_pin": "PA9", "rx_pin": "PA10" },
+      "i2c": { "peripheral": "I2C1", "scl_pin": "PA15", "sda_pin": "PB7" },
+      "spi": { "peripheral": "SPI1", "sck_pin": "PA5", "mosi_pin": "PA7", "cs_pin": "PA4", "dc_pin": "PB0", "rst_pin": "PB1" },
+      "upload_methods": [
+        { "method": "probe-rs", "status": "experimental" }
+      ],
+      "default_upload_method": "probe-rs",
+      "status": "experimental",
+      "notes": "Not verified on hardware. LED and button from the board's silkscreen in the seller's photos; LED marked C6, KEY marked C13 (mini board); the long board is assumed to be the same. Active levels assumed. DEV_ID 0x469. I2C on PA15/PB7: PB8 is also BOOT0 on the G4, and a pulled-up SCL there could start the bootloader."
+    },
+    {
+      "id": "stm32g474cb-weact",
+      "display_name": "STM32G474CB",
+      "chip": "STM32G474CB",
+      "aliases": ["STM32G474CBT6"],
+      "nicknames": ["WeAct G474 Long"],
+      "led": { "pin": "PC6", "active_low": false },
+      "button": { "pin": "PC13", "active_low": false, "on_board": true },
+      "uart": { "peripheral": "USART1", "tx_pin": "PA9", "rx_pin": "PA10" },
+      "i2c": { "peripheral": "I2C1", "scl_pin": "PA15", "sda_pin": "PB7" },
+      "spi": { "peripheral": "SPI1", "sck_pin": "PA5", "mosi_pin": "PA7", "cs_pin": "PA4", "dc_pin": "PB0", "rst_pin": "PB1" },
+      "upload_methods": [
+        { "method": "probe-rs", "status": "experimental" }
+      ],
+      "default_upload_method": "probe-rs",
+      "status": "experimental",
+      "notes": "Not verified on hardware. LED and KEY assumed to be as on the WeAct G474CE mini board (C6, C13). DEV_ID 0x469. The 128 KB of flash are two 64 KB banks (dual-bank, as the chip comes from the factory) that are not next to each other; embassy links programs into the first one. I2C on PA15/PB7: PB8 is also BOOT0 on the G4, and a pulled-up SCL there could start the bootloader."
+    },
+    {
+      "id": "stm32g473ve-weact",
+      "display_name": "STM32G473VE",
+      "chip": "STM32G473VE",
+      "aliases": ["STM32G473VET6"],
+      "nicknames": ["WeAct G4xxVET6"],
+      "features": [
+        { "kind": "usb", "value": "USB-C" }
+      ],
+      "uart": { "peripheral": "USART1", "tx_pin": "PA9", "rx_pin": "PA10" },
+      "i2c": { "peripheral": "I2C1", "scl_pin": "PA15", "sda_pin": "PB7" },
+      "spi": { "peripheral": "SPI1", "sck_pin": "PA5", "mosi_pin": "PA7", "cs_pin": "PA4", "dc_pin": "PB0", "rst_pin": "PB1" },
+      "upload_methods": [
+        { "method": "probe-rs", "status": "experimental" }
+      ],
+      "default_upload_method": "probe-rs",
+      "status": "experimental",
+      "notes": "Not verified on hardware. The board's LED and button pins are not known, so Blink and Button are not offered: add them in boards.json when you know them; DEV_ID 0x469. I2C on PA15/PB7: PB8 is also BOOT0 on the G4, and a pulled-up SCL there could start the bootloader."
+    },
+    {
+      "id": "stm32g491ve-weact",
+      "display_name": "STM32G491VE",
+      "chip": "STM32G491VE",
+      "aliases": ["STM32G491VET6"],
+      "nicknames": ["WeAct G4xxVET6"],
+      "features": [
+        { "kind": "usb", "value": "USB-C" }
+      ],
+      "uart": { "peripheral": "USART1", "tx_pin": "PA9", "rx_pin": "PA10" },
+      "i2c": { "peripheral": "I2C1", "scl_pin": "PA15", "sda_pin": "PB7" },
+      "spi": { "peripheral": "SPI1", "sck_pin": "PA5", "mosi_pin": "PA7", "cs_pin": "PA4", "dc_pin": "PB0", "rst_pin": "PB1" },
+      "upload_methods": [
+        { "method": "probe-rs", "status": "experimental" }
+      ],
+      "default_upload_method": "probe-rs",
+      "status": "experimental",
+      "notes": "Not verified on hardware. The board's LED and button pins are not known, so Blink and Button are not offered: add them in boards.json when you know them; DEV_ID 0x479. I2C on PA15/PB7: PB8 is also BOOT0 on the G4, and a pulled-up SCL there could start the bootloader."
+    },
+    {
+      "id": "stm32wb55cg-weact",
+      "display_name": "STM32WB55CG",
+      "chip": "STM32WB55CG",
+      "aliases": ["STM32WB55CGU6"],
+      "nicknames": ["WeAct WB55"],
+      "features": [
+        { "kind": "radio", "value": "Bluetooth LE 5" },
+        { "kind": "usb", "value": "USB-C" }
+      ],
+      "uart": { "peripheral": "USART1", "tx_pin": "PA9", "rx_pin": "PA10" },
+      "i2c": { "peripheral": "I2C1", "scl_pin": "PB8", "sda_pin": "PB9" },
+      "spi": { "peripheral": "SPI1", "sck_pin": "PA5", "mosi_pin": "PA7", "cs_pin": "PA4", "dc_pin": "PB0", "rst_pin": "PB1" },
+      "upload_methods": [
+        { "method": "probe-rs", "status": "experimental" }
+      ],
+      "default_upload_method": "probe-rs",
+      "status": "experimental",
+      "notes": "Not verified on hardware. The board's LED and button pins are not known, so Blink and Button are not offered: add them in boards.json when you know them; only the Cortex-M4 is used (no Bluetooth). DEV_ID 0x495."
+    },
+    {
+      "id": "stm32wba65ci-weact",
+      "display_name": "STM32WBA65CI",
+      "chip": "STM32WBA65CI",
+      "aliases": ["STM32WBA65CIU6"],
+      "nicknames": ["WeAct WBA65"],
+      "features": [
+        { "kind": "radio", "value": "Bluetooth LE" },
+        { "kind": "usb", "value": "USB-C" }
+      ],
+      "uart": { "peripheral": "USART1", "tx_pin": "PB12", "rx_pin": "PA8" },
+      "i2c": { "peripheral": "I2C1", "scl_pin": "PB2", "sda_pin": "PB1" },
+      "spi": { "peripheral": "SPI1", "sck_pin": "PB4", "mosi_pin": "PA15", "cs_pin": "PA5", "dc_pin": "PA6", "rst_pin": "PA7" },
+      "upload_methods": [
+        { "method": "probe-rs", "status": "experimental" }
+      ],
+      "default_upload_method": "probe-rs",
+      "status": "experimental",
+      "notes": "Not verified on hardware. The board's LED and button pins are not known, so Blink and Button are not offered: add them in boards.json when you know them; no Bluetooth. DEV_ID 0x4B0."
+    },
+    {
+      "id": "stm32h503cb-weact",
+      "display_name": "STM32H503CB",
+      "chip": "STM32H503CB",
+      "aliases": ["STM32H503CBT6"],
+      "nicknames": ["WeAct H503"],
+      "features": [
+        { "kind": "usb", "value": "USB-C" }
+      ],
+      "led": { "pin": "PC13", "active_low": true },
+      "button": { "pin": "PA0", "active_low": true, "on_board": true },
+      "uart": { "peripheral": "USART1", "tx_pin": "PA9", "rx_pin": "PA10" },
+      "i2c": { "peripheral": "I2C1", "scl_pin": "PB6", "sda_pin": "PB7" },
+      "spi": { "peripheral": "SPI1", "sck_pin": "PA5", "mosi_pin": "PA7", "cs_pin": "PA4", "dc_pin": "PB0", "rst_pin": "PB1" },
+      "upload_methods": [
+        { "method": "probe-rs", "status": "experimental" }
+      ],
+      "default_upload_method": "probe-rs",
+      "status": "experimental",
+      "notes": "Not verified on hardware. LED and button from the board's silkscreen in the seller's photos; LED marked C13; KEY assumed on A0 as on the WeAct H523 board. DEV_ID 0x474 (RM0492, DBGMCU_IDCODE)."
+    },
+    {
+      "id": "stm32h523ce-weact",
+      "display_name": "STM32H523CE",
+      "chip": "STM32H523CE",
+      "aliases": ["STM32H523CET6"],
+      "nicknames": ["WeAct H523"],
+      "features": [
+        { "kind": "usb", "value": "USB-C" }
+      ],
+      "led": { "pin": "PC13", "active_low": true },
+      "button": { "pin": "PA0", "active_low": true, "on_board": true },
+      "uart": { "peripheral": "USART1", "tx_pin": "PA9", "rx_pin": "PA10" },
+      "i2c": { "peripheral": "I2C1", "scl_pin": "PB6", "sda_pin": "PB7" },
+      "spi": { "peripheral": "SPI1", "sck_pin": "PA5", "mosi_pin": "PA7", "cs_pin": "PA4", "dc_pin": "PB0", "rst_pin": "PB1" },
+      "upload_methods": [
+        { "method": "probe-rs", "status": "experimental" }
+      ],
+      "default_upload_method": "probe-rs",
+      "status": "experimental",
+      "notes": "Not verified on hardware. LED and button from the board's silkscreen in the seller's photos; LED marked C13, KEY marked A0; active levels as on the Black Pill. DEV_ID 0x478 (RM0481, DBGMCU_IDCODE)."
+    },
+    {
+      "id": "stm32h523cc-weact",
+      "display_name": "STM32H523CC",
+      "chip": "STM32H523CC",
+      "aliases": ["STM32H523CCU6"],
+      "nicknames": ["WeAct H523"],
+      "features": [
+        { "kind": "usb", "value": "USB-C" }
+      ],
+      "led": { "pin": "PC13", "active_low": true },
+      "button": { "pin": "PA0", "active_low": true, "on_board": true },
+      "uart": { "peripheral": "USART1", "tx_pin": "PA9", "rx_pin": "PA10" },
+      "i2c": { "peripheral": "I2C1", "scl_pin": "PB6", "sda_pin": "PB7" },
+      "spi": { "peripheral": "SPI1", "sck_pin": "PA5", "mosi_pin": "PA7", "cs_pin": "PA4", "dc_pin": "PB0", "rst_pin": "PB1" },
+      "upload_methods": [
+        { "method": "probe-rs", "status": "experimental" }
+      ],
+      "default_upload_method": "probe-rs",
+      "status": "experimental",
+      "notes": "Not verified on hardware. LED and button from the board's silkscreen in the seller's photos; LED marked C13, KEY marked A0; active levels as on the Black Pill. DEV_ID 0x478 (RM0481, DBGMCU_IDCODE)."
+    },
+    {
+      "id": "stm32h562rg-weact",
+      "display_name": "STM32H562RG",
+      "chip": "STM32H562RG",
+      "aliases": ["STM32H562RGT6"],
+      "nicknames": ["WeAct H562 64Pin"],
+      "features": [
+        { "kind": "usb", "value": "USB-C" }
+      ],
+      "led": { "pin": "PB2", "active_low": false },
+      "button": { "pin": "PC13", "active_low": false, "on_board": true },
+      "uart": { "peripheral": "USART1", "tx_pin": "PA9", "rx_pin": "PA10" },
+      "i2c": { "peripheral": "I2C1", "scl_pin": "PB6", "sda_pin": "PB7" },
+      "spi": { "peripheral": "SPI1", "sck_pin": "PA5", "mosi_pin": "PA7", "cs_pin": "PA4", "dc_pin": "PB0", "rst_pin": "PB1" },
+      "upload_methods": [
+        { "method": "probe-rs", "status": "experimental" }
+      ],
+      "default_upload_method": "probe-rs",
+      "status": "experimental",
+      "notes": "Not verified on hardware. LED and button from the board's silkscreen in the seller's photos; the same 64-pin layout as the WeAct F405 (buttons NR, B0, C13; LED B2). DEV_ID 0x484 (RM0481, DBGMCU_IDCODE)."
+    },
+    {
+      "id": "stm32h562vg-weact",
+      "display_name": "STM32H562VG",
+      "chip": "STM32H562VG",
+      "aliases": ["STM32H562VGT6"],
+      "nicknames": ["WeAct H562 100Pin"],
+      "features": [
+        { "kind": "microsd" },
+        { "kind": "usb", "value": "USB-C" }
+      ],
+      "uart": { "peripheral": "USART1", "tx_pin": "PA9", "rx_pin": "PA10" },
+      "i2c": { "peripheral": "I2C1", "scl_pin": "PB6", "sda_pin": "PB7" },
+      "spi": { "peripheral": "SPI1", "sck_pin": "PA5", "mosi_pin": "PA7", "cs_pin": "PA4", "dc_pin": "PB0", "rst_pin": "PB1" },
+      "upload_methods": [
+        { "method": "probe-rs", "status": "experimental" }
+      ],
+      "default_upload_method": "probe-rs",
+      "status": "experimental",
+      "notes": "Not verified on hardware. The board's LED and button pins are not known, so Blink and Button are not offered: add them in boards.json when you know them; DEV_ID 0x484 (RM0481, DBGMCU_IDCODE)."
+    },
+    {
+      "id": "stm32u585ci-weact",
+      "display_name": "STM32U585CI",
+      "chip": "STM32U585CI",
+      "aliases": ["STM32U585CIU6"],
+      "nicknames": ["WeAct U585"],
+      "features": [
+        { "kind": "usb", "value": "USB-C" }
+      ],
+      "led": { "pin": "PC13", "active_low": true },
+      "button": { "pin": "PA0", "active_low": true, "on_board": true },
+      "uart": { "peripheral": "USART1", "tx_pin": "PA9", "rx_pin": "PA10" },
+      "i2c": { "peripheral": "I2C1", "scl_pin": "PB6", "sda_pin": "PB7" },
+      "spi": { "peripheral": "SPI1", "sck_pin": "PA5", "mosi_pin": "PA7", "cs_pin": "PA4", "dc_pin": "PB0", "rst_pin": "PB1" },
+      "upload_methods": [
+        { "method": "probe-rs", "status": "experimental" }
+      ],
+      "default_upload_method": "probe-rs",
+      "status": "experimental",
+      "notes": "Not verified on hardware. LED and button from the board's silkscreen in the seller's photos; LED marked C13, KEY button assumed on A0 as on the Black Pill. Starts at 4 MHz (MSI). DEV_ID 0x482."
+    },
+    {
+      "id": "stm32h743vi-weact",
+      "display_name": "STM32H743VI",
+      "chip": "STM32H743VI",
+      "aliases": ["STM32H743VIT6"],
+      "nicknames": ["WeAct MiniSTM32H7xx", "WeAct H743"],
+      "features": [
+        { "kind": "spi_flash", "value": "8 MB" },
+        { "kind": "qspi_flash", "value": "8 MB" },
+        { "kind": "display", "value": "0.96\" ST7735 TFT" },
+        { "kind": "microsd" },
+        { "kind": "usb", "value": "USB-C" }
+      ],
+      "led": { "pin": "PE3", "active_low": false },
+      "button": { "pin": "PC13", "active_low": false, "on_board": true },
+      "uart": { "peripheral": "USART1", "tx_pin": "PA9", "rx_pin": "PA10" },
+      "i2c": { "peripheral": "I2C1", "scl_pin": "PB6", "sda_pin": "PB7" },
+      "spi": { "peripheral": "SPI1", "sck_pin": "PA5", "mosi_pin": "PA7", "cs_pin": "PA4", "dc_pin": "PB0", "rst_pin": "PB1" },
+      "upload_methods": [
+        { "method": "probe-rs", "status": "experimental" }
+      ],
+      "default_upload_method": "probe-rs",
+      "status": "experimental",
+      "notes": "Not verified on hardware. LED marked E3 on the silkscreen (active level assumed), K1 on PC13 (WeAct MiniSTM32H7xx README; pressed = HIGH assumed). The on-board ST7735 display and the flash chips are not set up. DEV_ID 0x450."
+    },
+    {
+      "id": "stm32h743vg-core",
+      "display_name": "STM32H743VG",
+      "chip": "STM32H743VG",
+      "aliases": ["STM32H743VGT6"],
+      "nicknames": ["STM32H743VGT6 core board"],
+      "features": [
+        { "kind": "microsd" },
+        { "kind": "usb", "value": "micro-USB" }
+      ],
+      "uart": { "peripheral": "USART1", "tx_pin": "PA9", "rx_pin": "PA10" },
+      "i2c": { "peripheral": "I2C1", "scl_pin": "PB6", "sda_pin": "PB7" },
+      "spi": { "peripheral": "SPI1", "sck_pin": "PA5", "mosi_pin": "PA7", "cs_pin": "PA4", "dc_pin": "PB0", "rst_pin": "PB1" },
+      "upload_methods": [
+        { "method": "probe-rs", "status": "experimental" }
+      ],
+      "default_upload_method": "probe-rs",
+      "status": "experimental",
+      "notes": "Not verified on hardware. The board's LED and button pins are not known, so Blink and Button are not offered: add them in boards.json when you know them; DEV_ID 0x450. The chip has 1 MB of flash in two 512 KB banks that are not next to each other; embassy links programs into the first one."
+    },
+    {
+      "id": "stm32h743ii-core",
+      "display_name": "STM32H743II",
+      "chip": "STM32H743II",
+      "aliases": ["STM32H743IIT6"],
+      "nicknames": ["STM32H7 Core"],
+      "features": [
+        { "kind": "sdram" },
+        { "kind": "microsd" },
+        { "kind": "lcd_connector" },
+        { "kind": "usb", "value": "2 × micro-USB" }
+      ],
+      "led": { "pin": "PC13", "active_low": true },
+      "uart": { "peripheral": "USART1", "tx_pin": "PA9", "rx_pin": "PA10" },
+      "i2c": { "peripheral": "I2C1", "scl_pin": "PB6", "sda_pin": "PB7" },
+      "spi": { "peripheral": "SPI1", "sck_pin": "PA5", "mosi_pin": "PA7", "cs_pin": "PA4", "dc_pin": "PB0", "rst_pin": "PB1" },
+      "upload_methods": [
+        { "method": "probe-rs", "status": "experimental" }
+      ],
+      "default_upload_method": "probe-rs",
+      "status": "experimental",
+      "notes": "Not verified on hardware. LED and button from the board's silkscreen in the seller's photos; LED marked PC13 (active level assumed); the board has only RESET and BOOT0 buttons. The SDRAM is not set up. DEV_ID 0x450."
+    },
+    {
+      "id": "stm32h7r3z8-weact",
+      "display_name": "STM32H7R3Z8",
+      "chip": "STM32H7R3Z8",
+      "aliases": ["STM32H7R3Z8J6"],
+      "nicknames": ["WeAct H7R3"],
+      "features": [
+        { "kind": "external_flash", "value": "8 MB" },
+        { "kind": "microsd" },
+        { "kind": "usb", "value": "2 × USB-C" }
+      ],
+      "button": { "pin": "PC13", "active_low": false, "on_board": true },
+      "uart": { "peripheral": "USART1", "tx_pin": "PA9", "rx_pin": "PA10" },
+      "i2c": { "peripheral": "I2C1", "scl_pin": "PB6", "sda_pin": "PB7" },
+      "spi": { "peripheral": "SPI1", "sck_pin": "PA5", "mosi_pin": "PA7", "cs_pin": "PA4", "dc_pin": "PB0", "rst_pin": "PB1" },
+      "upload_methods": [
+        { "method": "probe-rs", "status": "experimental" }
+      ],
+      "default_upload_method": "probe-rs",
+      "status": "experimental",
+      "notes": "Not verified on hardware. Buttons NRST, BOOT0 and PC13 on the silkscreen (pressed = HIGH assumed); LED pin not known. Programs run from the 64 KB of internal flash; the external 8 MB flash is not set up. DEV_ID 0x485."
     }
   ]
 }

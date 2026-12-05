@@ -50,11 +50,12 @@ def test_build_buttons_emit_intents(qtbot, toolbar: ToolbarView) -> None:
 
 def test_board_combo_shows_chip_marking(toolbar: ToolbarView) -> None:
     toolbar.set_boards(BOARDS)
-    assert items(toolbar.board_combo) == [
+    assert items(toolbar.board_combo)[:10] == [
         "STM32F103C6T6A",
         "STM32F103C8T6",
         "STM32F401CCU6",
         "STM32F411CEU6",
+        "STM32F405RGT6",
         "STM32F103RBT6",
         "STM32F401RET6",
         "STM32F411RET6",

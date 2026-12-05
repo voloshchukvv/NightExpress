@@ -80,7 +80,7 @@ def test_full_wizard_flow_emits_request(qtbot, tmp_path: Path) -> None:
     picker = wizard.board_page.picker
     picker.search_edit.setText("F103C6T6A")  # search by the marking on the chip
     assert picker.current_board_id == "stm32f103c6-minimal"
-    assert "32 KB flash" in picker.details.text()
+    assert "Флеш (ROM)" in picker.details.text() and "32 KB" in picker.details.text()
     picker.search_edit.setText("ATmega328")
     assert picker.current_board_id is None and not wizard.board_page.isComplete()
     picker.search_edit.setText("")
@@ -279,7 +279,7 @@ def test_wizard_gitignore_option_and_board_details(qtbot, tmp_path: Path) -> Non
     wizard.next()
     # The board step describes the board itself, not what is wired to it or how it is flashed.
     details = wizard.board_page.picker.details.text()
-    assert "KB flash" in details
+    assert "Флеш (ROM)" in details
     for word in ("Світлодіод", "Кнопка", "Прошивання"):
         assert word not in details
     wizard.next()
@@ -290,3 +290,25 @@ def test_wizard_gitignore_option_and_board_details(qtbot, tmp_path: Path) -> Non
     with qtbot.waitSignal(wizard.create_requested) as blocker:
         wizard.accept()
     assert blocker.args[0].create_gitignore is False
+
+
+def test_the_board_card_says_what_the_board_has(qtbot, tmp_path: Path) -> None:
+    """Like the seller's picture: the clock, the memory and what is on the board."""
+    wizard = make_wizard(qtbot, tmp_path)
+    wizard.next()
+    picker = wizard.board_page.picker
+    picker.search_edit.setText("STM32H743VIT6")
+    details = picker.details.text()
+    for fact in (
+        "Cortex-M7, до 480 МГц",
+        "2 MB",
+        "512 KB",
+        "100",  # pins, from the letter V of the marking
+        "SPI-флеш 8 MB",
+        "QSPI-флеш 8 MB",
+        "Дисплей 0.96&quot; ST7735 TFT",
+        "Слот microSD",
+    ):
+        assert fact in details, fact
+    picker.search_edit.setText("Nucleo-F411RE")
+    assert "Вбудований ST-Link" in picker.details.text()

@@ -34,6 +34,7 @@ LUCIDE = (
     "terminal", "file-plus", "bug", "ellipsis", "file-text", "lock", "memory-stick",
     "folder-plus", "wrap-text", "copy", "chevron-up", "pause", "save", "external-link",
     "lightbulb", "message-square-text", "mouse-pointer-click", "circle-dashed", "folder-x",
+    "redo-dot", "arrow-down-to-dot", "arrow-up-from-dot", "rotate-ccw",
 )  # fmt: skip
 SIMPLE_ICONS = ("rust",)
 

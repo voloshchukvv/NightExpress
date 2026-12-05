@@ -2,7 +2,7 @@
 # The default theme.
 
 id = "graphite"
-name = { uk = "Графіт", en = "Graphite", es = "Grafito", fr = "Graphite", de = "Graphit" }
+name = { uk = "Графіт", en = "Graphite", es = "Grafito", fr = "Graphite", de = "Graphit", pt_BR = "Grafite", pl = "Grafit", zh_CN = "石墨" }
 dark = true
 
 # Black, red, green, yellow, blue, magenta, cyan, white — normal, then bright.

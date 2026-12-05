@@ -21,11 +21,13 @@ from nightexpress.i18n import N_, Text, _, live, on_change, redo_on_switch
 from nightexpress.models.entities import (
     BoardDefinition,
     BuildProfile,
+    DebugState,
     DfuDeviceInfo,
     ProbeInfo,
     SerialPortInfo,
     UploadTarget,
 )
+from nightexpress.views.formatting import native_shortcut
 from nightexpress.views.icons import LABEL_ICON_SIZE, icon, label_icon
 from nightexpress.views.theme import palette
 from nightexpress.views.widgets import ElidedComboBox
@@ -34,10 +36,18 @@ OPEN_OTHER = "__open_other__"
 VERIFY, UPLOAD = "verify", "upload"
 STOP_TEXT = N_("Зупинити")
 COMMAND_TEXTS = {VERIFY: N_("Зібрати"), UPLOAD: N_("Зібрати й прошити")}
+# (tooltip, shortcut in Qt's portable notation: Ctrl is ⌘ on macOS)
 COMMAND_TOOLTIPS = {
-    VERIFY: N_("Зібрати проєкт (⌘B / Ctrl+B)"),
-    UPLOAD: N_("Зібрати й прошити плату (⌘U / Ctrl+U)"),
+    # i18n: {key} is the keyboard shortcut as the system writes it: ⌘B on macOS, Ctrl+B on Windows.
+    VERIFY: (N_("Зібрати проєкт ({key})"), "Ctrl+B"),
+    # i18n: {key} is the keyboard shortcut as the system writes it: ⌘U on macOS, Ctrl+U on Windows.
+    UPLOAD: (N_("Зібрати й прошити плату ({key})"), "Ctrl+U"),
 }
+STOP_TOOLTIP = (
+    # i18n: {key} is the keyboard shortcut as the system writes it: ⌘. on macOS, Ctrl+. on Windows.
+    N_("Зупинити поточну операцію ({key})"),
+    "Ctrl+.",
+)
 NO_DEVICE_TEXT = N_("Вибрати пристрій")
 PROBES_HEADER = N_("Програматори")
 ADAPTERS_HEADER = N_("USB-TTL адаптери")
@@ -101,6 +111,7 @@ class ToolbarView(QWidget):
     port_selected = Signal(object)  # stable id or None
     rename_port_requested = Signal(str)  # stable id
     ports_refresh_requested = Signal()
+    debug_command = Signal(str)  # see main_window.DEBUG_COMMANDS
 
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
@@ -132,6 +143,31 @@ class ToolbarView(QWidget):
         self._running: str | None = None
         self._show_running()
 
+        # Debugging: one button to start; during a session the build buttons give way to the
+        # session's own (continue / pause, the steps, restart, stop).
+        self.debug_button = self._debug_tool("debug_start", "bug", palette.ACCENT_BRIGHT)
+        self.debug_button.setObjectName("debugButton")
+        self.debug_controls = QWidget(self)
+        self.debug_controls.setObjectName("debugControls")
+        controls = QHBoxLayout(self.debug_controls)
+        controls.setContentsMargins(0, 0, 0, 0)
+        controls.setSpacing(2)
+        self.debug_tools: dict[str, QToolButton] = {}
+        for name, icon_name, color in (
+            ("debug_start", "play", palette.ACCENT_BRIGHT),  # continue (pause while running)
+            ("step_over", "redo-dot", palette.TEXT),
+            ("step_in", "arrow-down-to-dot", palette.TEXT),
+            ("step_out", "arrow-up-from-dot", palette.TEXT),
+            ("debug_restart", "rotate-ccw", palette.TEXT),
+            ("debug_stop", "square", palette.ERROR),
+        ):
+            tool = self._debug_tool(name, icon_name, color)
+            self.debug_tools[name] = tool
+            controls.addWidget(tool)
+        self.debug_controls.hide()
+        self._debug_state = DebugState.IDLE
+        self._show_debug_tips()
+
         self.connection_button = QToolButton(self)
         self.connection_button.setObjectName("connectionButton")
         self.connection_button.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
@@ -151,6 +187,8 @@ class ToolbarView(QWidget):
         for combo in (self.project_combo, self.board_combo, self.target_combo, self.profile_combo):
             layout.addWidget(combo)
         layout.addStretch(1)
+        layout.addWidget(self.debug_controls)
+        layout.addWidget(self.debug_button)
         layout.addWidget(self.verify_button)
         layout.addWidget(self.upload_button)
         layout.addWidget(self.connection_button)
@@ -165,6 +203,61 @@ class ToolbarView(QWidget):
         self.set_profile(BuildProfile.RELEASE)
         # Registered last: the widths are measured after the texts above are redone.
         on_change(self, self._fit_after_switch, "fit")
+
+    def _debug_tool(self, name: str, icon_name: str, color: str) -> QToolButton:
+        tool = QToolButton(self)
+        tool.setIcon(icon(icon_name, color))
+        tool.setIconSize(QSize(18, 18))
+        tool.setAutoRaise(True)
+        tool.setCursor(Qt.CursorShape.PointingHandCursor)
+        tool.setProperty("command", name)
+        tool.clicked.connect(lambda: self.debug_command.emit(tool.property("command")))
+        return tool
+
+    def set_debug_state(self, state: DebugState) -> None:
+        """Show the session's buttons while it lasts; F5's button continues or pauses."""
+        self._debug_state = state
+        in_session = state.in_session
+        self.debug_controls.setVisible(in_session)
+        for widget in (self.debug_button, self.verify_button, self.upload_button):
+            widget.setVisible(not in_session)
+        for widget in (self.board_combo, self.profile_combo, self.project_combo):
+            widget.setEnabled(not in_session and not self._running)
+        stopped = state is DebugState.STOPPED
+        go = self.debug_tools["debug_start"]
+        go.setProperty("command", "debug_pause" if state is DebugState.RUNNING else "debug_start")
+        go.setIcon(
+            icon("pause", palette.TEXT)
+            if state is DebugState.RUNNING
+            else icon("play", palette.ACCENT_BRIGHT)
+        )
+        go.setEnabled(state in (DebugState.RUNNING, DebugState.STOPPED))
+        for name in ("step_over", "step_in", "step_out"):
+            self.debug_tools[name].setEnabled(stopped)
+        self._show_debug_tips()
+
+    @redo_on_switch
+    def _show_debug_tips(self) -> None:
+        running = self._debug_state is DebugState.RUNNING
+        tips = {
+            "debug_start": _("Пауза (F6)") if running else _("Продовжити (F5)"),
+            "step_over": _("Крок через рядок (F10)"),
+            "step_in": _("Крок у функцію (F11)"),
+            # i18n: {key} is the keyboard shortcut as the system writes it: ⇧F11 on macOS.
+            "step_out": _("Крок назовні ({key})").format(key=native_shortcut("Shift+F11")),
+            "debug_restart": _("Перезапустити налагодження"),
+            # i18n: {key} is the keyboard shortcut as the system writes it: ⇧F5 on macOS.
+            "debug_stop": _("Зупинити налагодження ({key})").format(
+                key=native_shortcut("Shift+F5")
+            ),
+        }
+        for name, tip in tips.items():
+            self.debug_tools[name].setToolTip(tip)
+            self.debug_tools[name].setAccessibleName(tip)
+        self.debug_button.setToolTip(
+            _("Налагодити (F5): зібрати, прошити через ST-Link і зупинитися на точках зупинки")
+        )
+        self.debug_button.setAccessibleName(_("Налагодити"))
 
     def _combo(self, width: int, tooltip: Text) -> QComboBox:
         combo = ElidedComboBox(self)
@@ -396,9 +489,8 @@ class ToolbarView(QWidget):
             button.setIcon(
                 label_icon("square", palette.ERROR) if stop else label_icon(icon_name, color)
             )
-            button.setToolTip(
-                _("Зупинити поточну операцію (⌘. / Ctrl+.)") if stop else _(COMMAND_TOOLTIPS[name])
-            )
+            tip, key = STOP_TOOLTIP if stop else COMMAND_TOOLTIPS[name]
+            button.setToolTip(_(tip).format(key=native_shortcut(key)))
             button.setProperty("running", stop)
             button.style().unpolish(button)
             button.style().polish(button)
@@ -421,6 +513,7 @@ class ToolbarView(QWidget):
             self.board_combo,
             self.target_combo,
             self.profile_combo,
+            self.debug_button,
             self.verify_button,
             self.upload_button,
             self.connection_button,

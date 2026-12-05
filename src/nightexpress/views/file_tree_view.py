@@ -6,7 +6,6 @@ handled by the controller (which also keeps the open editor tabs in step).
 
 from __future__ import annotations
 
-import sys
 from collections.abc import Iterable
 from pathlib import Path
 
@@ -42,7 +41,8 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from nightexpress.i18n import N_, _
+from nightexpress.i18n import _
+from nightexpress.views.formatting import REVEAL_TEXT
 from nightexpress.views.icons import file_icon, icon
 from nightexpress.views.theme import palette
 
@@ -54,13 +54,6 @@ BUILD_DIR_NAME = "target"
 SERVICE_NAMES = frozenset(
     {"Cargo.lock", ".gitignore", ".gitattributes", ".cargo", "rust-toolchain.toml"}
 )
-
-if sys.platform == "darwin":
-    REVEAL_TEXT = N_("Показати у Finder")
-elif sys.platform == "win32":
-    REVEAL_TEXT = N_("Показати у Провіднику")
-else:
-    REVEAL_TEXT = N_("Показати у файловому менеджері")
 
 _Index = QModelIndex | QPersistentModelIndex
 
@@ -356,7 +349,7 @@ class FileTreeView(QTreeView):
     def copy_path(self, path: Path, relative: bool = False) -> None:
         text = str(path)
         if relative and self._root is not None and path.is_relative_to(self._root):
-            text = path.relative_to(self._root).as_posix()
+            text = str(path.relative_to(self._root))
         QGuiApplication.clipboard().setText(text)
         self.path_copied.emit(text)
 

@@ -6,63 +6,92 @@ what happens. Edit-menu actions are the exception: they act on the editor direct
 
 from __future__ import annotations
 
-import sys
 import time
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from enum import Enum
 from pathlib import Path
 
-from PySide6.QtCore import QEvent, QObject, QProcess, QRect, QSize, Qt, QTimer, QUrl, Signal
-from PySide6.QtGui import QAction, QCloseEvent, QDesktopServices, QKeySequence, QShortcut
+from PySide6.QtCore import (
+    QEvent,
+    QPoint,
+    QProcess,
+    QRect,
+    Qt,
+    QTimer,
+    QUrl,
+    Signal,
+)
+from PySide6.QtGui import (
+    QAction,
+    QCloseEvent,
+    QDesktopServices,
+    QGuiApplication,
+    QKeySequence,
+    QShowEvent,
+)
 from PySide6.QtWidgets import (
     QApplication,
+    QDialog,
     QFileDialog,
     QFrame,
-    QHBoxLayout,
     QInputDialog,
-    QLabel,
     QMainWindow,
     QMenu,
     QMenuBar,
     QMessageBox,
     QSplitter,
     QStackedWidget,
-    QTabWidget,
     QToolButton,
     QVBoxLayout,
     QWidget,
 )
 
-from nightexpress.i18n import N_, Text, _, live, ngettext, pgettext, redo_on_switch, resolve
+from nightexpress import system
+from nightexpress.i18n import N_, Text, _, live, redo_on_switch, resolve
 from nightexpress.models.entities import (
     BoardDefinition,
     ChipDefinition,
+    DebugState,
     ExampleDefinition,
     RecentProject,
     UploadMethod,
 )
 from nightexpress.models.entities.font import FontArea
+from nightexpress.models.entities.project import WorkspacePackage
 from nightexpress.models.state import Screen
 from nightexpress.views import formatting
+from nightexpress.views.action_state import EXCLUSIVE_ACTIONS, ActionContext, action_states
 from nightexpress.views.board_picker import SearchFunction
+from nightexpress.views.bottom_panel_view import (
+    BUILD_TAB,
+    DEBUG_TAB,
+    FLASH_TAB,
+    PROBLEMS_TAB,
+    UART_TAB,
+    BottomPanelView,
+)
 from nightexpress.views.dialogs.about_dialog import AboutDialog
 from nightexpress.views.dialogs.board_chooser import BoardChooserDialog
 from nightexpress.views.dialogs.boot_mode_dialog import BootModeDialog
+from nightexpress.views.dialogs.help_dialog import HelpDialog
 from nightexpress.views.dialogs.quick_open import QuickOpenDialog
 from nightexpress.views.dialogs.settings_dialog import SettingsDialog
 from nightexpress.views.dialogs.shortcuts_dialog import ShortcutsDialog
 from nightexpress.views.editor.editor_tabs import EditorTabsView
 from nightexpress.views.editor.monaco_editor import EditorAction, MonacoEditor
 from nightexpress.views.file_tree_view import FileTreeView
+from nightexpress.views.formatting import native_shortcut
 from nightexpress.views.header_bar import HeaderBar
-from nightexpress.views.icons import badged_icon, icon
-from nightexpress.views.panels.log_toolbar import LogToolbar
-from nightexpress.views.panels.output_panel import OutputPanel
-from nightexpress.views.panels.problems_panel import ProblemsPanel
-from nightexpress.views.panels.rtt_panel import RttPanel
+from nightexpress.views.mac_window import (
+    extend_into_title_bar,
+    make_unified_title_bar,
+    set_title_bar_toolbar_visible,
+    traffic_lights_end,
+    uses_title_bar,
+)
+from nightexpress.views.menu_spec import MENUS, SEPARATOR, Item, Submenu
 from nightexpress.views.panels.target_panel import TargetPanel
-from nightexpress.views.panels.terminal_panel import TerminalView
-from nightexpress.views.panels.uart_panel import UartPanel
+from nightexpress.views.status_bar_view import StatusBarView
 from nightexpress.views.theme import palette
 from nightexpress.views.tips import Tip, TipTour, widget_rect
 from nightexpress.views.toast import Toast, ToastHost, ToastKind
@@ -70,16 +99,9 @@ from nightexpress.views.toolbar_view import ToolbarView
 from nightexpress.views.welcome_view import WelcomeView
 from nightexpress.views.widgets import (
     ActivityBar,
-    ClickableLabel,
     Panel,
-    Separator,
-    Spinner,
-    icon_label,
-    set_icon,
 )
 
-# Control+Tab on every platform: Qt calls the macOS Control key "Meta".
-NEXT_TAB_SHORTCUT = "Meta+Tab" if sys.platform == "darwin" else "Ctrl+Tab"
 COMMAND_DEBOUNCE_S = 0.3  # a shortcut may reach both Qt and Monaco; act on it once
 # Commands pressed in series (and auto-repeated while the key is held): only the echo of the
 # same key press, which arrives within milliseconds, is dropped.
@@ -88,12 +110,16 @@ REPEATABLE_COMMANDS = frozenset(
 )
 REPEATABLE_DEBOUNCE_S = 0.02
 
-PROBLEMS_TAB, BUILD_TAB, FLASH_TAB, UART_TAB, RTT_TAB, TERMINAL_TAB = range(6)
-# How the bottom tabs are remembered between runs (by name: indexes move when a tab is added).
-TAB_NAMES = ("problems", "build", "flash", "uart", "rtt", "terminal")
-# The tabs before the RTT tab existed, for layouts saved by index.
-_LEGACY_TABS = (PROBLEMS_TAB, BUILD_TAB, FLASH_TAB, UART_TAB, TERMINAL_TAB)
-TAB_ICONS = ("triangle-alert", "hammer", "download", "square-terminal", "file-text", "terminal")
+# The debugger's commands (the Debug menu, its keys and the toolbar's debug buttons).
+DEBUG_COMMANDS = (
+    "debug_start",  # F5: start debugging, or continue when stopped
+    "debug_stop",
+    "debug_restart",
+    "debug_pause",
+    "step_over",
+    "step_in",
+    "step_out",
+)
 
 
 class SaveChoice(Enum):
@@ -107,12 +133,7 @@ EDITOR_MIN_WIDTH = 520
 EDITOR_MIN_HEIGHT = 320  # the editor row; the bottom panel gives way before it
 
 
-def native_shortcut(sequence: QKeySequence | str) -> str:
-    """⌘B on macOS, Ctrl+B elsewhere."""
-    return QKeySequence(sequence).toString(QKeySequence.SequenceFormat.NativeText)
-
-
-_MAC = sys.platform == "darwin"
+_MAC = system.IS_MAC
 # Keys handled inside Monaco and xterm.js (not menu actions), shown on the shortcuts page.
 EDITOR_SHORTCUTS = [
     (N_("Знайти"), native_shortcut("Ctrl+F")),
@@ -142,6 +163,8 @@ class MainWindow(QMainWindow):
     close_project_requested = Signal()
     new_file_requested = Signal()
     quick_open_requested = Signal()  # "Go to file…"
+    project_search_requested = Signal(bool)  # show search, optionally with replacement
+    workspace_package_requested = Signal()
     file_chosen = Signal(object)  # Path picked in the quick-open list
     save_requested = Signal()
     save_all_requested = Signal()
@@ -151,7 +174,11 @@ class MainWindow(QMainWindow):
     serial_monitor_requested = Signal()
     clean_requested = Signal()
     change_board_requested = Signal()
-    add_peripheral_requested = Signal()  # Build → Add peripheral…
+    add_module_requested = Signal()  # Build → Add module…
+    debug_command = Signal(str)  # one of DEBUG_COMMANDS
+    breakpoint_toggle_requested = Signal(object, int)  # Path, 1-based line (F9 at the cursor)
+    breakpoints_moved = Signal(object, object)  # Path, lines: an edit moved them with the code
+    breakpoints_clear_requested = Signal()
     stop_requested = Signal()
     reveal_project_requested = Signal()
     external_terminal_requested = Signal()  # open the OS terminal in the project folder
@@ -172,6 +199,15 @@ class MainWindow(QMainWindow):
         editor: MonacoEditor | None = None,
     ) -> None:
         super().__init__(parent)
+        # macOS: the menus go to the system menu bar and the header row is the title bar. Set
+        # first: Qt calls changeEvent while the window is still being built.
+        self._in_title_bar = uses_title_bar()
+        self._debug_state = DebugState.IDLE
+        self._has_project = False
+        self._busy = False
+        self._cursor_line = 1  # of the active file, for F9 from the menu
+        self.help_dialog: HelpDialog | None = None
+        self._title_bar_made = False
         self.setObjectName("MainWindow")
         self._app_name = app_name
         self._version = version
@@ -186,7 +222,9 @@ class MainWindow(QMainWindow):
 
         self.menu_bar = QMenuBar(self)
         self._build_menus()
-        self.header = HeaderBar(app_name, self.menu_bar, self)
+        if self._in_title_bar:
+            extend_into_title_bar(self)
+        self.header = HeaderBar(app_name, self.menu_bar, self, in_title_bar=self._in_title_bar)
         self.header.home_button.clicked.connect(self.home_requested)
         self.setMenuWidget(self.header)
 
@@ -206,8 +244,17 @@ class MainWindow(QMainWindow):
         self.stack.addWidget(self.editor_page)
         self.setCentralWidget(self.stack)
 
-        self._build_status_bar(version)
-        self.toasts = ToastHost(self, lambda: self.statusBar().height())
+        self.status_bar = StatusBarView(f"{app_name} {version}", self)
+        self.setStatusBar(self.status_bar)
+        self.status_bar.tools_clicked.connect(self.tools_dialog_requested)
+        self.status_bar.device_clicked.connect(self.show_device_menu)
+        self.status_bar.problems_clicked.connect(self.show_problems)
+        self.status_bar.cursor_clicked.connect(
+            lambda: self.editor_tabs.trigger_action(EditorAction.GO_TO_LINE)
+        )
+        self.status_bar.activity_clicked.connect(self.show_bottom_tab)
+        self.set_connection(None)
+        self.toasts = ToastHost(self, lambda: self.status_bar.height())
         self.set_screen(Screen.WELCOME)
         self.set_project(None, None)
 
@@ -221,6 +268,7 @@ class MainWindow(QMainWindow):
         self.toolbar.verify_requested.connect(lambda: self._command("verify"))
         self.toolbar.upload_requested.connect(lambda: self._command("upload"))
         self.toolbar.stop_requested.connect(self.stop_requested)
+        self.toolbar.debug_command.connect(self._command)
         self.activity_bar = ActivityBar(page)
         self.toolbar.open_project_requested.connect(self.open_project_requested)
         self.toolbar.project_selected.connect(self.open_recent_requested)
@@ -267,9 +315,12 @@ class MainWindow(QMainWindow):
 
         self.editor_tabs = EditorTabsView(page, editor)
         self.editor_tabs.command_requested.connect(self._command)
+        # A click next to a line number, or F9 inside the editor (it knows the cursor line).
+        self.editor_tabs.breakpoint_toggled.connect(self._toggle_breakpoint)
+        self.editor_tabs.breakpoints_moved.connect(self.breakpoints_moved)
         self.editor_tabs.cursor_moved.connect(self.set_cursor_position)
         self.editor_tabs.editing_changed.connect(
-            lambda editing: self._show_cursor_position(
+            lambda editing: self.status_bar.show_cursor_position(
                 editing and self.current_screen is Screen.EDITOR
             )
         )
@@ -293,62 +344,24 @@ class MainWindow(QMainWindow):
         )
         self.target_panel = Panel(N_("Ціль"), self.target_view, page)
 
-        self.problems_panel = ProblemsPanel(page)
+        self.bottom_panel = BottomPanelView(page)
+        bottom = self.bottom_panel
+        # The panels stay reachable from the window: the controllers fill them.
+        self.problems_panel = bottom.problems_panel
+        self.output_panel = bottom.output_panel
+        self.flash_panel = bottom.flash_panel
+        self.uart_panel = bottom.uart_panel
+        self.rtt_panel = bottom.rtt_panel
+        self.debug_panel = bottom.debug_panel
+        self.terminal_panel = bottom.terminal_panel
         self.problems_panel.counts_changed.connect(self.set_problem_counts)
-        self.output_panel = OutputPanel(page)
-        self.flash_panel = OutputPanel(page)
-        self.uart_panel = UartPanel(page)
-        self.rtt_panel = RttPanel(page)
         self.problems_panel.code_help_requested.connect(self.open_url)
-        self.terminal_panel = TerminalView(page)
         self.terminal_panel.command_requested.connect(self._command)
         self.terminal_panel.copied.connect(lambda: self.show_message(_("Скопійовано")))
-        self.bottom_tabs = QTabWidget(page)
-        self.bottom_tabs.setObjectName("bottomTabs")
-        self.bottom_tabs.setDocumentMode(True)
-        # macOS draws a light "base" line along a document-mode tab bar (and again, at another
-        # height, behind the corner toolbar); the design has only the pane's own top border.
-        self.bottom_tabs.tabBar().setDrawBase(False)
-        self.bottom_tabs.setIconSize(QSize(16, 16))
-        for widget, icon_name, title in (
-            (self.problems_panel, "triangle-alert", N_("Проблеми")),
-            (self.output_panel, "hammer", N_("Збірка")),
-            (self.flash_panel, "download", N_("Прошивання")),
-            (self.uart_panel, "square-terminal", "UART"),
-            (self.rtt_panel, TAB_ICONS[RTT_TAB], "RTT"),
-            (self.terminal_panel, "terminal", N_("Термінал")),
-        ):
-            index = self.bottom_tabs.addTab(widget, icon(icon_name, palette.TEXT_MUTED), "")
-            live(self.bottom_tabs.setTabText, title, index)
-        self.bottom_tabs.setCurrentIndex(BUILD_TAB)
-        self._tab_badges: dict[int, bool] = {}  # tab index -> is it an error
-        self.bottom_tabs.currentChanged.connect(self._clear_tab_badge)
-        self._logs = {
-            BUILD_TAB: self.output_panel,
-            FLASH_TAB: self.flash_panel,
-            UART_TAB: self.uart_panel.output,
-            RTT_TAB: self.rtt_panel.output,
-        }
-        self.log_toolbar = LogToolbar(self.bottom_tabs)
-        self.log_toolbar.clear_requested.connect(self._clear_current_log)
-        self.log_toolbar.copied.connect(lambda: self.show_message(_("Журнал скопійовано")))
-        # Not a corner widget: the macOS style shifts corner widgets ~13 px down, below the tab
-        # titles. The toolbar sits on the right end of the tab row, placed by _place_log_toolbar.
-        self.bottom_tabs.installEventFilter(self)
-        self.log_toolbar.installEventFilter(self)
-        self.bottom_tabs.currentChanged.connect(self._retarget_log_toolbar)
-        self._retarget_log_toolbar(self.bottom_tabs.currentIndex())
-        for log in self._logs.values():
-            find = QShortcut(QKeySequence(QKeySequence.StandardKey.Find), log)
-            find.setContext(Qt.ShortcutContext.WidgetWithChildrenShortcut)
-            find.activated.connect(self.log_toolbar.open_search)
-        # A double click on the tab row gives the panel the whole height (and back).
-        self.bottom_tabs.tabBar().installEventFilter(self)
-        self.bottom_panel = QFrame(page)
-        self.bottom_panel.setObjectName("panel")
-        bottom_layout = QVBoxLayout(self.bottom_panel)
-        bottom_layout.setContentsMargins(1, 1, 1, 1)
-        bottom_layout.addWidget(self.bottom_tabs)
+        bottom.message.connect(self.show_message)
+        bottom.maximize_toggled.connect(
+            lambda: self.set_bottom_maximized(not self.bottom_maximized)
+        )
 
         self.top_splitter = QSplitter(Qt.Orientation.Horizontal, page)
         for widget in (self.project_panel, self.editor_panel, self.target_panel):
@@ -379,41 +392,6 @@ class MainWindow(QMainWindow):
         layout.addWidget(self.main_splitter, 1)
         return page
 
-    def _retarget_log_toolbar(self, index: int) -> None:
-        tool_targets = {PROBLEMS_TAB: self.problems_panel, TERMINAL_TAB: self.terminal_panel}
-        self.log_toolbar.set_target(self._logs.get(index) or tool_targets.get(index))
-
-    def _clear_current_log(self) -> None:
-        index = self.bottom_tabs.currentIndex()
-        if index == UART_TAB:
-            self.uart_panel.clear_requested.emit()  # the monitor model owns that text
-            self.uart_panel.clear_output()
-        elif index == TERMINAL_TAB:
-            self.terminal_panel.clear()
-        elif index in self._logs:
-            self._logs[index].clear()
-
-    def eventFilter(self, watched: QObject, event: QEvent) -> bool:  # noqa: N802
-        kind = event.type()
-        if watched is self.bottom_tabs.tabBar() and kind is QEvent.Type.MouseButtonDblClick:
-            self.set_bottom_maximized(not self.bottom_maximized)
-            return True
-        if (watched is self.bottom_tabs and kind in (QEvent.Type.Resize, QEvent.Type.Show)) or (
-            watched is self.log_toolbar and kind is QEvent.Type.LayoutRequest  # search opened
-        ):
-            self._place_log_toolbar()
-        return super().eventFilter(watched, event)
-
-    def _place_log_toolbar(self) -> None:
-        """Right end of the bottom tab row, vertically centred on the tab titles."""
-        tabs = self.bottom_tabs.tabBar()
-        hint = self.log_toolbar.sizeHint()
-        left = self.bottom_tabs.width() - hint.width()
-        # In a narrow window the tabs give way (scroll buttons) instead of hiding under it.
-        tabs.setMaximumWidth(max(left, 0))
-        self.log_toolbar.setGeometry(left, 0, hint.width(), max(tabs.height(), hint.height()))
-        self.log_toolbar.raise_()
-
     @property
     def bottom_maximized(self) -> bool:
         return self.top_splitter.isHidden()
@@ -426,84 +404,6 @@ class MainWindow(QMainWindow):
         if maximized:
             self.bottom_panel.setVisible(True)
             self.actions_by_name["toggle_bottom"].setChecked(True)
-
-    def _build_status_bar(self, version: str) -> None:
-        bar = self.statusBar()
-        bar.setSizeGripEnabled(False)
-        self._version_label = QLabel(f"{self._app_name} {version}", self)
-        self._version_separator = Separator(parent=self)
-        self.tools_icon = icon_label("rust", 20, palette.TEXT, self)
-        self.tools_status = ClickableLabel("", self)
-        live(self.tools_status.setText, N_("Rust: перевірка…"))
-        self.tools_status.set_clickable(True)
-        live(self.tools_status.setToolTip, N_("Показати стан інструментів Rust"))
-        self.tools_status.clicked.connect(self.tools_dialog_requested)
-        self.activity_spinner = Spinner(16, self)
-        self.activity_status = ClickableLabel("", self)
-        self.activity_status.setObjectName("activityStatus")
-        self.activity_status.clicked.connect(self._on_activity_clicked)
-        self._activity_tab: int | None = None
-        self._activity_timer = QTimer(self, singleShot=True)
-        self._activity_timer.timeout.connect(self._clear_activity)
-
-        self.connection_icon = icon_label("link", 18, palette.TEXT_MUTED, self)
-        self.connection_dot = QLabel("●", self)
-        self.connection_dot.setObjectName("connectionDot")
-        self.connection_status = ClickableLabel("—", self)
-        self.connection_status.setObjectName("connectionStatus")
-        self.connection_status.set_clickable(True)
-        live(self.connection_status.setToolTip, N_("Вибрати пристрій для прошивання"))
-        self.connection_status.clicked.connect(self.show_device_menu)
-        self._problems_separator = Separator(parent=self)
-        self.problems_icon = icon_label("circle-check", 20, palette.SUCCESS, self)
-        self.problems_status = ClickableLabel("", self)
-        live(self.problems_status.setText, N_("0 помилок"))
-        self.problems_status.set_clickable(True)
-        live(self.problems_status.setToolTip, N_("Показати вкладку «Проблеми»"))
-        self.problems_status.clicked.connect(self.show_problems)
-        # "Ln 17, Col 9" of the active file; hidden while no file is open.
-        self.cursor_status = ClickableLabel("", self)
-        self.cursor_status.set_clickable(True)
-        live(self.cursor_status.setToolTip, N_("Перейти до рядка…"))
-        self.cursor_status.clicked.connect(
-            lambda: self.editor_tabs.trigger_action(EditorAction.GO_TO_LINE)
-        )
-        self._cursor_separator = Separator(parent=self)
-
-        left = QWidget(self)
-        left_layout = QHBoxLayout(left)
-        left_layout.setContentsMargins(10, 4, 0, 4)
-        left_layout.setSpacing(10)
-        for widget in (
-            self._version_label,
-            self._version_separator,
-            self.tools_icon,
-            self.tools_status,
-        ):
-            left_layout.addWidget(widget)
-        bar.addWidget(left)
-
-        right = QWidget(self)
-        right_layout = QHBoxLayout(right)
-        right_layout.setContentsMargins(0, 4, 10, 4)
-        right_layout.setSpacing(10)
-        right_layout.addWidget(self.activity_spinner)
-        right_layout.addWidget(self.activity_status)
-        right_layout.addSpacing(10)
-        for widget in (
-            self.cursor_status,
-            self._cursor_separator,
-            self.connection_icon,
-            self.connection_dot,
-            self.connection_status,
-            self._problems_separator,
-            self.problems_icon,
-            self.problems_status,
-        ):
-            right_layout.addWidget(widget)
-        bar.addPermanentWidget(right)
-        self.set_connection(None)
-        self._show_cursor_position(False)
 
     def _action(
         self,
@@ -531,217 +431,56 @@ class MainWindow(QMainWindow):
         return menu
 
     def _build_menus(self) -> None:
-        bar = self.menu_bar
-        a: dict[str, QAction] = {}
-        self.actions_by_name = a
-
-        file_menu = self._menu(bar, N_("Файл"))
-        a["new"] = self._action(
-            file_menu, N_("Новий проєкт…"), self.new_project_requested, QKeySequence.StandardKey.New
-        )
-        a["open"] = self._action(
-            file_menu,
-            N_("Відкрити проєкт…"),
-            self.open_project_requested,
-            QKeySequence.StandardKey.Open,
-        )
-        self.recent_menu = self._menu(file_menu, N_("Недавні проєкти"))
-        self.examples_menu = self._menu(file_menu, N_("Приклади"))
-        self.examples_menu.setToolTipsVisible(True)  # descriptions of the examples
+        """The menu bar from views/menu_spec.py; each action is kept under its key."""
+        self.actions_by_name: dict[str, QAction] = {}
+        self._editor_menus: list[QMenu] = []  # hidden on the start screen
+        for spec in MENUS:
+            menu = self._menu(self.menu_bar, spec.title)
+            menu.setToolTipsVisible(spec.tooltips)
+            if spec.attr is not None:
+                setattr(self, spec.attr, menu)
+            if spec.editor_only:
+                self._editor_menus.append(menu)
+            for entry in spec.items:
+                if entry is SEPARATOR:
+                    menu.addSeparator()
+                elif isinstance(entry, Submenu):
+                    submenu = self._menu(menu, entry.title)
+                    submenu.setToolTipsVisible(entry.tooltips)
+                    setattr(self, entry.attr, submenu)
+                else:
+                    self.actions_by_name[entry.key] = self._menu_action(menu, entry)
         self.set_examples([], None)
-        file_menu.addSeparator()
-        a["new_file"] = self._action(file_menu, N_("Новий файл…"), self.new_file_requested)
-        a["quick_open"] = self._action(
-            file_menu, N_("Перейти до файлу…"), lambda: self._command("quick_open"), "Ctrl+P"
-        )
-        a["save"] = self._action(
-            file_menu, N_("Зберегти"), lambda: self._command("save"), QKeySequence.StandardKey.Save
-        )
-        a["save_all"] = self._action(
-            file_menu, N_("Зберегти все"), lambda: self._command("save_all"), "Ctrl+Shift+S"
-        )
-        a["close_tab"] = self._action(
-            file_menu, N_("Закрити вкладку"), lambda: self._command("close_tab"), "Ctrl+W"
-        )
-        a["close_project"] = self._action(
-            file_menu, N_("Закрити проєкт"), self.close_project_requested
-        )
-        file_menu.addSeparator()
-        a["settings"] = self._action(
-            file_menu, N_("Налаштування…"), self.settings_requested, "Ctrl+,",
-            QAction.MenuRole.PreferencesRole,
-        )  # fmt: skip
-        a["quit"] = self._action(
-            file_menu,
-            N_("Вихід"),
-            self.close,
-            QKeySequence.StandardKey.Quit,
-            QAction.MenuRole.QuitRole,
-        )
 
-        self.edit_menu = self._menu(bar, N_("Правка"))
-        # No shortcuts here: Monaco handles the editing keys itself when it has focus.
-        for text, action in (
-            (lambda: pgettext("undo", "Скасувати"), EditorAction.UNDO),
-            (N_("Повторити"), EditorAction.REDO),
-            (None, None),
-            (N_("Вирізати"), EditorAction.CUT),
-            (N_("Копіювати"), EditorAction.COPY),
-            (N_("Вставити"), EditorAction.PASTE),
-            (N_("Виділити все"), EditorAction.SELECT_ALL),
-            (None, None),
-            (N_("Знайти…"), EditorAction.FIND),
-            (N_("Замінити…"), EditorAction.REPLACE),
-            (N_("Перейти до рядка…"), EditorAction.GO_TO_LINE),
-            (N_("Закоментувати рядок"), EditorAction.TOGGLE_COMMENT),
-            (None, None),
-            (N_("Палітра команд…"), EditorAction.COMMAND_PALETTE),
-        ):
-            if text is None or action is None:
-                self.edit_menu.addSeparator()
-                continue
-            a[f"edit:{action.name.lower()}"] = self._action(
-                self.edit_menu,
-                text,
-                lambda _=False, act=action: self.editor_tabs.trigger_action(act),
-            )
-        self.edit_menu.addSeparator()
-        # rustfmt, not Monaco: Monaco has no Rust formatter. The key reaches us from Monaco too.
-        a["format"] = self._action(
-            self.edit_menu,
-            N_("Форматувати документ"),
-            lambda: self._command("format"),
-            "Shift+Alt+F",
-        )
-
-        self.view_menu = self._menu(bar, N_("Перегляд"))
-        a["home"] = self._action(self.view_menu, N_("Початковий екран"), self.home_requested)
-        a["focus_tree"] = self._action(
-            self.view_menu,
-            N_("Перейти до дерева файлів"),
-            lambda: self._command("focus_tree"),
-            "Ctrl+1",
-        )
-        self.view_menu.addSeparator()
-        for key, text in (
-            ("toggle_project", N_("Панель «Проєкт»")),
-            ("toggle_target", N_("Панель «Ціль»")),
-            ("toggle_bottom", N_("Нижня панель")),
-        ):
-            a[key] = self._action(
-                self.view_menu, text, lambda checked, k=key: self._toggle_panel(k, checked)
-            )
-            a[key].setCheckable(True)
-            a[key].setChecked(True)
-        a["toggle_bottom"].setShortcut(QKeySequence("Ctrl+J"))
-        self.view_menu.addSeparator()
-        a["next_tab"] = self._action(
-            self.view_menu,
-            N_("Наступна вкладка"),
-            lambda: self._command("next_tab"),
-            NEXT_TAB_SHORTCUT,
-        )
-        a["previous_tab"] = self._action(
-            self.view_menu,
-            N_("Попередня вкладка"),
-            lambda: self._command("previous_tab"),
-            f"Shift+{NEXT_TAB_SHORTCUT}",
-        )
-        self.view_menu.addSeparator()
-        for key, text, tab in (("show_problems", N_("Проблеми"), PROBLEMS_TAB),
-                               ("show_build", N_("Збірка"), BUILD_TAB),
-                               ("show_flash", N_("Прошивання"), FLASH_TAB),
-                               ("show_uart", "UART", UART_TAB),
-                               ("show_rtt", "RTT", RTT_TAB),
-                               ("show_terminal", N_("Термінал"), TERMINAL_TAB)):  # fmt: skip
-            a[key] = self._action(
-                self.view_menu, text, lambda _=False, i=tab: self.show_bottom_tab(i)
-            )
-        self.view_menu.addSeparator()
-        a["next_problem"] = self._action(
-            self.view_menu, N_("Наступна проблема"), lambda: self._command("next_problem"), "F8"
-        )
-        a["previous_problem"] = self._action(
-            self.view_menu,
-            N_("Попередня проблема"),
-            lambda: self._command("previous_problem"),
-            "Shift+F8",
-        )
-        self.view_menu.addSeparator()
-        a["zoom_in"] = self._action(
-            self.view_menu, N_("Збільшити шрифт"), lambda: self._command("zoom_in"), "Ctrl+="
-        )
-        # Cmd+= is what people press; Cmd++ (with Shift) and the keypad plus work too.
-        a["zoom_in"].setShortcuts([QKeySequence("Ctrl+="), QKeySequence("Ctrl++")])
-        a["zoom_out"] = self._action(
-            self.view_menu, N_("Зменшити шрифт"), lambda: self._command("zoom_out"), "Ctrl+-"
-        )
-        a["zoom_reset"] = self._action(
-            self.view_menu,
-            N_("Звичайний розмір шрифту"),
-            lambda: self._command("zoom_reset"),
-            "Ctrl+0",
-        )
-
-        self.build_menu = self._menu(bar, N_("Збірка"))
-        a["verify"] = self._action(
-            self.build_menu, N_("Зібрати"), lambda: self._command("verify"), "Ctrl+B"
-        )
-        a["upload"] = self._action(
-            self.build_menu, N_("Зібрати й прошити"), lambda: self._command("upload"), "Ctrl+U"
-        )
-        a["stop"] = self._action(self.build_menu, N_("Зупинити"), self.stop_requested, "Ctrl+.")
-        a["stop"].setEnabled(False)
-        self.build_menu.addSeparator()
-        a["clean"] = self._action(self.build_menu, N_("Очистити збірку"), self.clean_requested)
-        a["change_board"] = self._action(
-            self.build_menu, N_("Змінити плату…"), self.change_board_requested
-        )
-        a["add_peripheral"] = self._action(
-            self.build_menu, N_("Додати периферію…"), self.add_peripheral_requested
-        )
-        a["reveal"] = self._action(
-            self.build_menu, N_("Відкрити теку проєкту"), self.reveal_project_requested
-        )
-        a["external_terminal"] = self._action(
-            self.build_menu, N_("Відкрити в системному терміналі"), self.external_terminal_requested
-        )
-
-        self.debug_menu = self._menu(bar, N_("Налагодження"))
-        self.debug_menu.setToolTipsVisible(True)
-        a["debug_start"] = self._action(
-            self.debug_menu, N_("Почати налагодження (згодом)"), lambda: None, "F5"
-        )
-        a["debug_start"].setEnabled(False)
-        live(
-            a["debug_start"].setToolTip,
-            N_("Покрокове налагодження через probe-rs з'явиться після MVP"),
-        )
-        a["serial_monitor"] = self._action(
-            self.debug_menu,
-            N_("Монітор UART"),
-            lambda: self._command("serial_monitor"),
-            "Ctrl+Shift+M",
-        )
-
-        help_menu = self._menu(bar, N_("Довідка"))
-        a["help_stlink"] = self._action(
-            help_menu, N_("Як підключити ST-Link"), lambda: self.help_requested.emit("stlink")
-        )
-        a["help_usb_ttl"] = self._action(
-            help_menu, N_("Як підключити USB-TTL"), lambda: self.help_requested.emit("usb_ttl")
-        )
-        a["help_usb_dfu"] = self._action(
-            help_menu, N_("Як прошити через USB (DFU)"), lambda: self.help_requested.emit("usb_dfu")
-        )
-        a["shortcuts"] = self._action(help_menu, N_("Гарячі клавіші"), self.show_shortcuts)
-        a["check_tools"] = self._action(
-            help_menu, N_("Перевірити інструменти Rust…"), self.tools_dialog_requested
-        )
-        help_menu.addSeparator()
-        a["about"] = self._action(
-            help_menu, N_("Про програму"), self.about_requested, role=QAction.MenuRole.AboutRole
-        )
+    def _menu_action(self, menu: QMenu, item: Item) -> QAction:
+        """One menu action wired to what its Item says it does (see views/menu_spec.py)."""
+        args = item.args
+        slot: Callable[..., None]
+        if item.command is not None:
+            command = item.command
+            slot = lambda _=False: self._command(command)  # noqa: E731
+        elif item.signal is not None:
+            signal = getattr(self, item.signal)
+            slot = lambda _=False: signal.emit(*args)  # noqa: E731
+        elif item.slot is not None:
+            method = item.slot
+            # Looked up when triggered, not now: tests replace methods on the instance.
+            slot = lambda _=False: getattr(self, method)(*args)  # noqa: E731
+        elif item.editor is not None:
+            editor_action = item.editor
+            slot = lambda _=False: self.editor_tabs.trigger_action(editor_action)  # noqa: E731
+        else:  # a panel switch
+            key = item.key
+            slot = lambda checked: self._toggle_panel(key, checked)  # noqa: E731
+        action = self._action(menu, item.text, slot, role=item.role)
+        # A standard key the platform has no binding for (Quit off macOS) is no shortcut at all.
+        keys = [QKeySequence(shortcut) for shortcut in item.shortcuts]
+        action.setShortcuts([key for key in keys if not key.isEmpty()])
+        if item.toggle:
+            action.setCheckable(True)
+            action.setChecked(True)
+        action.setVisible(item.visible)
+        return action
 
     # --- commands --------------------------------------------------------------------------
 
@@ -752,7 +491,17 @@ class MainWindow(QMainWindow):
         if name == last_name and now - last_time < window:
             return
         self._last_command = (name, now)
-        handler = {
+        # Shortcuts pressed inside the editor arrive here even when the menu has them off: a
+        # build or a flash must not start while a debug session holds the probe.
+        if name in EXCLUSIVE_ACTIONS and self._debug_state.in_session:
+            return
+        handler = self._command_handlers().get(name)
+        if handler is not None:
+            handler()
+
+    def _command_handlers(self) -> dict[str, Callable[[], object]]:
+        """What each command does: from the menus, Monaco's keys and the terminal's."""
+        return {
             "save": self.save_requested.emit,
             "save_all": self.save_all_requested.emit,
             "format": self.format_requested.emit,
@@ -760,6 +509,8 @@ class MainWindow(QMainWindow):
             "upload": self.upload_requested.emit,
             "serial_monitor": self.serial_monitor_requested.emit,
             "quick_open": self.quick_open_requested.emit,
+            "project_search": lambda: self.project_search_requested.emit(False),
+            "project_replace": lambda: self.project_search_requested.emit(True),
             "close_tab": self._close_current_tab,
             "next_tab": lambda: self.editor_tabs.select_next(1),
             "previous_tab": lambda: self.editor_tabs.select_next(-1),
@@ -768,12 +519,47 @@ class MainWindow(QMainWindow):
             "zoom_in": lambda: self.font_size_step_requested.emit(self.focused_font_area(), 1),
             "zoom_out": lambda: self.font_size_step_requested.emit(self.focused_font_area(), -1),
             "zoom_reset": lambda: self.font_size_step_requested.emit(self.focused_font_area(), 0),
-            "find_in_panel": self.log_toolbar.open_search,  # Cmd+F inside the terminal
+            "find_in_panel": self.bottom_panel.log_toolbar.open_search,  # Cmd+F inside the terminal
             "next_problem": lambda: self.go_to_problem(1),
             "previous_problem": lambda: self.go_to_problem(-1),
-        }.get(name)
-        if handler is not None:
-            handler()
+            "toggle_breakpoint": self._toggle_breakpoint_at_cursor,
+            **{command: lambda c=command: self.debug_command.emit(c) for command in DEBUG_COMMANDS},
+        }
+
+    def _toggle_breakpoint_at_cursor(self) -> None:
+        path = self.editor_tabs.current_path
+        if path is not None and self.current_screen is Screen.EDITOR:
+            self._toggle_breakpoint(path, self._cursor_line)
+
+    def _toggle_breakpoint(self, path: Path, line: int) -> None:
+        """F9 reaches both the menu's shortcut and Monaco: toggle the line once."""
+        now = time.monotonic()
+        last = getattr(self, "_last_breakpoint_toggle", None)
+        if last is not None and last[:2] == (path, line) and now - last[2] < COMMAND_DEBOUNCE_S:
+            return
+        self._last_breakpoint_toggle = (path, line, now)
+        self.breakpoint_toggle_requested.emit(path, line)
+
+    # --- debugging --------------------------------------------------------------------------
+
+    def set_debug_state(self, state: DebugState) -> None:
+        """Which debugger commands make sense now; the toolbar shows the session's buttons."""
+        self._debug_state = state
+        live(
+            self.actions_by_name["debug_start"].setText,
+            N_("Продовжити") if state is DebugState.STOPPED else N_("Почати налагодження"),
+        )
+        self._refresh_actions()
+        self.toolbar.set_debug_state(state)
+
+    def _refresh_actions(self) -> None:
+        """Apply the availability rules (views/action_state.py) to the menu actions."""
+        context = ActionContext(self._has_project, self._busy, self._debug_state)
+        for name, enabled in action_states(context).items():
+            self.actions_by_name[name].setEnabled(enabled)
+
+    def show_debug_tab(self) -> None:
+        self.show_bottom_tab(DEBUG_TAB)
 
     def _close_current_tab(self) -> None:
         path = self.editor_tabs.current_path
@@ -805,7 +591,7 @@ class MainWindow(QMainWindow):
             "top": self.top_splitter.sizes(),
             "main": main,
             "panels": {key: self.actions_by_name[key].isChecked() for key in self.PANEL_KEYS},
-            "bottom_tab": TAB_NAMES[self.bottom_tabs.currentIndex()],
+            "bottom_tab": self.bottom_panel.current_tab_name(),
         }
 
     def restore_layout(self, state: dict[str, object]) -> None:
@@ -833,11 +619,7 @@ class MainWindow(QMainWindow):
                 visible = panels.get(key)
                 if isinstance(visible, bool) and visible != self.actions_by_name[key].isChecked():
                     self.actions_by_name[key].trigger()
-        tab = state.get("bottom_tab")
-        if isinstance(tab, str) and tab in TAB_NAMES:
-            self.bottom_tabs.setCurrentIndex(TAB_NAMES.index(tab))
-        elif isinstance(tab, int) and 0 <= tab < len(_LEGACY_TABS):
-            self.bottom_tabs.setCurrentIndex(_LEGACY_TABS[tab])
+        self.bottom_panel.select_tab_name(state.get("bottom_tab"))
 
     def _toggle_panel(self, key: str, visible: bool) -> None:
         panel = {
@@ -857,23 +639,9 @@ class MainWindow(QMainWindow):
         self.header.set_above_sidebar(not editor)
         # The start screen has only the menus that do something there ("File", "Help"), and
         # a simpler status bar. A hidden menu's shortcuts are off too.
-        for menu in (self.edit_menu, self.view_menu, self.build_menu, self.debug_menu):
+        for menu in self._editor_menus:
             menu.menuAction().setVisible(editor)
-        self._version_label.setVisible(not editor)
-        self._version_separator.setVisible(not editor)
-        for widget in (
-            self.activity_spinner,
-            self.activity_status,
-            self.connection_icon,
-            self.connection_dot,
-            self.connection_status,
-            self._problems_separator,
-            self.problems_icon,
-            self.problems_status,
-        ):
-            widget.setVisible(editor)
-        self._show_cursor_position(editor and self.editor_tabs.is_editing)
-        self._refresh_tools_icon()
+        self.status_bar.set_screen(editor, self.editor_tabs.is_editing)
 
     @property
     def current_screen(self) -> Screen:
@@ -888,10 +656,40 @@ class MainWindow(QMainWindow):
         self.editor_tabs.markdown_preview.set_project_root(root)
         self.target_view.set_last_upload(None)
         self._has_project = root is not None
-        for key in ("save", "save_all", "close_project", "verify", "upload", "reveal", "clean",
-                    "change_board", "add_peripheral", "external_terminal", "format",
-                    "new_file", "quick_open", "close_tab", "next_tab", "previous_tab"):  # fmt: skip
-            self.actions_by_name[key].setEnabled(root is not None)
+        self.set_debug_state(self._debug_state)  # re-applies the action rules
+
+    def set_workspace_package(self, name: str | None) -> None:
+        self._workspace_package_name = name
+        action = self.actions_by_name["workspace_package"]
+        action.setVisible(name is not None)
+        live(action.setText, lambda: _("Пакет workspace: {name}…").format(name=name))
+        root = self.file_tree.root
+        index = self.toolbar.project_combo.findData(root)
+        if root is not None and index >= 0:
+            self.toolbar.project_combo.setItemText(
+                index, f"{name} / {root.name}" if name else root.name
+            )
+
+    def ask_workspace_package(
+        self,
+        root: Path,
+        packages: Sequence[WorkspacePackage],
+        current: Path | None = None,
+    ) -> Path | None:
+        labels = [
+            f"{p.name} — {p.path.relative_to(root) if p.path.is_relative_to(root) else p.path}"
+            for p in packages
+        ]
+        index = next((i for i, p in enumerate(packages) if p.path == current), 0)
+        selected, accepted = QInputDialog.getItem(
+            self,
+            _("Пакет workspace"),
+            _("Виберіть пакет для збірки й прошивання:"),
+            labels,
+            index,
+            False,
+        )
+        return packages[labels.index(selected)].path if accepted and selected in labels else None
 
     def set_board(self, board: BoardDefinition | None, chip: ChipDefinition | None) -> None:
         """Show the project's board in the toolbar and the "Target" panel."""
@@ -942,6 +740,12 @@ class MainWindow(QMainWindow):
         self.welcome.set_recent_projects(items)
         current = self.file_tree.root
         listed = [(p.path, p.name) for p in items]
+        package_name = getattr(self, "_workspace_package_name", None)
+        if package_name is not None:
+            listed = [
+                (path, f"{package_name} / {name}" if path == current else name)
+                for path, name in listed
+            ]
         if current is not None and all(path != current for path, _ in listed):
             listed.insert(0, (current, current.name))
         self.toolbar.set_projects(listed, current)
@@ -980,153 +784,74 @@ class MainWindow(QMainWindow):
 
         ``operation`` ("verify" / "upload") names the toolbar button that becomes "Stop".
         """
+        self._busy = busy
         self.toolbar.set_busy(busy, operation)
         self.settings_dialog.profile_combo.setEnabled(not busy)
         if busy:
             self.toasts.clear()  # messages about the previous attempt are stale now
         else:
-            self.activity_spinner.set_spinning(False)
+            self.status_bar.set_spinning(False)
             self.activity_bar.stop()
-            if self.activity_status.property("state") == "busy":
-                self._clear_activity()
-        has_project = getattr(self, "_has_project", False)
-        for key in ("verify", "upload", "clean", "change_board", "add_peripheral"):
-            self.actions_by_name[key].setEnabled(has_project and not busy)
-        self.actions_by_name["stop"].setEnabled(busy)
+            if self.status_bar.activity_busy:
+                self.status_bar.clear_activity()
+        self._refresh_actions()
 
     def show_message(self, text: Text, timeout_ms: int = 5000) -> None:
         """Short activity note in the status bar; 0 keeps it until the next message."""
-        self._set_activity(text, "", None, timeout_ms)
+        self.status_bar.set_activity(text, timeout_ms=timeout_ms)
 
     def show_activity(self, text: Text, percent: int | None = None) -> None:
         """An operation is running: spinner, stage text and the progress strip."""
         if percent is None:
-            self._set_activity(text, "busy", None, 0)
+            self.status_bar.set_activity(text, "busy")
         else:
-            self._set_activity(
-                lambda: f"{resolve(text)} {formatting.percent(str(percent))}", "busy", None, 0
+            self.status_bar.set_activity(
+                lambda: f"{resolve(text)} {formatting.percent(str(percent))}", "busy"
             )
-        self.activity_spinner.set_spinning(True)
+        self.status_bar.set_spinning(True)
         self.activity_bar.start(percent)
 
     def show_result(
         self, text: Text, success: bool | None, tab: int | None = None, timeout_ms: int = 0
     ) -> None:
         """How the operation ended (None = stopped); a click opens ``tab`` of the bottom panel."""
-        self.activity_spinner.set_spinning(False)
+        self.status_bar.set_spinning(False)
         self.activity_bar.stop()
         state = "" if success is None else "ok" if success else "error"
-        self._set_activity(text, state, tab, timeout_ms)
-
-    def _set_activity(self, text: Text, state: str, tab: int | None, timeout_ms: int) -> None:
-        """``text``: a marked text, a function that builds it, or a text shown as it is."""
-        live(self.activity_status.setText, text)
-        self.activity_status.setProperty("state", state)
-        self.activity_status.style().unpolish(self.activity_status)
-        self.activity_status.style().polish(self.activity_status)
-        self._activity_tab = tab
-        self.activity_status.set_clickable(tab is not None)
-        live(
-            self.activity_status.setToolTip,
-            lambda: _("Показати подробиці") if tab is not None else "",
-        )
-        if timeout_ms > 0:
-            self._activity_timer.start(timeout_ms)
-        else:
-            self._activity_timer.stop()
-
-    def _clear_activity(self) -> None:
-        self._set_activity("", "", None, 0)
-
-    def _on_activity_clicked(self) -> None:
-        if self._activity_tab is not None:
-            self.show_bottom_tab(self._activity_tab)
+        self.status_bar.set_activity(text, state, tab, timeout_ms)
 
     # --- bottom tab badges -----------------------------------------------------------------
 
     def notify_tab(self, index: int, error: bool = False) -> None:
         """Mark a bottom tab the user is not looking at: something new is there."""
-        if self.bottom_panel.isVisible() and self.bottom_tabs.currentIndex() == index:
-            return
-        self._tab_badges[index] = error
-        self.bottom_tabs.setTabIcon(
-            index,
-            badged_icon(
-                TAB_ICONS[index],
-                palette.TEXT_MUTED,
-                palette.ERROR if error else palette.ACCENT_BRIGHT,
-            ),
-        )
+        self.bottom_panel.notify(index, error)
 
     def tab_badge(self, index: int) -> bool | None:
         """None = no badge, otherwise whether the badge marks an error."""
-        return self._tab_badges.get(index)
-
-    def _clear_tab_badge(self, index: int) -> None:
-        if self._tab_badges.pop(index, None) is not None:
-            self.bottom_tabs.setTabIcon(index, icon(TAB_ICONS[index], palette.TEXT_MUTED))
+        return self.bottom_panel.badge(index)
 
     def set_tools_status(self, text: Text, ok: bool) -> None:
-        live(self.tools_status.setText, text)
-        self.tools_status.setProperty("state", "ok" if ok else "error")
-        self.tools_status.style().unpolish(self.tools_status)
-        self.tools_status.style().polish(self.tools_status)
-        self._tools_ok = ok
-        self._refresh_tools_icon()
-
-    def _refresh_tools_icon(self) -> None:
-        ok = getattr(self, "_tools_ok", True)
-        if self.current_screen is Screen.EDITOR:
-            set_icon(self.tools_icon, "rust", 20, palette.TEXT if ok else palette.ERROR)
-        else:
-            set_icon(self.tools_icon, "circle-check" if ok else "circle-x", 20,
-                     palette.SUCCESS if ok else palette.ERROR)  # fmt: skip
+        self.status_bar.set_tools_status(text, ok)
 
     def set_connection(self, name: str | None, method: UploadMethod | None = None) -> None:
         """Upload target shown in the status bar ("ST-Link"), or None; ``method`` is how it
         flashes, for the wiring shown in the "Target" panel."""
-        connected = name is not None
-        live(self.connection_status.setText, lambda: name or _("не підключено"))
-        self.connection_dot.setProperty("connected", connected)
-        self.connection_dot.style().unpolish(self.connection_dot)
-        self.connection_dot.style().polish(self.connection_dot)
-        set_icon(self.connection_icon, "link" if connected else "unlink", 18,
-                 palette.SUCCESS if connected else palette.TEXT_MUTED)  # fmt: skip
+        self.status_bar.set_connection(name)
         self.target_view.set_probe(name)
-        self.target_view.set_upload_method(method if connected else None)
+        self.target_view.set_upload_method(method if name is not None else None)
 
     def show_device_menu(self) -> None:
         """Open the device menu of the toolbar (deferred: the popup runs its own event loop)."""
         QTimer.singleShot(0, self.toolbar.show_port_menu)
 
     def set_problem_counts(self, errors: int, warnings: int) -> None:
-        set_icon(self.problems_icon, "circle-x" if errors else "circle-check", 20,
-                 palette.ERROR if errors else palette.SUCCESS)  # fmt: skip
-
-        def counts() -> str:
-            if errors:
-                text = ngettext("{count} помилка", "{count} помилок", errors).format(count=errors)
-            else:
-                text = _("0 помилок")
-            if warnings:
-                text += ", " + ngettext(
-                    "{count} попередження", "{count} попереджень", warnings
-                ).format(count=warnings)
-            return text
-
-        live(self.problems_status.setText, counts)
-        total = errors + warnings
-        live(
-            self.bottom_tabs.setTabText,
-            lambda: _("Проблеми ({count})").format(count=total) if total else _("Проблеми"),
-            PROBLEMS_TAB,
-        )
+        self.status_bar.set_problem_counts(errors, warnings)
+        self.bottom_panel.set_problem_count(errors + warnings)
 
     def show_bottom_tab(self, index: int) -> None:
         self.bottom_panel.setVisible(True)
         self.actions_by_name["toggle_bottom"].setChecked(True)
-        self.bottom_tabs.setCurrentIndex(index)
-        self._clear_tab_badge(index)
+        self.bottom_panel.show_tab(index)
 
     def show_output(self) -> None:
         self.show_bottom_tab(BUILD_TAB)
@@ -1153,18 +878,11 @@ class MainWindow(QMainWindow):
         self.file_tree.setFocus()
 
     def set_cursor_position(self, line: int, column: int) -> None:
-        live(
-            self.cursor_status.setText,
-            lambda: _("Ряд {line}, Стовп {column}").format(line=line, column=column),
-        )
-        self._show_cursor_position(
+        self._cursor_line = line
+        self.status_bar.set_cursor_position(line, column)
+        self.status_bar.show_cursor_position(
             self.current_screen is Screen.EDITOR and self.editor_tabs.is_editing
         )
-
-    def _show_cursor_position(self, visible: bool) -> None:
-        visible = visible and bool(self.cursor_status.text())
-        self.cursor_status.setVisible(visible)
-        self._cursor_separator.setVisible(visible)
 
     def shortcut_groups(self) -> list[tuple[str, list[tuple[str, str]]]]:
         """Every menu command with a shortcut, by menu, plus the editor and terminal keys."""
@@ -1188,9 +906,7 @@ class MainWindow(QMainWindow):
         """Three tips after the first project is created: device, upload, UART output."""
 
         def uart_tab() -> QRect:
-            bar = self.bottom_tabs.tabBar()
-            rect = bar.tabRect(UART_TAB)
-            return QRect(bar.mapTo(self, rect.topLeft()), rect.size())
+            return self.bottom_panel.tab_rect(UART_TAB, self)
 
         tour = TipTour(
             self,
@@ -1225,11 +941,33 @@ class MainWindow(QMainWindow):
         tour.start()
         return tour
 
+    def show_help(self, article_id: str | None = None) -> None:
+        """Help → the articles, at ``article_id`` (e.g. "stlink") or at the first one."""
+        if self.help_dialog is not None and self.help_dialog.isVisible():
+            if article_id:
+                self.help_dialog.show_article(article_id)
+            self.help_dialog.raise_()
+            return
+        dialog = HelpDialog(self, article_id)
+        self.help_dialog = dialog
+        dialog.finished.connect(lambda _code: self._forget_help(dialog))
+        self._open_once(dialog)
+
+    def _forget_help(self, dialog: HelpDialog) -> None:
+        if self.help_dialog is dialog:
+            self.help_dialog = None
+
     def show_shortcuts(self) -> None:
-        ShortcutsDialog(self.shortcut_groups(), self).open()
+        self._open_once(ShortcutsDialog(self.shortcut_groups(), self))
 
     def show_about(self) -> None:
-        AboutDialog(self._app_name, self._version, self).open()
+        self._open_once(AboutDialog(self._app_name, self._version, self))
+
+    @staticmethod
+    def _open_once(dialog: QDialog) -> None:
+        """A dialog made anew each time it is asked for: freed once closed, not kept."""
+        dialog.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
+        dialog.open()
 
     # --- dialogs (thin wrappers so controllers stay testable) ------------------------------
 
@@ -1316,9 +1054,9 @@ class MainWindow(QMainWindow):
     def reveal_in_file_manager(self, path: Path, select: bool = False) -> None:
         """Open the folder in the OS file manager; ``select`` highlights ``path`` inside its
         parent instead (where the platform can do that)."""
-        if select and sys.platform == "darwin":
+        if select and system.IS_MAC:
             QProcess.startDetached("open", ["-R", str(path)])
-        elif select and sys.platform == "win32":
+        elif select and system.IS_WINDOWS:
             QProcess.startDetached("explorer", [f"/select,{path}"])
         else:
             folder = path.parent if select and not path.is_dir() else path
@@ -1329,14 +1067,48 @@ class MainWindow(QMainWindow):
 
     def open_terminal(self, folder: Path) -> None:
         """Open the operating system's terminal in ``folder``."""
-        if sys.platform == "darwin":
+        if system.IS_MAC:
             started = QProcess.startDetached("open", ["-a", "Terminal", str(folder)])
-        elif sys.platform == "win32":
+        elif system.IS_WINDOWS:
             started = QProcess.startDetached("cmd", ["/c", "start", "cmd"], str(folder))
         else:
             started = QProcess.startDetached("x-terminal-emulator", [], str(folder))
         if not (started[0] if isinstance(started, tuple) else started):
             self.show_error(_("Термінал"), _("Не вдалося відкрити системний термінал."))
+
+    def center_on_screen(self) -> None:
+        """In the middle of the screen's free area, no larger than it."""
+        screen = self.screen() or QGuiApplication.primaryScreen()
+        if screen is None:
+            return
+        free = screen.availableGeometry()
+        size = self.size().boundedTo(free.size())
+        self.resize(size)
+        self.move(free.center() - QRect(QPoint(0, 0), size).center())
+
+    def showEvent(self, event: QShowEvent) -> None:
+        super().showEvent(event)
+        if self._in_title_bar and not self._title_bar_made:
+            self._title_bar_made = True
+            make_unified_title_bar(self)
+            handle = self.windowHandle()
+            if handle is not None:
+                handle.safeAreaMarginsChanged.connect(lambda _m: self._fit_title_bar())
+            self._fit_title_bar()
+
+    def changeEvent(self, event: QEvent) -> None:
+        super().changeEvent(event)
+        if self._in_title_bar and event.type() == QEvent.Type.WindowStateChange:
+            if self._title_bar_made:
+                set_title_bar_toolbar_visible(self, not self.isFullScreen())
+            self._fit_title_bar()
+
+    def _fit_title_bar(self) -> None:
+        handle = self.windowHandle()
+        if handle is not None:
+            self.header.set_title_bar(
+                handle.safeAreaMargins(), self.isFullScreen(), traffic_lights_end(self)
+            )
 
     def closeEvent(self, event: QCloseEvent) -> None:
         if self.confirm_close is not None and not self.confirm_close():
@@ -1346,4 +1118,4 @@ class MainWindow(QMainWindow):
 
     @property
     def version_text(self) -> str:
-        return self._version_label.text()
+        return self.status_bar.version_label.text()

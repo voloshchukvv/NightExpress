@@ -6,7 +6,12 @@ from pathlib import Path
 import pytest
 
 from nightexpress.models.entities import BuildProfile, UploadMethod
-from nightexpress.services.file_service import FileService, FileServiceError
+from nightexpress.services.file_service import (
+    REPLACE_RETRY_DELAYS_S,
+    FileService,
+    FileServiceError,
+    replace_with_retries,
+)
 from nightexpress.services.project_config_repository import (
     MissingMetadataError,
     NotCargoProjectError,
@@ -74,9 +79,51 @@ def test_write_into_missing_directory_fails_cleanly(tmp_path: Path) -> None:
 def test_names_are_checked() -> None:
     files = FileService()
     files.check_name("led_driver.rs")
-    for bad in ("", "..", "a/b.rs", "what?.rs"):
+    files.check_name("console.rs")  # only the whole name before the first dot is a device
+    files.check_name(".gitignore")
+    for bad in ("", "..", "a/b.rs", "what?.rs", "notes.", "notes "):
         with pytest.raises(FileServiceError):
             files.check_name(bad)
+
+
+@pytest.mark.parametrize("name", ["con", "NUL", "aux.rs", "Com1.txt", "lpt9", "prn .md"])
+def test_windows_device_names_are_refused_on_every_system(name: str) -> None:
+    with pytest.raises(FileServiceError, match="Windows"):
+        FileService().check_name(name)
+
+
+class _Locked:
+    """os.replace that fails ``times`` times the way Windows does while a scanner holds the file."""
+
+    def __init__(self, times: int) -> None:
+        self.times = times
+        self.calls = 0
+
+    def __call__(self, source: object, target: object) -> None:
+        self.calls += 1
+        if self.calls <= self.times:
+            raise PermissionError(13, "Access is denied")
+
+
+def test_saving_on_windows_waits_for_a_file_held_for_a_moment() -> None:
+    replace, sleeps = _Locked(times=2), []
+    replace_with_retries("a.tmp", "a.rs", "windows", replace, sleeps.append)
+    assert replace.calls == 3 and sleeps == list(REPLACE_RETRY_DELAYS_S[:2])
+
+
+def test_saving_on_windows_gives_up_after_the_retries() -> None:
+    replace, sleeps = _Locked(times=99), []
+    with pytest.raises(PermissionError):
+        replace_with_retries("a.tmp", "a.rs", "windows", replace, sleeps.append)
+    assert replace.calls == len(REPLACE_RETRY_DELAYS_S) + 1
+    assert sleeps == list(REPLACE_RETRY_DELAYS_S)
+
+
+def test_saving_elsewhere_does_not_retry_a_real_permission_error() -> None:
+    replace, sleeps = _Locked(times=1), []
+    with pytest.raises(PermissionError):
+        replace_with_retries("a.tmp", "a.rs", "mac", replace, sleeps.append)
+    assert replace.calls == 1 and sleeps == []
 
 
 def test_create_directory_and_rename(tmp_path: Path) -> None:
@@ -145,9 +192,9 @@ def test_not_a_cargo_project(tmp_path: Path) -> None:
         ProjectConfigRepository().read(tmp_path)
 
 
-def test_workspace_without_package(tmp_path: Path) -> None:
+def test_workspace_with_missing_member(tmp_path: Path) -> None:
     (tmp_path / "Cargo.toml").write_text('[workspace]\nmembers = ["a"]\n')
-    with pytest.raises(NotCargoProjectError, match="Workspace"):
+    with pytest.raises(ProjectConfigError, match="Пакет workspace не знайдено"):
         ProjectConfigRepository().read(tmp_path)
 
 

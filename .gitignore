@@ -21,6 +21,7 @@ src/nightexpress/resources/terminal/xterm/
 
 # OS / IDE
 .DS_Store
+._*
 .idea/
 
 # Secrets

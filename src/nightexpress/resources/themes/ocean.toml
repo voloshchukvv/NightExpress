@@ -1,7 +1,7 @@
 # Ocean: The graphite layout with blue-tinted surfaces and a blue accent.
 
 id = "ocean"
-name = { uk = "Океан", en = "Ocean", es = "Océano", fr = "Océan", de = "Ozean" }
+name = { uk = "Океан", en = "Ocean", es = "Océano", fr = "Océan", de = "Ozean", pt_BR = "Oceano", pl = "Ocean", zh_CN = "海洋" }
 dark = true
 
 # Black, red, green, yellow, blue, magenta, cyan, white — normal, then bright.

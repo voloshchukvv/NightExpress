@@ -27,8 +27,9 @@ from nightexpress.services.cargo_message_parser import strip_ansi
 from nightexpress.services.cargo_service import CargoService
 from nightexpress.services.elf_tools import ElfToolsError
 from nightexpress.services.toolchain_probe import ToolchainProbe
+from nightexpress.views.bottom_panel_view import BUILD_TAB, PROBLEMS_TAB, UART_TAB
 from nightexpress.views.editor.monaco_editor import monaco_installed
-from nightexpress.views.main_window import BUILD_TAB, PROBLEMS_TAB, UART_TAB, MainWindow
+from nightexpress.views.main_window import MainWindow
 
 pytestmark = pytest.mark.ui
 
@@ -110,10 +111,10 @@ def test_successful_verify_reports_memory(qtbot, env: Env) -> None:
     assert env.build.summary is not None and env.build.summary.success
     assert env.build.summary.message.startswith("Збірку успішно завершено (")
     assert env.window.toolbar.verify_button.isEnabled()  # unlocked again
-    status = env.window.activity_status
+    status = env.window.status_bar.activity_status
     assert status.text().startswith("Зібрано за ") and status.text().endswith("· flash 3 %")
     assert status.property("state") == "ok"
-    assert not env.window.activity_spinner.is_spinning
+    assert not env.window.status_bar.activity_spinner.is_spinning
     assert env.window.toolbar.running is None
 
 
@@ -156,11 +157,11 @@ def test_log_location_opens_the_file(qtbot, env: Env) -> None:
     env.window.output_panel.location_activated.emit("src/main.rs", 3, 1)
     assert env.opened == [main]
     env.window.output_panel.location_activated.emit("src/missing.rs", 1, 1)
-    assert "не знайдено" in env.window.activity_status.text()
+    assert "не знайдено" in env.window.status_bar.activity_status.text()
     outside = env.project_dir.parent / "dependency.rs"
     outside.write_text("")
     env.window.output_panel.location_activated.emit(str(outside), 1, 1)
-    assert "поза проєктом" in env.window.activity_status.text()
+    assert "поза проєктом" in env.window.status_bar.activity_status.text()
     assert env.opened == [main]
 
 
@@ -287,8 +288,8 @@ def test_build_shows_stop_button_and_stage_while_running(qtbot, env: Env) -> Non
             seen.append(
                 (
                     env.window.toolbar.running,
-                    env.window.activity_status.text(),
-                    env.window.activity_spinner.is_spinning,
+                    env.window.status_bar.activity_status.text(),
+                    env.window.status_bar.activity_spinner.is_spinning,
                 )
             )
             if state is OperationState.RUNNING
@@ -303,8 +304,8 @@ def test_failed_build_opens_problems_and_links_status(qtbot, env: Env) -> None:
     env.scenario = "compile_error"
     env.window.show()
     run_verify(qtbot, env)
-    assert env.window.bottom_tabs.currentIndex() == PROBLEMS_TAB
-    status = env.window.activity_status
+    assert env.window.bottom_panel.tabs.currentIndex() == PROBLEMS_TAB
+    status = env.window.status_bar.activity_status
     assert status.text().startswith("Збірка не вдалася: ")
     assert status.property("state") == "error"
 
@@ -315,7 +316,7 @@ def test_success_in_background_tab_gets_a_badge(qtbot, env: Env) -> None:
         lambda state: env.window.show_uart() if state is OperationState.RUNNING else None
     )
     run_verify(qtbot, env)
-    assert env.window.bottom_tabs.currentIndex() == UART_TAB  # the user is not interrupted
+    assert env.window.bottom_panel.tabs.currentIndex() == UART_TAB  # the user is not interrupted
     assert env.window.tab_badge(BUILD_TAB) is False
 
 
@@ -327,7 +328,7 @@ def test_files_outside_the_project_are_not_opened(env: Env) -> None:
     dependency = env.project_dir.parent / "registry" / "lib.rs"
     env.controller.reveal(_error(dependency))
     assert env.opened == []
-    assert "поза проєктом" in env.window.activity_status.text()
+    assert "поза проєктом" in env.window.status_bar.activity_status.text()
     env.controller.reveal(_error(env.project_dir / "src" / "main.rs"))
     assert env.opened == [env.project_dir / "src" / "main.rs"]
 

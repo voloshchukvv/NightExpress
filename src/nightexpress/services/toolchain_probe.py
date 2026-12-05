@@ -18,6 +18,7 @@ from pathlib import Path
 from nightexpress.i18n import _
 from nightexpress.models.entities import ToolStatus
 from nightexpress.services.process_runner import ProcessResult, ProcessSpec, run_sync
+from nightexpress.system import LINUX, MAC, WINDOWS, system_of
 
 VERSION_TIMEOUT_MS = 10_000
 
@@ -57,16 +58,8 @@ class InstallInfo:
     url: str  # instructions page
 
 
-def _platform_key(platform: str) -> str:
-    if platform.startswith("win"):
-        return "win32"
-    if platform == "darwin":
-        return "darwin"
-    return "linux"
-
-
 def install_info(tool: str, platform: str = sys.platform) -> InstallInfo:
-    key = _platform_key(platform)
+    key = system_of(platform)
     if tool == "rust-analyzer":
         command = "rustup component add rust-analyzer"
         return InstallInfo(
@@ -75,7 +68,7 @@ def install_info(tool: str, platform: str = sys.platform) -> InstallInfo:
             _RUST_ANALYZER_URL,
         )
     if tool == "dfu-util":
-        if key == "win32":
+        if key == WINDOWS:
             return InstallInfo(
                 _(
                     "Для прошивки через USB DFU завантажте dfu-util з {url} і поставте "
@@ -84,7 +77,7 @@ def install_info(tool: str, platform: str = sys.platform) -> InstallInfo:
                 "",
                 _DFU_UTIL_URL,
             )
-        command = "brew install dfu-util" if key == "darwin" else "sudo apt install dfu-util"
+        command = "brew install dfu-util" if key == MAC else "sudo apt install dfu-util"
         return InstallInfo(
             _("Для прошивки через USB DFU встановіть dfu-util: {command}").format(command=command),
             command,
@@ -92,17 +85,17 @@ def install_info(tool: str, platform: str = sys.platform) -> InstallInfo:
         )
     if tool == "probe-rs":
         command = (
-            "brew install probe-rs-tools" if key == "darwin"
+            "brew install probe-rs-tools" if key == MAC
             else "cargo install probe-rs-tools --locked"
         )  # fmt: skip
-        if key == "linux":
+        if key == LINUX:
             hint = _(
                 "Для ST-Link встановіть probe-rs: {command} і додайте правила udev ({url})"
             ).format(command=command, url=_PROBE_RS_SETUP_URL)
         else:
             hint = _("Для ST-Link встановіть probe-rs: {command}").format(command=command)
         return InstallInfo(hint, command, _PROBE_RS_URL)
-    if key == "win32":
+    if key == WINDOWS:
         return InstallInfo(
             _("Встановіть Rust: завантажте rustup-init.exe з {url}").format(url=_RUSTUP_URL),
             "",
@@ -121,16 +114,16 @@ def install_hint(tool: str, platform: str = sys.platform) -> str:
 
 def extra_search_dirs(platform: str, home: Path) -> list[Path]:
     dirs = [home / ".cargo" / "bin"]
-    if platform == "darwin":
+    if system_of(platform) == MAC:
         dirs += [Path("/opt/homebrew/bin"), Path("/usr/local/bin")]
-    elif not platform.startswith("win"):
+    elif system_of(platform) == LINUX:
         dirs += [Path("/usr/local/bin"), home / ".local" / "bin"]
     return dirs
 
 
 def build_search_path(current: str, platform: str, home: Path) -> str:
     """PATH with the usual tool locations appended (existing entries keep priority)."""
-    sep = ";" if platform.startswith("win") else ":"
+    sep = ";" if system_of(platform) == WINDOWS else ":"
     entries = [e for e in current.split(sep) if e]
     for extra in map(str, extra_search_dirs(platform, home)):
         if extra not in entries:

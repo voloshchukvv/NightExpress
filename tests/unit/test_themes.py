@@ -17,6 +17,7 @@ THEMES = PACKAGE / "resources" / "themes"
 COLOR_RE = re.compile(r"#[0-9a-fA-F]{6}\b|\brgba?\(")
 # Third-party code and the theme files themselves.
 VENDORED = ("resources/editor/monaco/", "resources/terminal/xterm/", "resources/themes/")
+APP_ICON = "resources/icons/app/"  # the logo keeps its own colours in every theme
 CHECKED_SUFFIXES = {".py", ".js", ".html", ".css", ".svg", ".qss"}
 
 
@@ -120,6 +121,7 @@ def test_no_colours_outside_the_theme_files() -> None:
             not file.is_file()
             or file.suffix not in CHECKED_SUFFIXES
             or relative.startswith(VENDORED)
+            or relative.startswith(APP_ICON)
             or "__pycache__" in relative
         ):
             continue

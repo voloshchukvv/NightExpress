@@ -2,12 +2,16 @@
 
 from __future__ import annotations
 
+import os
 from collections.abc import Callable, Iterable, Sequence
 from datetime import datetime
 from pathlib import Path
 
 from PySide6.QtCore import QObject, QTimer
 
+from nightexpress.controllers.document_manager import DocumentManager
+from nightexpress.controllers.external_change_watcher import ExternalChangeWatcher
+from nightexpress.controllers.session_controller import SessionController
 from nightexpress.i18n import _
 from nightexpress.models.entities import (
     BuildProfile,
@@ -17,7 +21,7 @@ from nightexpress.models.entities import (
 )
 from nightexpress.models.state import AppModel, ProjectModel, Screen
 from nightexpress.services.board_catalog import BoardCatalog
-from nightexpress.services.file_service import FileService, FileServiceError, FileSignature
+from nightexpress.services.file_service import FileService, FileServiceError
 from nightexpress.services.project_config_repository import (
     MissingMetadataError,
     ProjectConfigError,
@@ -32,12 +36,11 @@ from nightexpress.services.rustfmt import RustfmtError, format_rust
 from nightexpress.services.settings_store import SettingsStore
 from nightexpress.views.dialogs.new_project_wizard import DEFAULT_NAME, NewProjectWizard
 from nightexpress.views.file_tree_view import BUILD_DIR_NAME, HIDDEN_NAMES
-from nightexpress.views.main_window import MainWindow, SaveChoice
+from nightexpress.views.main_window import MainWindow
 from nightexpress.views.toast import ToastKind
 from nightexpress.views.toolbar_view import board_label
 
 DEFAULT_FILES = ("src/main.rs", "Cargo.toml")
-EXTERNAL_CHECK_INTERVAL_MS = 1500
 FIRST_RUN_TOUR_DELAY_MS = 400  # let the editor page lay out first
 # Not offered by "go to file": build output, VCS data and files the editor cannot show.
 # Build output is never offered, even while the tree shows the target folder.
@@ -85,12 +88,19 @@ class ProjectController(QObject):
         self._generator = generator or ProjectGenerator()
         self._files = files or FileService()
         self._config = config_repository or ProjectConfigRepository(self._files)
-        self._saved: dict[Path, str] = {}  # last text written to / read from disk
-        self._signatures: dict[Path, FileSignature | None] = {}  # of the files when last seen
         self.wizard: NewProjectWizard | None = None
-        self._cursors: dict[Path, tuple[int, int]] = {}  # last cursor position per open file
         self._rustfmt_command = rustfmt_command or (lambda: None)
         self._tool_env = tool_env  # PATH with ~/.cargo/bin for rustfmt (a GUI app lacks it)
+        self.documents = DocumentManager(
+            project_model,
+            window.editor_tabs,
+            window,
+            self._files,
+            before_save=self._format_before_save,
+            moved=lambda old, new: self.session.file_moved(old, new),
+        )
+        documents = self.documents
+        self.session = SessionController(project_model, documents, window.editor_tabs, settings)
 
         window.new_project_requested.connect(lambda: self.new_project())
         window.open_project_requested.connect(self.open_project_dialog)
@@ -98,13 +108,14 @@ class ProjectController(QObject):
         window.welcome.reveal_recent_requested.connect(window.reveal_in_file_manager)
         window.welcome.remove_recent_requested.connect(self.remove_recent)
         window.close_project_requested.connect(self.close_project)
-        window.save_requested.connect(self.save)
-        window.save_all_requested.connect(self.save_all)
+        window.save_requested.connect(documents.save)
+        window.save_all_requested.connect(documents.save_all)
         window.format_requested.connect(lambda: self.format_file())
         window.reveal_project_requested.connect(self._reveal_project)
         window.external_terminal_requested.connect(self._open_terminal)
         window.new_file_requested.connect(lambda: self.new_file())
         window.quick_open_requested.connect(self.quick_open)
+        window.workspace_package_requested.connect(self.select_workspace_package)
         window.file_chosen.connect(self.open_file)
         tree = window.file_tree
         tree.new_file_requested.connect(self.new_file)
@@ -119,22 +130,19 @@ class ProjectController(QObject):
         window.settings_dialog.profile_selected.connect(self.set_build_profile)
         window.file_tree.file_activated.connect(self.open_file)
         tabs = window.editor_tabs
-        tabs.content_changed.connect(self._on_content_changed)
-        tabs.cursor_moved.connect(self._on_cursor_moved)
-        tabs.tab_selected.connect(self._on_tab_selected)
-        tabs.tab_close_requested.connect(self.close_file)
-        tabs.close_others_requested.connect(self.close_other_files)
-        tabs.close_all_requested.connect(lambda: self.close_files(self._project.open_files))
+        tabs.content_changed.connect(documents.text_changed)
+        tabs.cursor_moved.connect(self.session.cursor_moved)
+        tabs.tab_selected.connect(documents.select)
+        tabs.tab_close_requested.connect(documents.close_file)
+        tabs.close_others_requested.connect(documents.close_other_files)
+        tabs.close_all_requested.connect(lambda: documents.close_files(self._project.open_files))
         project_model.dirty_changed.connect(tabs.set_dirty)
         project_model.dirty_changed.connect(tree.set_dirty)
         project_model.active_file_changed.connect(self._on_active_file_changed)
         window.confirm_close = self.confirm_quit
-        # Files changed by other programs (git, cargo, another editor) are noticed by polling
-        # the few open files: cheap, and it survives the atomic renames editors save with.
-        self._external_timer = QTimer(self)
-        self._external_timer.setInterval(EXTERNAL_CHECK_INTERVAL_MS)
-        self._external_timer.timeout.connect(self.check_external_changes)
-        self._external_timer.start()
+        self.external_changes = ExternalChangeWatcher(
+            documents, project_model, window, self._relative, self
+        )
 
     # --- new project -----------------------------------------------------------------------
 
@@ -208,14 +216,21 @@ class ProjectController(QObject):
     # --- open / close ----------------------------------------------------------------------
 
     def open_project_dialog(self) -> None:
-        start = self._project.config.path.parent if self._project.config else None
+        start = self._project.config.root_path.parent if self._project.config else None
         path = self._window.ask_project_directory(start or self._settings.projects_directory())
         if path is not None:
             self.open_project(path)
 
-    def open_project(self, path: Path, open_file: str | None = None) -> bool:
+    def open_project(
+        self, path: Path, open_file: str | None = None, package_path: Path | None = None
+    ) -> bool:
+        path = path.resolve()
         current = self._project.config
-        if current is not None and current.path == path:
+        if (
+            current is not None
+            and path in (current.path, current.root_path)
+            and package_path is None
+        ):
             self._app.set_screen(Screen.EDITOR)
             return True
         if not path.is_dir():
@@ -228,7 +243,21 @@ class ProjectController(QObject):
         config: ProjectConfig | None = None
         board_id: str | None = None
         try:
-            config = self._config.read(path)
+            root, packages = self._config.workspace(path)
+            if packages:
+                if package_path is None and path.resolve() != root:
+                    package_path = path.resolve()
+                if package_path is None:
+                    remembered = self._settings.workspace_package(root)
+                    if any(p.path == remembered for p in packages):
+                        package_path = remembered
+                    elif len(packages) > 1:
+                        package_path = self._window.ask_workspace_package(root, packages)
+                        if package_path is None:
+                            return False
+                    else:
+                        package_path = packages[0].path
+            config = self._config.read(path, package_path)
         except MissingMetadataError as exc:
             board_id = self._ask_board(str(exc))
             if board_id is None:
@@ -242,90 +271,53 @@ class ProjectController(QObject):
             # Only now: a cancelled close must not leave the other project's Cargo.toml changed.
             try:
                 board = self._catalog.get_board(board_id)
-                self._config.write_metadata(path, board_id, board.default_upload_method)
-                config = self._config.read(path)
+                self._config.write_metadata(
+                    package_path or path, board_id, board.default_upload_method
+                )
+                config = self._config.read(path, package_path)
             except (ProjectConfigError, FileServiceError) as exc:
                 self._window.show_error(_("Не вдалося відкрити проєкт"), str(exc))
                 return False
         assert config is not None
+        root_path = config.root_path
+        if config.workspace_root is not None:
+            self._settings.set_workspace_package(root_path, config.path)
 
         self._project.open_project(config)
-        profile = self._settings.project_build_profile(path)
+        profile = self._settings.project_build_profile(config.path)
         self._project.set_build_profile(profile)
         self._window.toolbar.set_profile(profile)
-        self._settings.set_project_opened_at(path, datetime.now())
-        self._app.add_recent_project(path)
+        self._settings.set_project_opened_at(root_path, datetime.now())
+        self._app.add_recent_project(root_path)
         self._settings.set_recent_projects(list(self._app.recent_projects))
-        self._window.set_project(config.name, path)
+        self._window.set_project(config.name, root_path)
+        self._window.set_workspace_package(config.name if config.workspace_root else None)
         self._show_board(config)
         self._app.set_screen(Screen.EDITOR)
-        if open_file is not None or not self._restore_session(path):
+        if open_file is not None or not self.session.restore(root_path):
             for relative in (open_file, *DEFAULT_FILES):
-                if relative and (path / relative).is_file():
-                    self.open_file(path / relative)
+                if relative and (config.path / relative).is_file():
+                    self.open_file(config.path / relative)
                     break
         return True
 
-    # --- editor session (U8.2): open tabs, active file, cursors -------------------------------
+    def select_workspace_package(self) -> bool:
+        config = self._project.config
+        if config is None or config.workspace_root is None:
+            return False
+        try:
+            root, packages = self._config.workspace(config.root_path)
+        except (ProjectConfigError, FileServiceError) as exc:
+            self._window.show_error(_("Пакет workspace"), str(exc))
+            return False
+        selected = self._window.ask_workspace_package(root, packages, config.path)
+        if selected is None or selected == config.path:
+            return False
+        return self.open_project(config.root_path, package_path=selected)
 
     def save_session(self) -> None:
-        config = self._project.config
-        if config is None:
-            return
-        root = config.path
-
-        def relative(path: Path) -> str | None:
-            return path.relative_to(root).as_posix() if path.is_relative_to(root) else None
-
-        opened = [r for p in self._project.open_files if (r := relative(p)) is not None]
-        active = self._project.active_file
-        self._settings.set_project_session(
-            root,
-            {
-                "open": opened,
-                "active": relative(active) if active is not None else None,
-                "cursors": {
-                    r: list(self._cursors[p])
-                    for p in self._project.open_files
-                    if p in self._cursors and (r := relative(p)) is not None
-                },
-            },
-        )
-
-    def _restore_session(self, root: Path) -> bool:
-        """Reopen the tabs of the last visit; False when there is nothing to restore."""
-        session = self._settings.project_session(root)
-        opened = [
-            root / r
-            for r in session.get("open", [])
-            if isinstance(r, str)
-            and (root / r).is_file()
-            and (root / r).resolve().is_relative_to(root.resolve())
-        ]
-        opened = [path for path in opened if self.open_file(path)]
-        if not opened:
-            return False
-        cursors = session.get("cursors", {})
-        active = session.get("active")
-        target = (
-            root / active if isinstance(active, str) and (root / active) in opened else opened[-1]
-        )
-        self.open_file(target)
-        position = (
-            cursors.get(target.relative_to(root).as_posix()) if isinstance(cursors, dict) else None
-        )
-        if (
-            isinstance(position, list)
-            and len(position) == 2
-            and all(isinstance(v, int) and v > 0 for v in position)
-        ):
-            self._window.editor_tabs.reveal(target, position[0], position[1])
-        return True
-
-    def _on_cursor_moved(self, line: int, column: int) -> None:
-        active = self._project.active_file
-        if active is not None:
-            self._cursors[active] = (line, column)
+        """Remember the open tabs and cursors of the project (SessionController)."""
+        self.session.save()
 
     def _ask_board(self, reason: str) -> str | None:
         return self._window.ask_board(
@@ -356,19 +348,29 @@ class ProjectController(QObject):
         """Close the open project; returns False if the user cancelled."""
         if self._project.config is None:
             return True
-        if not self._resolve_unsaved(list(self._project.dirty_files)):
+        if not self.documents.resolve_unsaved(list(self._project.dirty_files)):
             return False
-        self.save_session()
-        self._cursors.clear()
-        for path in list(self._project.open_files):
-            self._window.editor_tabs.close_file(path)
+        self.session.save()
+        self.session.clear()
+        self.documents.close_all_tabs()
         self._project.close_project()
-        self._saved.clear()
-        self._signatures.clear()
+        self.documents.forget()
         self._window.set_project(None, None)
+        self._window.set_workspace_package(None)
         self._window.set_board(None, None)
         self._app.set_screen(Screen.WELCOME)
         return True
+
+    def _read_recent(self, path: Path) -> ProjectConfig:
+        """The configuration of a recent project, with the package chosen last time; if that one
+        has left the workspace, the package opening it would offer first."""
+        package = self._settings.workspace_package(path)
+        try:
+            return self._config.read(path, package)
+        except ProjectConfigError:
+            if package is None:
+                raise
+            return self._config.read(path, None)
 
     def remove_recent(self, path: Path) -> None:
         """ "Remove from the list": the folder itself is not touched."""
@@ -381,7 +383,7 @@ class ProjectController(QObject):
         for path in self._app.recent_projects:
             chip_label = None
             try:
-                board = self._catalog.get_board(self._config.read(path).board_id)
+                board = self._catalog.get_board(self._read_recent(path).board_id)
                 chip_label = board_label(board)
             except (ProjectConfigError, FileServiceError, KeyError, ValueError):
                 pass
@@ -420,9 +422,9 @@ class ProjectController(QObject):
 
     def _relative(self, path: Path) -> str:
         config = self._project.config
-        if config is None or not path.is_relative_to(config.path):
+        if config is None or not path.is_relative_to(config.root_path):
             return str(path)
-        return path.relative_to(config.path).as_posix()
+        return str(path.relative_to(config.root_path))
 
     def _ask_new_path(self, title: str, directory: Path | None) -> Path | None:
         """Ask for a path relative to the project, pre-filled with ``directory``."""
@@ -431,13 +433,13 @@ class ProjectController(QObject):
             return None
         if directory is None:
             directory = config.path / "src" if (config.path / "src").is_dir() else config.path
-        prefix = "" if directory == config.path else self._relative(directory) + "/"
+        prefix = "" if directory == config.root_path else self._relative(directory) + os.sep
         name = self._window.ask_text(title, _("Шлях відносно теки проєкту:"), prefix)
         if not name:
             return None
-        target = (config.path / name).resolve()
-        root = config.path.resolve()
-        if target == root or not target.is_relative_to(root) or name.endswith("/"):
+        target = (config.root_path / name).resolve()
+        root = config.root_path.resolve()
+        if target == root or not target.is_relative_to(root) or name.endswith(("/", "\\")):
             self._window.show_error(
                 title, _("Назва має вказувати на місце всередині теки проєкту.")
             )
@@ -445,7 +447,7 @@ class ProjectController(QObject):
         if target.exists():
             self._window.show_error(title, _("{name} уже існує.").format(name=name))
             return None
-        return config.path / target.relative_to(root)
+        return config.root_path / target.relative_to(root)
 
     def new_file(self, directory: Path | None = None) -> bool:
         target = self._ask_new_path(_("Новий файл"), directory)
@@ -476,7 +478,7 @@ class ProjectController(QObject):
     def rename(self, path: Path, new_name: str) -> bool:
         """Rename a file or folder in place; open tabs follow it with their unsaved text."""
         config = self._project.config
-        if config is None or path == config.path or new_name == path.name:
+        if config is None or path in (config.path, config.root_path) or new_name == path.name:
             return False
         try:
             self._files.check_name(new_name)
@@ -485,16 +487,16 @@ class ProjectController(QObject):
         except FileServiceError as exc:
             self._window.show_error(_("Не вдалося перейменувати"), str(exc))
             return False
-        self._move_open_files(path, target)
+        self.documents.move_open_files(path, target)
         self._window.file_tree.select_path(target)
         return True
 
     def delete(self, path: Path) -> bool:
         """Move a file or folder to the trash after a confirmation."""
         config = self._project.config
-        if config is None or path == config.path or not path.exists():
+        if config is None or path in (config.path, config.root_path) or not path.exists():
             return False
-        affected = self._open_files_under(path)
+        affected = self.documents.files_under(path)
         unsaved = [p for p in affected if self._project.is_dirty(p)]
         details = _("Його можна буде відновити з кошика.")
         if path.is_dir():
@@ -516,47 +518,8 @@ class ProjectController(QObject):
             self._window.show_error(_("Не вдалося видалити"), str(exc))
             return False
         for file in affected:
-            self._close_silently(file)
+            self.documents.close_silently(file)
         return True
-
-    def _open_files_under(self, path: Path) -> list[Path]:
-        return [p for p in self._project.open_files if p == path or path in p.parents]
-
-    def _close_silently(self, path: Path) -> None:
-        self._project.set_dirty(path, False)
-        self._window.editor_tabs.close_file(path)
-        self._project.close_file(path)
-        self._saved.pop(path, None)
-        self._signatures.pop(path, None)
-        # Tabs can be dragged, so the tab bar and the model may pick different neighbours of
-        # a closed tab: the file on screen is the active one.
-        shown = self._window.editor_tabs.current_path
-        if shown is not None and shown in self._project.open_files:
-            self._project.set_active_file(shown)
-
-    def _move_open_files(self, old: Path, new: Path) -> None:
-        active = self._project.active_file
-        new_active: Path | None = None
-        tabs = self._window.editor_tabs
-        for source in self._open_files_under(old):
-            target = new if source == old else new / source.relative_to(old)
-            text = tabs.text(source)
-            dirty = self._project.is_dirty(source)
-            cursor = self._cursors.pop(source, None)
-            self._close_silently(source)
-            if not self.open_file(target):
-                continue
-            if dirty and text is not None:
-                tabs.replace_text(target, text)
-                self._project.set_dirty(target, True)
-            if cursor is not None:  # the same place in the file under its new name
-                tabs.reveal(target, *cursor)
-                self._cursors[target] = cursor
-            if source == active:
-                new_active = target
-        back_to = new_active or active
-        if back_to is not None and back_to in self._project.open_files:
-            self.open_file(back_to)
 
     # --- quick open ------------------------------------------------------------------------
 
@@ -568,7 +531,7 @@ class ProjectController(QObject):
         files = [
             f
             for f in self._files.list_files(
-                config.path, QUICK_OPEN_IGNORED, root_ignored_names=QUICK_OPEN_ROOT_IGNORED
+                config.root_path, QUICK_OPEN_IGNORED, root_ignored_names=QUICK_OPEN_ROOT_IGNORED
             )
             if f.suffix.lower() not in QUICK_OPEN_IGNORED_SUFFIXES
         ]
@@ -580,49 +543,41 @@ class ProjectController(QObject):
     def quick_open(self) -> None:
         config = self._project.config
         if config is not None:
-            self._window.show_quick_open(config.path, self.quick_open_files())
+            self._window.show_quick_open(config.root_path, self.quick_open_files())
 
     def confirm_quit(self) -> bool:
-        return self._resolve_unsaved(list(self._project.dirty_files))
+        return self.documents.resolve_unsaved(list(self._project.dirty_files))
 
-    # --- files -----------------------------------------------------------------------------
+    # --- files: the public face of DocumentManager --------------------------------------------
 
     def open_file(self, path: Path) -> bool:
-        if path in self._project.open_files:
-            self._project.set_active_file(path)
-            self._window.editor_tabs.set_current(path)
-            return True
-        try:
-            text = self._files.read_text(path)
-        except FileServiceError as exc:
-            self._window.show_error(_("Не вдалося відкрити файл"), str(exc))
-            return False
-        self._saved[path] = text
-        self._signatures[path] = self._files.signature(path)
-        self._project.open_file(path)
-        self._window.editor_tabs.open_file(path, text)
-        return True
+        return self.documents.open_file(path)
 
     def close_file(self, path: Path) -> bool:
-        if path in self._project.dirty_files and not self._resolve_unsaved([path]):
-            return False
-        self._close_silently(path)
-        return True
+        return self.documents.close_file(path)
 
     def close_files(self, paths: Iterable[Path]) -> bool:
-        """Close several tabs with one question about all their unsaved changes."""
-        targets = [p for p in paths if p in self._project.open_files]
-        if not self._resolve_unsaved([p for p in targets if self._project.is_dirty(p)]):
-            return False
-        for path in targets:
-            self._close_silently(path)
-        return True
+        return self.documents.close_files(paths)
 
     def close_other_files(self, keep: Path) -> bool:
-        closed = self.close_files(p for p in self._project.open_files if p != keep)
-        if closed and keep in self._project.open_files:
-            self.open_file(keep)
-        return closed
+        return self.documents.close_other_files(keep)
+
+    def replace_file_text(self, path: Path, text: str) -> None:
+        self.documents.replace_text(path, text)
+
+    def replace_file_text_if_unchanged(
+        self, path: Path, expected: str, text: str, done: Callable[[bool], None]
+    ) -> None:
+        self.documents.replace_text_if_unchanged(path, expected, text, done)
+
+    def save(self, path: Path | None = None) -> bool:
+        return self.documents.save(path)
+
+    def save_all(self) -> bool:
+        return self.documents.save_all()
+
+    def reload_from_disk(self, path: Path) -> None:
+        self.documents.reload_from_disk(path)
 
     # --- formatting (U8.3) --------------------------------------------------------------------
 
@@ -654,7 +609,7 @@ class ProjectController(QObject):
             return False
         if formatted != text:
             self._window.editor_tabs.editor.replace_text(target, formatted)  # one undo step
-            self._on_content_changed(target, formatted)
+            self.documents.text_changed(target, formatted)
         return True
 
     def _report_format_error(self, message: str, quiet: bool) -> None:
@@ -663,100 +618,21 @@ class ProjectController(QObject):
         else:
             self._window.notify(_("Форматування"), message, ToastKind.ERROR)
 
-    def save(self, path: Path | None = None) -> bool:
-        target = path or self._project.active_file
-        if target is None:
-            return True
-        if self._settings.format_on_save() and target.suffix == ".rs":
-            self.format_file(target, quiet=True)  # a syntax error must not block saving
-        text = self._window.editor_tabs.text(target)
-        if text is None:
-            return True
-        try:
-            self._files.write_text_atomic(target, text)
-        except FileServiceError as exc:
-            self._window.show_error(_("Не вдалося зберегти"), str(exc))
-            return False
-        self._saved[target] = text
-        self._signatures[target] = self._files.signature(target)
-        self._project.set_dirty(target, False)
-        return True
-
-    def save_all(self) -> bool:
-        return all([self.save(path) for path in list(self._project.dirty_files)])
+    def _format_before_save(self, path: Path) -> None:
+        if self._settings.format_on_save() and path.suffix == ".rs":
+            self.format_file(path, quiet=True)  # a syntax error must not block saving
 
     def prepare_build(self) -> bool:
         """Before a build (U8.5): save the files, unless the user turned that off."""
         if self._settings.save_before_build():
-            return self.save_all()
+            return self.documents.save_all()
         if self._project.dirty_files:
             self._window.show_message(_("Є незбережені зміни — збирається версія з диска"))
         return True
 
-    def _resolve_unsaved(self, paths: list[Path]) -> bool:
-        """Ask about unsaved files; True means it is fine to continue."""
-        if not paths:
-            return True
-        choice = self._window.ask_save_changes(sorted(p.name for p in paths))
-        if choice is SaveChoice.CANCEL:
-            return False
-        if choice is SaveChoice.SAVE:
-            return all([self.save(p) for p in paths])
-        for path in paths:  # discard
-            self._project.set_dirty(path, False)
-        return True
-
-    # --- changes made by other programs ----------------------------------------------------
-
     def check_external_changes(self) -> None:
-        """Pick up open files that another program changed on disk.
-
-        A file without unsaved changes is re-read quietly; one with unsaved changes is left
-        alone and the user is offered to re-read it (saving would overwrite the other version).
-        """
-        for path in list(self._project.open_files):
-            signature = self._files.signature(path)
-            if signature is None or signature == self._signatures.get(path):
-                continue  # unchanged, or deleted: the text stays in the editor
-            self._signatures[path] = signature
-            try:
-                text = self._files.read_text(path)
-            except FileServiceError:
-                continue
-            if text == self._saved.get(path):
-                continue
-            self._saved[path] = text
-            if not self._project.is_dirty(path):
-                self._window.editor_tabs.replace_text(path, text)
-                self._window.show_message(_("{name} оновлено з диска").format(name=path.name))
-            elif self._window.editor_tabs.text(path) == text:
-                self._project.set_dirty(path, False)
-            else:
-                self._window.notify(
-                    _("Файл змінено на диску"),
-                    _(
-                        "{path} змінила інша програма, а тут є незбережені зміни. Збереження "
-                        "замінить версію з диска."
-                    ).format(path=self._relative(path)),
-                    ToastKind.WARNING,
-                    _("Перечитати з диска"),
-                    lambda p=path: self.reload_from_disk(p),
-                )
-
-    def reload_from_disk(self, path: Path) -> None:
-        """Drop the unsaved changes of ``path`` and show what is on disk."""
-        if path not in self._project.open_files or path not in self._saved:
-            return
-        self._window.editor_tabs.replace_text(path, self._saved[path])
-        self._project.set_dirty(path, False)
-
-    def _on_content_changed(self, path: Path, text: str) -> None:
-        if path in self._project.open_files:
-            self._project.set_dirty(path, text != self._saved.get(path))
-
-    def _on_tab_selected(self, path: Path) -> None:
-        if path in self._project.open_files:
-            self._project.set_active_file(path)
+        """Pick up open files that another program changed on disk (ExternalChangeWatcher)."""
+        self.external_changes.check()
 
     def _on_active_file_changed(self, path: Path | None) -> None:
         if path is not None:

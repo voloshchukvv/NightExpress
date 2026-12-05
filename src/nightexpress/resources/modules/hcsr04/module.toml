@@ -1,0 +1,57 @@
+# A module the "Add module" dialog can add to a project. The snippets are Jinja2:
+# p (the name of the peripherals from embassy_stm32::init) and the chosen pins trig, echo.
+# A module on plain GPIO: any free pins will do.
+id = "hcsr04"
+name = "HC-SR04 ultrasonic"
+module = "hcsr04"   # the driver becomes src/hcsr04.rs, used through `mod hcsr04;`
+bus = "gpio"
+kind = "sensor"     # the distance goes to the RTT tab
+
+# Module pin -> board pin, in the order of the module's header.
+wiring = [
+    ["VCC", "5V"],
+    ["TRIG", "{trig}"],
+    ["ECHO", "{echo}"],
+    ["GND", "GND"],
+]
+
+init = """
+// HC-SR04 distance sensor: TRIG = {{ trig }}, ECHO = {{ echo }} (added by "Add module").
+// ECHO gives 5 V: wire it through a divider (1 kOhm from ECHO, 2 kOhm to GND), or use a 3.3 V HC-SR04P.
+let mut sonar = {
+    use embassy_stm32::gpio::{Input, Level, Output, Pull, Speed};
+    // The echo is timed with the core's SysTick counter (core cycles); nothing else here uses it.
+    let mut systick = unsafe { cortex_m::Peripherals::steal() }.SYST;
+    systick.set_clock_source(cortex_m::peripheral::syst::SystClkSource::Core);
+    systick.set_reload(0x00FF_FFFF);
+    systick.clear_current();
+    systick.enable_counter();
+    let core_hz = embassy_stm32::rcc::clocks(&{{ p }}.RCC).sys.to_hertz().map_or(8_000_000, |hz| hz.0);
+    hcsr04::HcSr04::new(
+        Output::new({{ p }}.{{ trig }}, Level::Low, Speed::Low),
+        Input::new({{ p }}.{{ echo }}, Pull::Down),
+        cortex_m::peripheral::SYST::get_current,
+        core_hz,
+    )
+};
+defmt::info!("HC-SR04 ready: put something 2 cm to 4 m in front of it");
+"""
+
+loop = """
+match sonar.distance_mm() {
+    Ok(mm) => defmt::info!("HC-SR04: {} mm", mm),
+    Err(hcsr04::Error::OutOfRange) => defmt::info!("HC-SR04: nothing within 4 m"),
+    Err(hcsr04::Error::NoEcho) => defmt::warn!("HC-SR04 does not answer: check TRIG, ECHO and 5 V"),
+    Err(_) => {}
+}
+"""
+
+[description]
+uk = "Ультразвуковий далекомір HC-SR04: відстань від 2 см до 4 м, на будь-яких двох вільних виводах. Живлення 5 V, а вихід ECHO дає 5 V: підключайте його через дільник (1 кОм / 2 кОм) або візьміть HC-SR04P на 3,3 V. Відстань іде у вкладку RTT."
+en = "HC-SR04 ultrasonic rangefinder: distance from 2 cm to 4 m, on any two free pins. It runs on 5 V and its ECHO output gives 5 V: wire it through a divider (1 kΩ / 2 kΩ) or use a 3.3 V HC-SR04P. The distance goes to the RTT tab."
+es = "Telémetro ultrasónico HC-SR04: distancia de 2 cm a 4 m, en dos pines libres cualesquiera. Se alimenta a 5 V y su salida ECHO da 5 V: conéctala a través de un divisor (1 kΩ / 2 kΩ) o usa un HC-SR04P de 3,3 V. La distancia va a la pestaña RTT."
+fr = "Télémètre à ultrasons HC-SR04 : distance de 2 cm à 4 m, sur deux broches libres quelconques. Il s’alimente en 5 V et sa sortie ECHO donne 5 V : branchez-la à travers un diviseur (1 kΩ / 2 kΩ) ou prenez un HC-SR04P en 3,3 V. La distance va dans l’onglet RTT."
+de = "Ultraschall-Entfernungsmesser HC-SR04: Entfernung von 2 cm bis 4 m, an zwei beliebigen freien Pins. Er läuft mit 5 V, und sein ECHO-Ausgang liefert 5 V: über einen Spannungsteiler (1 kΩ / 2 kΩ) anschließen oder einen HC-SR04P für 3,3 V nehmen. Die Entfernung erscheint in der Registerkarte RTT."
+pt_BR = "Medidor de distância ultrassônico HC-SR04: de 2 cm a 4 m, em dois pinos livres quaisquer. Ele usa 5 V e a saída ECHO dá 5 V: ligue-a por um divisor (1 kΩ / 2 kΩ) ou use um HC-SR04P de 3,3 V. A distância vai para a aba RTT."
+pl = "Ultradźwiękowy dalmierz HC-SR04: odległość od 2 cm do 4 m, na dowolnych dwóch wolnych wyprowadzeniach. Zasilanie 5 V, a wyjście ECHO daje 5 V: podłącz je przez dzielnik (1 kΩ / 2 kΩ) albo weź HC-SR04P na 3,3 V. Odległość trafia na kartę RTT."
+zh_CN = "HC-SR04 超声波测距模块：测量 2 cm 到 4 m 的距离，可接任意两个空闲引脚。它用 5 V 供电，ECHO 输出为 5 V：请通过分压电阻（1 kΩ / 2 kΩ）连接，或选用 3.3 V 的 HC-SR04P。距离会显示在 RTT 标签页中。"

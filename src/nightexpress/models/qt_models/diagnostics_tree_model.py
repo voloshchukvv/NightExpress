@@ -136,7 +136,7 @@ class DiagnosticsTreeModel(QStandardItemModel):
         if file is None:
             return _(NO_FILE_GROUP)
         if self._project_dir is not None and file.is_relative_to(self._project_dir):
-            return file.relative_to(self._project_dir).as_posix()
+            return str(file.relative_to(self._project_dir))
         return str(file)
 
     def _rebuild(self) -> None:

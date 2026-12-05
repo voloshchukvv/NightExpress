@@ -1,0 +1,70 @@
+# A module the "Add module" dialog can add to a project. The snippets are Jinja2:
+# p (the name of the peripherals from embassy_stm32::init), bus (e.g. SPI1) and the chosen pins
+# sck, mosi, cs, dc, rst. A module on SPI creates its bus itself, here in init.
+id = "st7735"
+name = "ST7735 TFT 1.8\""
+module = "st7735"   # the driver becomes src/st7735.rs, used through `mod st7735;`
+bus = "spi"
+
+# Module pin -> board pin, in the order printed on the red 1.8" modules. A0 is data/command.
+wiring = [
+    ["VCC", "3.3V"],
+    ["GND", "GND"],
+    ["CS", "{cs}"],
+    ["RESET", "{rst}"],
+    ["A0", "{dc}"],
+    ["SDA", "{mosi}"],
+    ["SCK", "{sck}"],
+    ["LED", "3.3V"],
+]
+
+init = """
+// ST7735 display on {{ bus }}: SCK = {{ sck }}, SDA = {{ mosi }}, CS = {{ cs }}, A0 = {{ dc }}, RESET = {{ rst }} (added by "Add module").
+// Red and blue swapped: st7735::Panel::RED_TAB; noise along an edge: GREEN_TAB; 1.44": SQUARE_128X128; 0.96": IPS_80X160.
+let mut st7735 = {
+    use embassy_stm32::gpio::{Level, Output, Speed};
+    let mut config = embassy_stm32::spi::Config::default();
+    config.frequency = embassy_stm32::time::Hertz(1_000); // first the slowest: it tells the bus clock (÷256)
+    let mut spi = embassy_stm32::spi::Spi::new_blocking_txonly({{ p }}.{{ bus }}, {{ p }}.{{ sck }}, {{ p }}.{{ mosi }}, config);
+    // Then 15 MHz (the most the ST7735 takes), or half the bus clock if that is less (embassy stops on a faster one).
+    config.frequency = embassy_stm32::time::Hertz((spi.get_current_config().frequency.0 * 128).min(15_000_000));
+    let _ = spi.set_config(&config);
+    st7735::St7735::new(
+        spi,
+        Output::new({{ p }}.{{ cs }}, Level::High, Speed::VeryHigh),
+        Output::new({{ p }}.{{ dc }}, Level::Low, Speed::VeryHigh),
+        Output::new({{ p }}.{{ rst }}, Level::High, Speed::Low),
+        st7735::Panel::BLACK_TAB,
+    )
+};
+// The set-up needs pauses of a few ms: busy-wait, with the core clock embassy set.
+let cycles_per_ms = embassy_stm32::rcc::clocks(&{{ p }}.RCC).sys.to_hertz().map_or(8_000_000, |hz| hz.0) / 1000;
+let mut st7735_frame: i32 = 0;
+match st7735.init(|ms| cortex_m::asm::delay(ms * cycles_per_ms)) {
+    Ok(()) => {
+        let _ = st7735.draw_text(4, 6, "NightExpress", st7735::WHITE, st7735::BLACK, 1);
+        let _ = st7735.fill_rect(4, 24, 38, 30, st7735::RED);
+        let _ = st7735.fill_rect(45, 24, 38, 30, st7735::GREEN);
+        let _ = st7735.fill_rect(86, 24, 38, 30, st7735::BLUE);
+        let _ = st7735.draw_text(4, 66, "Frame:", st7735::YELLOW, st7735::BLACK, 1);
+        defmt::info!("ST7735: picture sent; a white screen means a wire or the RESET pin");
+    }
+    Err(_) => defmt::error!("ST7735: the SPI bus failed"),
+}
+"""
+
+loop = """
+// The ST7735: a counter that changes on every turn of the loop.
+st7735_frame = st7735_frame.wrapping_add(1);
+let _ = st7735.draw_number(4, 80, st7735_frame, st7735::WHITE, st7735::BLACK, 2);
+"""
+
+[description]
+uk = "Кольоровий TFT-дисплей на SPI (ST7735): червоні модулі 1,8\" 128×160, а також 1,44\" 128×128 і 0,96\" 80×160. Після прошивання на екрані з'являться напис, кольорові смуги й лічильник."
+en = "Colour TFT display on SPI (ST7735): the red 1.8\" 128×160 modules, also the 1.44\" 128×128 and 0.96\" 80×160 ones. After flashing, the screen shows a title, colour bars and a counter."
+es = "Pantalla TFT a color por SPI (ST7735): los módulos rojos de 1,8\" 128×160, y también los de 1,44\" 128×128 y 0,96\" 80×160. Tras grabar el firmware, la pantalla muestra un título, barras de color y un contador."
+fr = "Écran TFT couleur en SPI (ST7735) : les modules rouges de 1,8\" 128×160, ainsi que ceux de 1,44\" 128×128 et 0,96\" 80×160. Après le flashage, l’écran affiche un titre, des barres de couleur et un compteur."
+de = "Farb-TFT-Display an SPI (ST7735): die roten 1,8\"-Module mit 128×160, auch 1,44\" 128×128 und 0,96\" 80×160. Nach dem Flashen zeigt der Bildschirm einen Titel, Farbbalken und einen Zähler."
+pt_BR = "Tela TFT colorida por SPI (ST7735): os módulos vermelhos de 1,8\" 128×160, e também os de 1,44\" 128×128 e 0,96\" 80×160. Depois da gravação, a tela mostra um título, barras de cores e um contador."
+pl = "Kolorowy wyświetlacz TFT na SPI (ST7735): czerwone moduły 1,8\" 128×160, a także 1,44\" 128×128 i 0,96\" 80×160. Po wgraniu ekran pokazuje tytuł, kolorowe paski i licznik."
+zh_CN = "彩色 TFT 显示屏，SPI 接口（ST7735）：红色 1.8\" 128×160 模块，也适用于 1.44\" 128×128 和 0.96\" 80×160。烧录后，屏幕会显示标题、彩条和计数器。"

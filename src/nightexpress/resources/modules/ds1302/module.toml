@@ -1,0 +1,65 @@
+# A module the "Add module" dialog can add to a project. The snippets are Jinja2:
+# p (the name of the peripherals from embassy_stm32::init) and the chosen pins clk, dat, rst.
+# A module on plain GPIO: its driver works the lines bit by bit, any free pins will do.
+id = "ds1302"
+name = "DS1302 RTC"
+module = "ds1302"   # the driver becomes src/ds1302.rs, used through `mod ds1302;`
+bus = "gpio"
+kind = "sensor"     # the time goes to the RTT tab
+
+# Module pin -> board pin, in the order of the module's header.
+wiring = [
+    ["VCC", "3.3V"],
+    ["GND", "GND"],
+    ["CLK", "{clk}"],
+    ["DAT", "{dat}"],
+    ["RST", "{rst}"],
+]
+
+init = """
+// DS1302 clock: CLK = {{ clk }}, DAT = {{ dat }}, RST = {{ rst }} (added by "Add module").
+// The pauses of the three-wire transfer: busy-wait, with the core clock embassy set.
+let cycles_per_ms = embassy_stm32::rcc::clocks(&{{ p }}.RCC).sys.to_hertz().map_or(8_000_000, |hz| hz.0) / 1000;
+let mut ds1302 = {
+    use embassy_stm32::gpio::{Flex, Level, Output, Pull, Speed};
+    ds1302::Ds1302::new(
+        Output::new({{ p }}.{{ rst }}, Level::Low, Speed::Low),
+        Output::new({{ p }}.{{ clk }}, Level::Low, Speed::Low),
+        Flex::new({{ p }}.{{ dat }}),
+        // DAT goes both ways: an output while the chip listens, an input while it answers.
+        |dat: &mut Flex<'_>, direction: ds1302::Direction| match direction {
+            ds1302::Direction::Output => dat.set_as_output(Speed::Low),
+            ds1302::Direction::Input => dat.set_as_input(Pull::Down),
+        },
+        move || cortex_m::asm::delay(cycles_per_ms / 1000 + 1), // about a microsecond
+    )
+};
+match ds1302.init() {
+    Ok(true) => defmt::info!("DS1302 found, the clock runs"),
+    Ok(false) => {
+        // The clock stopped (first power-up, no coin cell): start it at this time. Put the time now here, flash, then remove this set.
+        let _ = ds1302.set(&ds1302::DateTime::new(2026, 1, 1, 12, 0, 0));
+        defmt::warn!("DS1302: the clock had stopped; set to 2026-01-01 12:00:00");
+    }
+    Err(_) => defmt::error!("DS1302 does not answer: check the wires and VCC"),
+}
+"""
+
+loop = """
+if let Ok(t) = ds1302.read() {
+    defmt::info!(
+        "DS1302: {=u16}-{=u8:02}-{=u8:02} {=u8:02}:{=u8:02}:{=u8:02}",
+        t.year, t.month, t.day, t.hours, t.minutes, t.seconds,
+    );
+}
+"""
+
+[description]
+uk = "Годинник реального часу з батарейкою (маленький модуль DS1302 з виводами CLK, DAT, RST): дата й час ідуть, навіть коли плату вимкнено. Підключається до будь-яких трьох вільних виводів. Час іде у вкладку RTT."
+en = "Real-time clock with a coin cell (the small DS1302 module with pins CLK, DAT, RST): the date and time keep going while the board is off. It takes any three free pins. The time goes to the RTT tab."
+es = "Reloj de tiempo real con pila (el pequeño módulo DS1302 con pines CLK, DAT, RST): la fecha y la hora siguen aunque la placa esté apagada. Se conecta a tres pines libres cualesquiera. La hora va a la pestaña RTT."
+fr = "Horloge temps réel avec pile (le petit module DS1302 aux broches CLK, DAT, RST) : la date et l’heure continuent même carte éteinte. Il se branche sur trois broches libres quelconques. L’heure va dans l’onglet RTT."
+de = "Echtzeituhr mit Knopfzelle (das kleine DS1302-Modul mit den Pins CLK, DAT, RST): Datum und Uhrzeit laufen weiter, auch wenn die Platine aus ist. Es kommt an drei beliebige freie Pins. Die Uhrzeit erscheint in der Registerkarte RTT."
+pt_BR = "Relógio de tempo real com bateria (o pequeno módulo DS1302 com pinos CLK, DAT, RST): a data e a hora continuam mesmo com a placa desligada. Ele usa três pinos livres quaisquer. A hora vai para a aba RTT."
+pl = "Zegar czasu rzeczywistego z baterią (mały moduł DS1302 z wyprowadzeniami CLK, DAT, RST): data i godzina płyną dalej, nawet gdy płytka jest wyłączona. Podłącza się do dowolnych trzech wolnych wyprowadzeń. Czas trafia na kartę RTT."
+zh_CN = "带纽扣电池的实时时钟（带 CLK、DAT、RST 引脚的小型 DS1302 模块）：开发板断电时日期和时间也会继续走。可以接任意三个空闲引脚。时间会显示在 RTT 标签页中。"

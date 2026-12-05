@@ -1,0 +1,68 @@
+# A module the "Add module" dialog can add to a project. The snippets are Jinja2:
+# p (the name of the peripherals from embassy_stm32::init), bus (e.g. SPI1) and the chosen pins
+# sck, mosi, cs, dc, rst. A module on SPI creates its bus itself, here in init.
+id = "ili9341"
+name = "ILI9341 TFT 2.8\""
+module = "ili9341"   # the driver becomes src/ili9341.rs, used through `mod ili9341;`
+bus = "spi"
+
+# Module pin -> board pin. SDO (MISO), the touch panel (T_*) and the SD card (SD_*) stay free.
+wiring = [
+    ["VCC", "3.3V"],
+    ["GND", "GND"],
+    ["CS", "{cs}"],
+    ["RESET", "{rst}"],
+    ["DC", "{dc}"],
+    ["SDI (MOSI)", "{mosi}"],
+    ["SCK", "{sck}"],
+    ["LED", "3.3V"],
+]
+
+init = """
+// ILI9341 display on {{ bus }}: SCK = {{ sck }}, MOSI = {{ mosi }}, CS = {{ cs }}, DC = {{ dc }}, RESET = {{ rst }} (added by "Add module").
+let mut ili9341 = {
+    use embassy_stm32::gpio::{Level, Output, Speed};
+    let mut config = embassy_stm32::spi::Config::default();
+    config.frequency = embassy_stm32::time::Hertz(1_000); // first the slowest: it tells the bus clock (÷256)
+    let mut spi = embassy_stm32::spi::Spi::new_blocking_txonly({{ p }}.{{ bus }}, {{ p }}.{{ sck }}, {{ p }}.{{ mosi }}, config);
+    // Then 20 MHz, or half the bus clock if that is less (embassy stops on a faster one).
+    config.frequency = embassy_stm32::time::Hertz((spi.get_current_config().frequency.0 * 128).min(20_000_000));
+    let _ = spi.set_config(&config);
+    ili9341::Ili9341::new(
+        spi,
+        Output::new({{ p }}.{{ cs }}, Level::High, Speed::VeryHigh),
+        Output::new({{ p }}.{{ dc }}, Level::Low, Speed::VeryHigh),
+        Output::new({{ p }}.{{ rst }}, Level::High, Speed::Low),
+    )
+};
+// The set-up needs pauses of a few ms: busy-wait, with the core clock embassy set.
+let cycles_per_ms = embassy_stm32::rcc::clocks(&{{ p }}.RCC).sys.to_hertz().map_or(8_000_000, |hz| hz.0) / 1000;
+let mut ili9341_frame: i32 = 0;
+match ili9341.init(|ms| cortex_m::asm::delay(ms * cycles_per_ms)) {
+    Ok(()) => {
+        let _ = ili9341.draw_text(10, 10, "NightExpress", ili9341::WHITE, ili9341::BLACK, 3);
+        let _ = ili9341.fill_rect(10, 50, 70, 40, ili9341::RED);
+        let _ = ili9341.fill_rect(85, 50, 70, 40, ili9341::GREEN);
+        let _ = ili9341.fill_rect(160, 50, 70, 40, ili9341::BLUE);
+        let _ = ili9341.draw_text(10, 110, "Frame:", ili9341::YELLOW, ili9341::BLACK, 2);
+        defmt::info!("ILI9341: picture sent; a white screen means a wire or the RESET pin");
+    }
+    Err(_) => defmt::error!("ILI9341: the SPI bus failed"),
+}
+"""
+
+loop = """
+// The display: a counter that changes on every turn of the loop.
+ili9341_frame = ili9341_frame.wrapping_add(1);
+let _ = ili9341.draw_number(94, 110, ili9341_frame, ili9341::WHITE, ili9341::BLACK, 2);
+"""
+
+[description]
+uk = "Кольоровий TFT-дисплей 240×320 на SPI (червоні модулі 2.2–3.2\" з ILI9341). Після прошивання на екрані з'являться напис, кольорові смуги й лічильник."
+en = "Colour TFT display, 240×320, on SPI (the red 2.2–3.2\" modules with an ILI9341). After flashing, the screen shows a title, colour bars and a counter."
+es = "Pantalla TFT a color de 240×320 por SPI (los módulos rojos de 2,2–3,2\" con ILI9341). Tras grabar el firmware, la pantalla muestra un título, barras de color y un contador."
+fr = "Écran TFT couleur 240×320 en SPI (les modules rouges de 2,2 à 3,2\" avec un ILI9341). Après le flashage, l’écran affiche un titre, des barres de couleur et un compteur."
+de = "Farb-TFT-Display mit 240×320 an SPI (die roten 2,2–3,2\"-Module mit ILI9341). Nach dem Flashen zeigt der Bildschirm einen Titel, Farbbalken und einen Zähler."
+pt_BR = "Tela TFT colorida 240×320 por SPI (os módulos vermelhos de 2,2–3,2\" com ILI9341). Depois da gravação, a tela mostra um título, barras de cores e um contador."
+pl = "Kolorowy wyświetlacz TFT 240×320 na SPI (czerwone moduły 2,2–3,2\" z ILI9341). Po wgraniu ekran pokazuje tytuł, kolorowe paski i licznik."
+zh_CN = "彩色 TFT 显示屏，240×320，SPI 接口（带 ILI9341 的红色 2.2–3.2\" 模块）。烧录后，屏幕会显示标题、彩条和计数器。"

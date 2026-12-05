@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from pathlib import Path
 
 from PySide6.QtCore import QEvent, QPoint, QSignalBlocker, QSize, Qt, Signal
@@ -151,6 +152,8 @@ class EditorTabsView(QWidget):
     cursor_moved = Signal(int, int)
     editing_changed = Signal(bool)  # whether the source editor is visible
     command_requested = Signal(str)
+    breakpoint_toggled = Signal(object, int)  # Path, 1-based line
+    breakpoints_moved = Signal(object, object)  # Path, tuple[int, ...]: moved by an edit
 
     def __init__(self, parent: QWidget | None = None, editor: MonacoEditor | None = None) -> None:
         super().__init__(parent)
@@ -184,6 +187,8 @@ class EditorTabsView(QWidget):
         self.editor.content_changed.connect(self._on_content_changed)
         self.editor.cursor_moved.connect(self.cursor_moved)
         self.editor.command_requested.connect(self.command_requested)
+        self.editor.breakpoint_toggled.connect(self.breakpoint_toggled)
+        self.editor.breakpoints_moved.connect(self.breakpoints_moved)
         self.markdown_preview = MarkdownPreview(self)
         self.markdown_preview.file_requested.connect(self._open_markdown_link)
         self.empty = EmptyEditor(self)
@@ -304,6 +309,17 @@ class EditorTabsView(QWidget):
     def replace_text(self, path: Path, text: str) -> None:
         self.editor.replace_text(path, text)
         self._update_markdown_preview(path, text)
+
+    def replace_text_if_unchanged(
+        self, path: Path, expected: str, text: str, done: Callable[[bool], None]
+    ) -> None:
+        def applied(success: bool) -> None:
+            current = self.editor.text(path)
+            if current is not None:
+                self._update_markdown_preview(path, current)
+            done(success)
+
+        self.editor.replace_text_if_unchanged(path, expected, text, applied)
 
     def reveal(self, path: Path, line: int, column: int = 1) -> None:
         self.set_current(path)

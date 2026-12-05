@@ -10,6 +10,8 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
+from collections.abc import Iterable, Mapping
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -129,6 +131,13 @@ class SettingsStore:
 
     # --- per-project values ----------------------------------------------------------------
 
+    def workspace_package(self, root: Path) -> Path | None:
+        relative = self._get_str(f"{_project_key(root)}/workspace_package")
+        return root / relative if relative else None
+
+    def set_workspace_package(self, root: Path, package: Path) -> None:
+        self._s.setValue(f"{_project_key(root)}/workspace_package", os.path.relpath(package, root))
+
     def project_upload_target(self, project: Path) -> str | None:
         """Stable id of the probe / serial adapter last used for this project."""
         return self._get_str(f"{_project_key(project)}/upload_target")
@@ -154,6 +163,41 @@ class SettingsStore:
 
     def set_project_opened_at(self, project: Path, moment: datetime) -> None:
         self._s.setValue(f"{_project_key(project)}/opened_at", moment.isoformat(timespec="seconds"))
+
+    def project_breakpoints(self, project: Path) -> dict[Path, tuple[int, ...]]:
+        """The debugger's breakpoints in the project's files (saved relative to the project,
+        so they survive moving the folder)."""
+        raw = self._get_str(f"{_project_key(project)}/breakpoints")
+        try:
+            data = json.loads(raw) if raw else {}
+        except ValueError:
+            return {}
+        if not isinstance(data, dict):
+            return {}
+        result: dict[Path, tuple[int, ...]] = {}
+        for relative, lines in data.items():
+            if isinstance(relative, str) and isinstance(lines, list):
+                kept = tuple(sorted({n for n in lines if isinstance(n, int) and n > 0}))
+                if kept:
+                    result[project / relative] = kept
+        return result
+
+    def set_project_breakpoints(
+        self, project: Path, breakpoints: Mapping[Path, Iterable[int]]
+    ) -> None:
+        data = {}
+        for path, lines in breakpoints.items():
+            try:
+                relative = path.relative_to(project).as_posix()
+            except ValueError:
+                continue  # a file outside the project (a library): not kept
+            if kept := sorted(set(lines)):
+                data[relative] = kept
+        key = f"{_project_key(project)}/breakpoints"
+        if data:
+            self._s.setValue(key, json.dumps(data, sort_keys=True))
+        else:
+            self._s.remove(key)
 
     def project_build_profile(self, project: Path) -> BuildProfile:
         raw = self._get_str(f"{_project_key(project)}/build_profile")

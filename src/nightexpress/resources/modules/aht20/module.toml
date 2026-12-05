@@ -1,0 +1,42 @@
+# A module the "Add module" dialog can add to a project. The snippets are Jinja2:
+# p (the name of the peripherals from embassy_stm32::init), bus, scl, sda (the chosen pins) and
+# i2c (this module's device on the shared bus, e.g. RefCellDevice::new(&i2c1)).
+id = "aht20"
+name = "AHT20 / AHT21 / AHT10"
+module = "aht20"   # the driver becomes src/aht20.rs, used through `mod aht20;`
+bus = "i2c"
+
+# Module pin -> board pin.
+wiring = [["VIN", "3.3V"], ["GND", "GND"], ["SCL", "{scl}"], ["SDA", "{sda}"]]
+
+init = """
+// AHT20 on {{ bus }} (added by "Add module"). An AHT10: aht.set_check_crc(false) after init.
+let mut aht = aht20::Aht20::new({{ i2c }});
+// The set-up needs pauses of a few ms: busy-wait, with the core clock embassy set.
+let cycles_per_ms = embassy_stm32::rcc::clocks(&{{ p }}.RCC).sys.to_hertz().map_or(8_000_000, |hz| hz.0) / 1000;
+match aht.init(|ms| cortex_m::asm::delay(ms * cycles_per_ms)) {
+    Ok(()) => defmt::info!("AHT20 found at 0x38"),
+    Err(_) => defmt::error!("AHT20 does not answer at 0x38: check the wires and 3.3 V"),
+}
+"""
+
+loop = """
+// A measurement takes about 80 ms.
+if let Ok(r) = aht.read() {
+    defmt::info!(
+        "AHT20: {}.{} C | {}.{} %",
+        r.temperature_centi_c / 100, (r.temperature_centi_c % 100).abs() / 10,
+        r.humidity_centi_percent / 100, r.humidity_centi_percent % 100 / 10,
+    );
+}
+"""
+
+[description]
+uk = "Термометр і гігрометр (AHT20, AHT21, давніший AHT10; також плати AHT20 + BMP280). Температура й вологість ідуть у вкладку RTT."
+en = "Thermometer and hygrometer (AHT20, AHT21, the older AHT10; also the AHT20 + BMP280 boards). Temperature and humidity go to the RTT tab."
+es = "Termómetro e higrómetro (AHT20, AHT21, el antiguo AHT10; también las placas AHT20 + BMP280). La temperatura y la humedad van a la pestaña RTT."
+fr = "Thermomètre et hygromètre (AHT20, AHT21, l’ancien AHT10 ; aussi les cartes AHT20 + BMP280). La température et l’humidité vont dans l’onglet RTT."
+de = "Thermometer und Hygrometer (AHT20, AHT21, der ältere AHT10; auch die Platinen AHT20 + BMP280). Temperatur und Luftfeuchtigkeit erscheinen in der Registerkarte RTT."
+pt_BR = "Termômetro e higrômetro (AHT20, AHT21, o antigo AHT10; também as placas AHT20 + BMP280). A temperatura e a umidade vão para a aba RTT."
+pl = "Termometr i higrometr (AHT20, AHT21, starszy AHT10; także płytki AHT20 + BMP280). Temperatura i wilgotność trafiają na kartę RTT."
+zh_CN = "温度计和湿度计（AHT20、AHT21、较早的 AHT10；也适用于 AHT20 + BMP280 板）。温度和湿度会显示在 RTT 标签页中。"

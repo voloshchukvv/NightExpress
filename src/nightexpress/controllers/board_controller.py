@@ -110,7 +110,12 @@ class BoardController(QObject):
             return False  # the configuration on disk must be the one the user sees
         try:
             plan = self._migration.plan(
-                config.path, config.name, self._known(config), (board, chip), config.upload_method
+                config.path,
+                config.name,
+                self._known(config),
+                (board, chip),
+                config.upload_method,
+                config.workspace_root,
             )
         except BoardMigrationError as exc:
             window.show_error(_("Не вдалося змінити плату"), str(exc))
@@ -146,7 +151,9 @@ class BoardController(QObject):
 
     def _report(self, plan: MigrationPlan) -> None:
         build, window = self._build, self._window
-        root = plan.project_dir
+        # The log's links are opened relative to the project's root (a workspace's, if any).
+        config = self._project.config
+        root = config.root_path if config is not None else plan.project_dir
         build.reset_results()  # problems and log of earlier builds were about the other chip
         build.append_log(
             _("Плату змінено: {board} ({chip}).").format(
@@ -161,7 +168,7 @@ class BoardController(QObject):
         if plan.hints:
             build.append_log(_("Перевірте в коді (застосунок його не змінював):"))
             for hint in plan.hints:
-                where = hint.file.relative_to(root).as_posix()
+                where = hint.file.relative_to(root) if hint.file.is_relative_to(root) else hint.file
                 build.append_log(f"  --> {where}:{hint.line}:{hint.column}  {hint.message}")
         build.append_log(
             _("Наступна збірка буде повною: залежності збираються заново під цей чип.")

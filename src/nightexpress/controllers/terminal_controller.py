@@ -17,7 +17,8 @@ from nightexpress.i18n import _
 from nightexpress.models.entities import ProjectConfig
 from nightexpress.models.state import ProjectModel
 from nightexpress.services.pty_session import PtyError, PtySession
-from nightexpress.views.main_window import TERMINAL_TAB, MainWindow
+from nightexpress.views.bottom_panel_view import TERMINAL_TAB
+from nightexpress.views.main_window import MainWindow
 
 DIM, RESET = "\x1b[2m", "\x1b[0m"
 
@@ -46,7 +47,7 @@ class TerminalController(QObject):
         self._session.output.connect(self._view.write)
         self._session.exited.connect(self._on_exited)
         project_model.config_changed.connect(self._on_project_changed)
-        window.bottom_tabs.currentChanged.connect(self._on_tab_changed)
+        window.bottom_panel.current_changed.connect(self._on_tab_changed)
         self._on_project_changed(project_model.config)
 
     @property
@@ -60,7 +61,7 @@ class TerminalController(QObject):
     # --- internals -------------------------------------------------------------------------
 
     def _terminal_shown(self) -> bool:
-        return self._window.bottom_tabs.currentIndex() == TERMINAL_TAB
+        return self._window.bottom_panel.current_tab == TERMINAL_TAB
 
     def _on_project_changed(self, config: ProjectConfig | None) -> None:
         path = config.path if config is not None else None

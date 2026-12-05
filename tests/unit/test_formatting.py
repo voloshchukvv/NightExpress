@@ -75,6 +75,19 @@ def test_home_relative() -> None:
     assert len(long) == 30 and "…" in long and long.endswith("/Blink")
 
 
+def test_home_relative_on_windows_keeps_the_whole_path() -> None:
+    """Windows has no "~": the path is written as Explorer writes it."""
+    from pathlib import PureWindowsPath
+
+    from nightexpress.views.formatting import home_relative
+
+    home = PureWindowsPath("C:/Users/dev")
+    blink = PureWindowsPath("C:/Users/dev/Projects/Blink")
+    assert home_relative(blink, home, os="windows") == r"C:\Users\dev\Projects\Blink"
+    long = home_relative(PureWindowsPath("D:/" + "x" * 80 + "/Blink"), home, 30, os="windows")
+    assert len(long) == 30 and long.startswith("D:\\") and long.endswith("\\Blink")
+
+
 def test_decimal_sign_follows_the_language(english: None) -> None:
     assert decimal(9.63, 1) == "9.6"
     assert decimal(0.5, 2) == "0.50"

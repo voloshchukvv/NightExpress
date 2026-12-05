@@ -62,6 +62,8 @@ class CargoService(QObject):
         self._diagnostics: list[Diagnostic] = []
         self._elf: Path | None = None
         self._cargo_success: bool | None = None
+        self._package: str | None = None
+        self._manifest: Path | None = None
 
     @property
     def is_running(self) -> bool:
@@ -79,13 +81,17 @@ class CargoService(QObject):
             env["PATH"] = self._search_path
         return env or None
 
-    def build_spec(self, project_dir: Path, profile: BuildProfile) -> ProcessSpec:
+    def build_spec(
+        self, project_dir: Path, profile: BuildProfile, package: str | None = None
+    ) -> ProcessSpec:
         args = [*self._command[1:], "build", MESSAGE_FORMAT, "--color=always"]
+        if package is not None:
+            args.extend(("--package", package))
         if profile is BuildProfile.RELEASE:
             args.append("--release")
         return ProcessSpec(self._command[0], tuple(args), cwd=project_dir, env=self._env())
 
-    def clean(self, project_dir: Path) -> None:
+    def clean(self, project_dir: Path, package: str | None = None) -> None:
         """`cargo clean` (only on explicit user request: it throws away the build cache)."""
         if self.is_running:
             raise RuntimeError("cargo is already running")
@@ -94,16 +100,27 @@ class CargoService(QObject):
         self._elf = None
         self._cargo_success = None
         args = (*self._command[1:], "clean", "--color=always")
+        if package is not None:
+            args += ("--package", package)
         self._runner.start(ProcessSpec(self._command[0], args, cwd=project_dir, env=self._env()))
 
-    def build(self, project_dir: Path, profile: BuildProfile = BuildProfile.RELEASE) -> None:
+    def build(
+        self,
+        project_dir: Path,
+        profile: BuildProfile = BuildProfile.RELEASE,
+        *,
+        package: str | None = None,
+        workspace_root: Path | None = None,
+    ) -> None:
         if self.is_running:
             raise RuntimeError("a build is already running")
-        self._parser = CargoMessageParser(project_dir)
+        self._parser = CargoMessageParser(workspace_root or project_dir)
+        self._package = package
+        self._manifest = project_dir / "Cargo.toml" if package else None
         self._diagnostics = []
         self._elf = None
         self._cargo_success = None
-        self._runner.start(self.build_spec(project_dir, profile))
+        self._runner.start(self.build_spec(project_dir, profile, package))
 
     def cancel(self) -> None:
         self._runner.cancel()
@@ -125,7 +142,12 @@ class CargoService(QObject):
                 self.log_line.emit(rendered)
             self.diagnostic.emit(event.diagnostic)
         elif isinstance(event, ArtifactEvent):
-            self._elf = event.executable
+            if (
+                self._package is None
+                or (event.manifest_path is not None and event.manifest_path == self._manifest)
+                or (event.manifest_path is None and event.package_name == self._package)
+            ):
+                self._elf = event.executable
         elif isinstance(event, FinishedEvent):
             self._cargo_success = event.success
         elif event is None and line.strip() and not line.lstrip().startswith("{"):

@@ -18,12 +18,15 @@ from typing import Any, TypeVar
 
 from nightexpress.models.entities import (
     BoardDefinition,
+    BoardFeature,
     BootloaderInfo,
     ButtonInfo,
     ChipDefinition,
     ExampleDefinition,
+    FeatureKind,
     I2cInfo,
     LedInfo,
+    SpiInfo,
     SupportStatus,
     UartInfo,
     UploadMethod,
@@ -135,10 +138,26 @@ class _Reader:
     def objects(self, key: str) -> list[_Reader]:
         return [_Reader(item, f"{self.at(key)}[{i}]") for i, item in enumerate(self.list_(key))]
 
+    def opt_objects(self, key: str) -> list[_Reader]:
+        """A list of objects that may be left out: then it is empty."""
+        if self._take(key, optional=True) is None:
+            return []
+        return self.objects(key)
+
     def finish(self) -> None:
         unknown = sorted(set(self._data) - self._used)
         if unknown:
             raise CatalogError(f"{self._path}: unknown key(s) {', '.join(map(repr, unknown))}")
+
+
+def _features(r: _Reader) -> tuple[BoardFeature, ...]:
+    features = []
+    for item in r.opt_objects("features"):
+        kind = item.enum_("kind", FeatureKind)
+        value = item.opt_str("value") or ""
+        item.finish()
+        features.append(BoardFeature(kind, value))
+    return tuple(features)
 
 
 def _build(path: str, factory: Callable[[], T]) -> T:
@@ -174,6 +193,8 @@ def _parse_chip(r: _Reader, path: str) -> ChipDefinition:
         "idcode_address": r.hex_("idcode_address"),
         "flash_size_address": r.hex_("flash_size_address"),
         "default_sysclk_hz": r.int_("default_sysclk_hz"),
+        "max_sysclk_hz": r.int_("max_sysclk_hz"),
+        "embassy_extra_features": r.opt_str_list("embassy_extra_features"),
     }
     r.finish()
     return _build(path, lambda: ChipDefinition(**fields, bootloader=bootloader))
@@ -198,6 +219,14 @@ def _parse_board(r: _Reader, path: str) -> BoardDefinition:
         bus, scl, sda = i2c_r.str_("peripheral"), i2c_r.str_("scl_pin"), i2c_r.str_("sda_pin")
         i2c_r.finish()
         i2c = _build(i2c_r.at("peripheral"), lambda: I2cInfo(bus, scl, sda))
+    spi = None
+    if (spi_r := r.opt_obj("spi")) is not None:
+        spi_fields = [
+            spi_r.str_(key)
+            for key in ("peripheral", "sck_pin", "mosi_pin", "cs_pin", "dc_pin", "rst_pin")
+        ]
+        spi_r.finish()
+        spi = _build(spi_r.at("peripheral"), lambda: SpiInfo(*spi_fields))
     uart = None
     if (uart_r := r.opt_obj("uart")) is not None:
         periph, tx, rx = uart_r.str_("peripheral"), uart_r.str_("tx_pin"), uart_r.str_("rx_pin")
@@ -218,6 +247,7 @@ def _parse_board(r: _Reader, path: str) -> BoardDefinition:
         "chip_id": r.str_("chip"),
         "aliases": r.str_list("aliases"),
         "nicknames": r.opt_str_list("nicknames"),
+        "features": _features(r),
         "default_upload_method": r.enum_("default_upload_method", UploadMethod),
         "status": r.enum_("status", SupportStatus),
         "notes": r.opt_str("notes") or "",
@@ -226,7 +256,13 @@ def _parse_board(r: _Reader, path: str) -> BoardDefinition:
     return _build(
         path,
         lambda: BoardDefinition(
-            **fields, led=led, button=button, uart=uart, i2c=i2c, upload_methods=tuple(methods)
+            **fields,
+            led=led,
+            button=button,
+            uart=uart,
+            i2c=i2c,
+            spi=spi,
+            upload_methods=tuple(methods),
         ),
     )
 

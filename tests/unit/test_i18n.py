@@ -129,6 +129,20 @@ def test_choice_of_language(locales: Path) -> None:
     assert catalog.resolve("a-language-that-was-removed", ["uk-UA"]) == "uk"
 
 
+def test_system_languages_with_a_script_subtag(locales: Path) -> None:
+    """macOS and Qt name Chinese with its script: "zh-Hans-CN", "zh-Hant-TW", "zh-Hans"."""
+    make_locale(locales, "zh_CN", "简体中文")
+    make_locale(locales, "pt_BR", "Português (Brasil)")
+    catalog = LanguageCatalog.load(locales)
+    assert catalog.resolve(SYSTEM_LANGUAGE, ["zh-Hans-CN", "zh-CN", "zh-Hans", "zh"]) == "zh_CN"
+    assert catalog.resolve(SYSTEM_LANGUAGE, ["zh-Hans"]) == "zh_CN"
+    assert catalog.resolve(SYSTEM_LANGUAGE, ["zh-Hans-SG"]) == "zh_CN"  # Singapore: Simplified
+    # Traditional is not Simplified, even when the list of the system ends with a bare "zh".
+    assert catalog.resolve(SYSTEM_LANGUAGE, ["zh-Hant-TW", "zh-TW", "zh-Hant", "zh"]) == "en"
+    assert catalog.resolve(SYSTEM_LANGUAGE, ["pt-BR"]) == "pt_BR"
+    assert catalog.resolve(SYSTEM_LANGUAGE, ["uk-Cyrl-UA"]) == "uk"
+
+
 def test_system_choice_without_english_is_the_source_language(tmp_path: Path) -> None:
     make_locale(tmp_path, "uk", "Українська")
     assert LanguageCatalog.load(tmp_path).resolve(SYSTEM_LANGUAGE, ["de-DE"]) == "uk"

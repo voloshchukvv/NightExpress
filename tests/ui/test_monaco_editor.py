@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Any
 
 import pytest
+from PySide6.QtCore import Qt
 from PySide6.QtGui import QColor
 
 from nightexpress.app import build_app
@@ -80,6 +81,120 @@ def test_language_for(name: str, language: str) -> None:
 def test_loads_without_console_errors(editor: MonacoEditor) -> None:
     assert editor.is_ready
     assert [m for m in editor.console_messages if m[0] == "error"] == []
+
+
+def test_incremental_edits_preserve_unicode_multicursor_and_undo(qtbot, editor: MonacoEditor):
+    source = "// 😀 привіт\r\nlet a = 1;\r\nlet b = 2;\r\n"
+    editor.open_document(MAIN, source)
+    patches = []
+    editor._bridge.content_patched.connect(lambda *args: patches.append(args))
+    js(
+        qtbot,
+        editor,
+        "(monaco.editor.getEditors()[0].getModel().pushEditOperations([], ["
+        "{range:new monaco.Range(1,4,1,6),text:'🚀🚀'},"
+        "{range:new monaco.Range(3,9,3,10),text:'😀'}], () => null), true)",
+    )
+    expected = "// 🚀🚀 привіт\r\nlet a = 1;\r\nlet b = 😀;\r\n"
+    qtbot.waitUntil(lambda: editor.text(MAIN) == expected)
+    assert len(patches) == 1 and len(patches[0][1]) == 2
+    assert source not in json.dumps(patches)
+    from nightexpress.views.editor.monaco_editor import EditorAction
+
+    editor.trigger_action(EditorAction.UNDO)
+    qtbot.waitUntil(lambda: editor.text(MAIN) == source)
+    editor.trigger_action(EditorAction.REDO)
+    qtbot.waitUntil(lambda: editor.text(MAIN) == expected)
+
+
+def test_programmatic_replace_rejects_queued_old_edits_and_remains_undoable(qtbot, editor):
+    source = "fn main() {}\n"
+    editor.open_document(MAIN, source)
+    js(qtbot, editor, "true")
+    previous_revision = editor._revisions[MAIN]
+    editor.replace_text(MAIN, "// replacement\n")
+    editor._on_content_patched(
+        str(MAIN), [{"offset": 0, "length": 0, "text": "stale"}], 2, previous_revision
+    )
+    assert editor.text(MAIN) == "// replacement\n"
+    wait_js(qtbot, editor, "monaco.editor.getModels()[0].getValue()", "// replacement\n")
+    from nightexpress.views.editor.monaco_editor import EditorAction
+
+    editor.trigger_action(EditorAction.UNDO)
+    qtbot.waitUntil(lambda: editor.text(MAIN) == source)
+
+
+def test_large_document_sends_small_patch_instead_of_full_text(qtbot, editor):
+    source = "// large file\n" * 80_000
+    editor.open_document(MAIN, source)
+    patches = []
+    editor._bridge.content_patched.connect(lambda *args: patches.append(args))
+    js(
+        qtbot,
+        editor,
+        "(monaco.editor.getModels()[0].applyEdits("
+        "[{range:new monaco.Range(1,1,1,1),text:'x'}]), true)",
+    )
+    qtbot.waitUntil(lambda: editor.text(MAIN) == "x" + source)
+    assert len(json.dumps(patches)) < 300
+
+
+def test_mixed_line_endings_are_synchronized_before_incremental_edit(qtbot, editor):
+    editor.open_document(MAIN, "// first\r\n// second\n// third\r\n")
+    normalized = js(qtbot, editor, "monaco.editor.getModels()[0].getValue()")
+    qtbot.waitUntil(lambda: editor.text(MAIN) == normalized)
+    js(
+        qtbot,
+        editor,
+        "(monaco.editor.getModels()[0].applyEdits("
+        "[{range:new monaco.Range(2,1,2,1),text:'x'}]), true)",
+    )
+    actual = js(qtbot, editor, "monaco.editor.getModels()[0].getValue()")
+    qtbot.waitUntil(lambda: editor.text(MAIN) == actual)
+
+
+def test_conditional_replace_checks_live_buffer_before_overwriting(qtbot, editor):
+    editor.open_document(MAIN, SOURCE)
+    js(qtbot, editor, "true")
+    editor._bridge.blockSignals(True)
+    js(
+        qtbot,
+        editor,
+        "(monaco.editor.getModels()[0].applyEdits("
+        "[{range:new monaco.Range(1,1,1,1),text:'// newest edit\\n'}]), true)",
+    )
+    qtbot.wait(30)
+    editor._bridge.blockSignals(False)
+    assert editor.text(MAIN) == SOURCE
+    applied, seen = [], []
+    # The live buffer must be known when `done` runs, not only after the bridge's
+    # documentReset: here that message is held back while the replacement is answered.
+    editor._bridge.blockSignals(True)
+    editor.replace_text_if_unchanged(
+        MAIN,
+        SOURCE,
+        "// replacement\n",
+        lambda ok: (applied.append(ok), seen.append(editor.text(MAIN))),
+    )
+    qtbot.waitUntil(lambda: bool(applied))
+    editor._bridge.blockSignals(False)
+    assert applied == [False]
+    assert seen == ["// newest edit\n" + SOURCE]
+    assert editor.text(MAIN) == "// newest edit\n" + SOURCE
+
+
+def test_changing_line_endings_keeps_incremental_offsets_in_sync(qtbot, editor):
+    editor.open_document(MAIN, SOURCE.replace("\n", "\r\n"))
+    js(qtbot, editor, "(monaco.editor.getModels()[0].setEOL(0), true)")
+    qtbot.waitUntil(lambda: editor.text(MAIN) == SOURCE)
+    js(
+        qtbot,
+        editor,
+        "(monaco.editor.getModels()[0].applyEdits("
+        "[{range:new monaco.Range(2,1,2,1),text:'// inserted\\n'}]), true)",
+    )
+    actual = js(qtbot, editor, "monaco.editor.getModels()[0].getValue()")
+    qtbot.waitUntil(lambda: editor.text(MAIN) == actual)
 
 
 def test_calls_before_ready_are_queued(qtbot) -> None:
@@ -232,6 +347,13 @@ def test_unknown_document_operations_raise(editor: MonacoEditor) -> None:
         ("-", "Minus", 189, {"cmd": True}, "zoom_out"),
         ("0", "Digit0", 48, {"cmd": True}, "zoom_reset"),
         ("F", "KeyF", 70, {"shiftKey": True, "altKey": True}, "format"),
+        ("F5", "F5", 116, {}, "debug_start"),
+        ("F5", "F5", 116, {"shiftKey": True}, "debug_stop"),
+        ("F5", "F5", 116, {"cmd": True, "shiftKey": True}, "debug_restart"),
+        ("F6", "F6", 117, {}, "debug_pause"),
+        ("F10", "F10", 121, {}, "step_over"),
+        ("F11", "F11", 122, {}, "step_in"),
+        ("F11", "F11", 122, {"shiftKey": True}, "step_out"),
     ],
 )
 def test_new_shortcuts_pressed_in_the_editor(
@@ -365,3 +487,226 @@ def test_command_palette_looks_like_quick_open(qtbot, editor: MonacoEditor) -> N
             rgb(theme.color(token)) for token in ("surface", "text", "accent_soft", "focus")
         ]
         wait_js(qtbot, editor, colors, expected)
+
+
+def _decorations(path: Path) -> str:
+    """JS: the debugger marks of ``path`` as sorted [line, glyph class, line class] rows."""
+    return (
+        f"monaco.editor.getModel(monaco.Uri.file({json.dumps(str(path))})).getAllDecorations()"
+        ".filter(d => /ne-/.test(d.options.glyphMarginClassName || ''))"
+        ".map(d => [d.range.startLineNumber, d.options.glyphMarginClassName,"
+        " d.options.className || null])"
+        ".sort((a, b) => a[0] - b[0] || a[1].localeCompare(b[1]))"
+    )
+
+
+def _click_gutter(qtbot, editor: MonacoEditor, line: int, area: str) -> None:
+    """A real mouse click in the glyph margin or on the line number of ``line``."""
+    from PySide6.QtCore import QPoint
+    from PySide6.QtTest import QTest
+
+    wait_js(qtbot, editor, "!!document.querySelector('.view-lines .view-line')", True)
+    x, y = js(
+        qtbot,
+        editor,
+        "(() => { const e = monaco.editor.getEditors()[0], l = e.getLayoutInfo();"
+        f" const p = e.getScrolledVisiblePosition({{lineNumber: {line}, column: 1}});"
+        " const r = document.getElementById('container').getBoundingClientRect();"
+        f" const left = l.{area}Left + l.{area}Width / 2;"
+        " return [Math.round(r.left + left), Math.round(r.top + p.top + p.height / 2)]; })()",
+    )
+    target = editor._view.focusProxy() or editor._view
+    QTest.mouseClick(
+        target, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier, QPoint(x, y)
+    )
+
+
+@pytest.mark.parametrize("area", ["glyphMargin", "lineNumbers"])
+def test_gutter_click_asks_for_a_breakpoint(qtbot, editor: MonacoEditor, area: str) -> None:
+    editor.open_document(MAIN, SOURCE)
+    with qtbot.waitSignal(editor.breakpoint_toggled, timeout=5000) as blocker:
+        _click_gutter(qtbot, editor, 2, area)
+    assert blocker.args == [MAIN, 2]
+    # Python decides: the click itself draws nothing.
+    qtbot.wait(100)
+    assert js(qtbot, editor, _decorations(MAIN)) == []
+
+
+def test_breakpoint_toggle_of_unknown_document_is_dropped(editor: MonacoEditor) -> None:
+    received: list[Any] = []
+    editor.breakpoint_toggled.connect(lambda *a: received.append(a))
+    editor._bridge.breakpointToggled(str(CARGO), 1)
+    assert received == []
+
+
+def test_breakpoints_and_execution_line_are_drawn(qtbot, editor: MonacoEditor) -> None:
+    editor.open_document(MAIN, SOURCE)
+    editor.set_breakpoints(MAIN, [2, 1, 9], verified=[2])  # line 9 does not exist
+    wait_js(
+        qtbot,
+        editor,
+        _decorations(MAIN),
+        [[1, "ne-breakpoint ne-unverified", None], [2, "ne-breakpoint", None]],
+    )
+    editor.set_execution_line(MAIN, 2)
+    wait_js(
+        qtbot,
+        editor,
+        _decorations(MAIN),
+        [
+            [1, "ne-breakpoint ne-unverified", None],
+            [2, "ne-breakpoint", None],
+            [2, "ne-execution-arrow", "ne-execution-line"],
+        ],
+    )
+    wait_js(qtbot, editor, "!!document.querySelector('.ne-execution-line')", True)
+
+    editor.set_breakpoints(MAIN, [3], verified=[3])  # replaces the previous ones
+    editor.set_execution_line(None, None)
+    wait_js(qtbot, editor, _decorations(MAIN), [[3, "ne-breakpoint", None]])
+
+
+def test_marks_follow_edits_and_survive_reopening(qtbot, editor: MonacoEditor) -> None:
+    editor.set_breakpoints(MAIN, [2], verified=[])  # before the document is open
+    editor.open_document(MAIN, SOURCE)
+    editor.set_execution_line(MAIN, 3)
+    wait_js(
+        qtbot,
+        editor,
+        _decorations(MAIN),
+        [[2, "ne-breakpoint ne-unverified", None], [3, "ne-execution-arrow", "ne-execution-line"]],
+    )
+    js(
+        qtbot,
+        editor,
+        "(monaco.editor.getModels()[0].applyEdits("
+        "[{range: new monaco.Range(1, 1, 1, 1), text: '// added\\n'}]), true)",
+    )
+    wait_js(
+        qtbot,
+        editor,
+        _decorations(MAIN),
+        [[3, "ne-breakpoint ne-unverified", None], [4, "ne-execution-arrow", "ne-execution-line"]],
+    )
+
+    editor.open_document(CARGO, '[package]\nname = "blink"\n')
+    editor.show_document(MAIN)
+    wait_js(qtbot, editor, "monaco.editor.getEditors()[0].getModel().uri.path", MAIN.as_posix())
+    assert js(qtbot, editor, _decorations(MAIN))[0] == [3, "ne-breakpoint ne-unverified", None]
+
+    editor.close_document(MAIN)
+    editor.open_document(MAIN, SOURCE)
+    wait_js(
+        qtbot,
+        editor,
+        _decorations(MAIN),
+        [[3, "ne-breakpoint ne-unverified", None], [3, "ne-execution-arrow", "ne-execution-line"]],
+    )
+
+
+def test_debug_marks_take_theme_colours(qtbot, editor: MonacoEditor) -> None:
+    from nightexpress.services.theme_catalog import ThemeCatalog
+    from nightexpress.views.theme import palette
+
+    def variable(name: str) -> str:
+        return f"getComputedStyle(document.documentElement).getPropertyValue('--ne-{name}').trim()"
+
+    editor.open_document(MAIN, SOURCE)
+    themes = ThemeCatalog.load().themes
+    assert {theme.dark for theme in themes} == {True, False}
+    for theme in themes:
+        editor.set_theme(theme)
+        colors = palette.debug_colors(theme)
+        assert colors["breakpoint"] == theme.color("error")
+        wait_js(qtbot, editor, variable("breakpoint"), colors["breakpoint"])
+        assert js(qtbot, editor, variable("execution-line")) == colors["execution_line"]
+    editor.set_theme()
+
+
+def test_f9_toggles_a_breakpoint_on_the_cursor_line(qtbot, editor: MonacoEditor) -> None:
+    editor.open_document(MAIN, SOURCE)
+    editor.reveal(MAIN, 2, 3)
+    commands: list[str] = []
+    editor.command_requested.connect(commands.append)
+    init = {"key": "F9", "code": "F9", "keyCode": 120, "bubbles": True}
+    script = (
+        "(() => { const area = document.querySelector('#container textarea'); area.focus();"
+        f" area.dispatchEvent(new KeyboardEvent('keydown', {json.dumps(init)})); }})()"
+    )
+    with qtbot.waitSignal(editor.breakpoint_toggled, timeout=5000) as blocker:
+        editor._page.runJavaScript(script)
+    assert blocker.args == [MAIN, 2]
+    assert commands == []
+
+
+BREAKPOINT_LINES = (
+    "(() => monaco.editor.getModels()[0].getAllDecorations()"
+    ".filter((d) => (d.options.glyphMarginClassName || '').includes('ne-breakpoint'))"
+    ".map((d) => d.range.startLineNumber).sort((a, b) => a - b))()"
+)
+TWO_FUNCTIONS = "fn a() {\n    let x = 1;\n}\nfn b() {\n    let y = 2;\n}\n"
+
+
+@pytest.mark.parametrize(
+    ("new_text", "lines"),
+    [
+        (TWO_FUNCTIONS.replace("    let", "        let"), [2, 5]),  # rustfmt re-indents
+        ("// header\n\n" + TWO_FUNCTIONS, [4, 7]),  # lines added above: the marks follow
+        (TWO_FUNCTIONS.replace("fn b() {\n", "// b\nfn b() {\n"), [2, 6]),
+    ],
+)
+def test_replacing_the_text_keeps_breakpoints_with_their_code(qtbot, editor, new_text, lines):
+    editor.open_document(MAIN, TWO_FUNCTIONS)
+    editor.set_breakpoints(MAIN, [2, 5], [2, 5])
+    assert js(qtbot, editor, BREAKPOINT_LINES) == [2, 5]
+    moved: list[tuple[int, ...]] = []
+    editor.breakpoints_moved.connect(lambda _path, found: moved.append(found))
+    editor.replace_text(MAIN, new_text)
+    assert js(qtbot, editor, BREAKPOINT_LINES) == lines
+    assert js(qtbot, editor, "monaco.editor.getModels()[0].getValue()") == new_text
+    assert moved in ([], [tuple(lines)])  # reported only when they really moved
+
+
+def test_a_line_wise_replacement_is_one_undo_step(qtbot, editor):
+    editor.open_document(MAIN, TWO_FUNCTIONS)
+    js(qtbot, editor, "true")
+    formatted = "// top\n" + TWO_FUNCTIONS.replace("    let", "        let") + "// end\n"
+    editor.replace_text(MAIN, formatted)
+    js(qtbot, editor, "(monaco.editor.getModels()[0].undo(), true)")
+    assert js(qtbot, editor, "monaco.editor.getModels()[0].getValue()") == TWO_FUNCTIONS
+
+
+def test_line_wise_replacement_always_ends_with_the_exact_text(qtbot, editor):
+    """Random rewrites, CRLF and missing final newlines: the text must come out exact."""
+    import random
+
+    rng = random.Random(7)
+    words = ["fn a() {", "    let x = 1;", "}", "", "// note", "loop {}", "x += 1;"]
+    cases = []
+    for _ in range(40):
+        before = [rng.choice(words) for _ in range(rng.randint(0, 12))]
+        after = list(before)
+        for _ in range(rng.randint(1, 5)):
+            spot = rng.randint(0, len(after))
+            action = rng.choice(("insert", "delete", "change"))
+            if action == "insert" or not after:
+                after.insert(spot, rng.choice(words))
+            elif action == "delete":
+                del after[min(spot, len(after) - 1)]
+            else:
+                after[min(spot, len(after) - 1)] = rng.choice(words)
+        eol = rng.choice(("\n", "\r\n"))
+        tail = rng.choice(("", eol))
+        cases.append((eol.join(before) + tail, eol.join(after) + rng.choice(("", eol))))
+    script = (
+        "(() => { const cases = " + json.dumps(cases) + "; const bad = [];"
+        " for (const [before, after] of cases) {"
+        "  window.stmr.openDocument('/tmp/case.rs', before, 'rust', 1);"
+        "  window.stmr.replaceText('/tmp/case.rs', after, 2);"
+        "  const model = monaco.editor.getModels().find((m) => m.uri.path === '/tmp/case.rs');"
+        "  const expected = after.split(/\\r\\n|\\r|\\n/).join(model.getEOL());"
+        "  if (model.getValue() !== expected) bad.push([before, after, model.getValue()]);"
+        "  window.stmr.closeDocument('/tmp/case.rs'); }"
+        " return bad; })()"
+    )
+    assert js(qtbot, editor, script) == []

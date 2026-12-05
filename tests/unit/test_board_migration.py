@@ -219,3 +219,59 @@ def test_failed_write_puts_the_files_back(tmp_path: Path) -> None:
     with pytest.raises(BoardMigrationError, match="disk full"):
         migration.apply(plan)
     assert snapshot(project) == before
+
+
+def test_extra_hal_features_follow_the_chip(tmp_path: Path) -> None:
+    """A chip whose flash can be one bank or two needs "single-bank" next to its feature."""
+    banked_chip = dataclasses.replace(
+        NEW_CHIP, embassy_feature="stm32f429ig", embassy_extra_features=("single-bank",)
+    )
+    banked = (dataclasses.replace(NEW_BOARD, chip_id="STM32F429IG"), banked_chip)
+    project = make_project(tmp_path)
+    migration = BoardMigration()
+    migration.apply(migration.plan(project, "demo", OLD, banked, UploadMethod.PROBE_RS))
+    cargo = (project / "Cargo.toml").read_text()
+    assert 'features = ["stm32f429ig", "single-bank", "memory-x"]' in cargo
+    # ...and goes when the project moves on to a chip without it.
+    migration.apply(migration.plan(project, "demo", banked, NEW, UploadMethod.PROBE_RS))
+    assert 'features = ["stm32f411ce", "memory-x"]' in (project / "Cargo.toml").read_text()
+
+
+def test_module_pins_are_pointed_at(tmp_path: Path) -> None:
+    """A display added on a Blue Pill (SPI1 on PA5/PA7) moves to a Nucleo, whose SPI2 it uses."""
+    from nightexpress.services.modules import apply, load_modules, plan_install
+
+    project = make_project(tmp_path)
+    display = next(p for p in load_modules() if p.id == "ili9341")
+    apply(project, plan_install(project, display, OLD_BOARD))
+    nucleo = CATALOG.get_board("nucleo-f411re")
+    plan = BoardMigration().plan(project, "demo", OLD, (nucleo, CATALOG.chip_for(nucleo)))
+    messages = {h.message.split(" ")[0]: h.message for h in plan.hints}
+    assert "SPI SCK" in messages["PA5"] and "PB13" in messages["PA5"]
+    assert "SPI1" in messages and "SPI2" in messages["SPI1"]
+    assert "CS" in messages["PA4"] and "PB12" in messages["PA4"]
+
+
+def test_a_workspace_member_moves_with_the_configs_of_the_workspace(tmp_path: Path) -> None:
+    """Cargo and rustup take .cargo/config.toml and rust-toolchain.toml from the workspace root:
+    those change, and the member gets no config of its own (Cargo would merge both)."""
+    member = make_project(tmp_path)
+    workspace = tmp_path / "ws"
+    workspace.mkdir()
+    (workspace / "Cargo.toml").write_text('[workspace]\nmembers = ["demo"]\n')
+    member = member.rename(workspace / "demo")
+    (member / ".cargo").rename(workspace / ".cargo")
+    (member / "rust-toolchain.toml").rename(workspace / "rust-toolchain.toml")
+
+    migration = BoardMigration()
+    plan = migration.plan(member, "demo", OLD, NEW, UploadMethod.PROBE_RS, workspace)
+    assert sorted(str(c.relative) for c in plan.changes) == [
+        "../.cargo/config.toml",
+        "../rust-toolchain.toml",
+        "Cargo.toml",
+    ]
+    assert plan.target_changed and not any(c.created for c in plan.changes)
+    migration.apply(plan)
+    assert "thumbv7em-none-eabihf" in (workspace / ".cargo/config.toml").read_text()
+    assert "thumbv7em-none-eabihf" in (workspace / "rust-toolchain.toml").read_text()
+    assert not (member / ".cargo").exists() and not (member / "rust-toolchain.toml").exists()

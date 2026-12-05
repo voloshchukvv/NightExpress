@@ -17,7 +17,8 @@ from nightexpress.models.state import (
     SerialMonitorModel,
 )
 from nightexpress.services.serial_monitor_service import SerialMonitorService
-from nightexpress.views.main_window import UART_TAB, MainWindow
+from nightexpress.views.bottom_panel_view import UART_TAB
+from nightexpress.views.main_window import MainWindow
 
 pytestmark = pytest.mark.ui
 
@@ -106,7 +107,7 @@ def test_single_adapter_is_preselected_and_shown(env: Env) -> None:
 
 def test_connect_receive_and_send(qtbot, env: Env) -> None:
     env.window.serial_monitor_requested.emit()  # menu "UART monitor"
-    assert env.window.bottom_tabs.currentIndex() == UART_TAB
+    assert env.window.bottom_panel.tabs.currentIndex() == UART_TAB
     assert env.opened == [(FT232.device, 115200)]
     assert env.model.is_open and env.window.uart_panel.connect_button.text() == "Відключити"
 
@@ -237,7 +238,7 @@ def test_save_output_to_a_file(env: Env, tmp_path) -> None:
     panel.save_button.click()
     assert target.read_text() == "Hello\n"
     assert asked[0].parent == tmp_path and asked[0].name.startswith("uart-")
-    assert "uart.log" in env.window.activity_status.text()
+    assert "uart.log" in env.window.status_bar.activity_status.text()
 
     env.window.ask_save_file = lambda *args, **kwargs: None  # cancelled
     assert not env.controller.save_output()

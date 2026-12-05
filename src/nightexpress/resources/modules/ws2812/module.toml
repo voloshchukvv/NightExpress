@@ -1,0 +1,49 @@
+# A module the "Add module" dialog can add to a project. The snippets are Jinja2:
+# p (the name of the peripherals from embassy_stm32::init), bus (e.g. SPI1) and the chosen pins;
+# the LEDs take only MOSI, so SCK and the control lines stay free. The bus is created here.
+id = "ws2812"
+name = "WS2812B RGB LEDs"
+module = "ws2812"   # the driver becomes src/ws2812.rs, used through `mod ws2812;`
+bus = "spi"
+kind = "light"
+
+# Module pin -> board pin. DIN is the input end of a strip (the arrows point away from it).
+wiring = [["5V", "5V"], ["GND", "GND"], ["DIN", "{mosi}"]]
+
+init = """
+// WS2812B LEDs on {{ bus }}: DIN = {{ mosi }} (added by "Add module"). How many: the 8 below.
+let mut leds = {
+    let mut config = embassy_stm32::spi::Config::default();
+    config.frequency = embassy_stm32::time::Hertz(1_000); // first the slowest: it tells the bus clock (÷256)
+    let mut spi = embassy_stm32::spi::Spi::new_blocking_txonly_nosck({{ p }}.{{ bus }}, {{ p }}.{{ mosi }}, config);
+    // Then about 4 MHz, at most half the bus clock: the driver fits its pulses to what comes out.
+    config.frequency = embassy_stm32::time::Hertz((spi.get_current_config().frequency.0 * 128).min(4_000_000));
+    let _ = spi.set_config(&config);
+    let hz = spi.get_current_config().frequency.0;
+    ws2812::Ws2812::<_, 8>::new(spi, hz)
+};
+let mut leds_step: u8 = 0;
+match leds.show() {
+    Ok(()) => defmt::info!("WS2812B: {} LEDs; nothing lights up: DIN at the wrong end, 5 V or GND", leds.len()),
+    Err(_) => defmt::error!("WS2812B: the SPI clock does not fit the LEDs"),
+}
+"""
+
+loop = """
+// The LEDs: a rainbow that moves on every turn of the loop.
+leds_step = leds_step.wrapping_add(8);
+for i in 0..leds.len() {
+    leds.set(i, ws2812::wheel(leds_step.wrapping_add((i * 256 / leds.len()) as u8)));
+}
+let _ = leds.show();
+"""
+
+[description]
+uk = "Адресні RGB-світлодіоди WS2812B (стрічки, кільця, лінійки по 8), керовані одним виводом MOSI. Після прошивання по них побіжить веселка."
+en = "WS2812B addressable RGB LEDs (strips, rings, sticks of 8), driven from one MOSI pin. After flashing, a rainbow runs along them."
+es = "LED RGB direccionables WS2812B (tiras, anillos, barras de 8), controlados desde un solo pin MOSI. Tras grabar el firmware, un arcoíris recorre los LED."
+fr = "LED RGB adressables WS2812B (rubans, anneaux, barrettes de 8), pilotées par une seule broche MOSI. Après le flashage, un arc-en-ciel les parcourt."
+de = "Adressierbare RGB-LEDs WS2812B (Streifen, Ringe, 8er-Leisten), gesteuert über einen einzigen MOSI-Pin. Nach dem Flashen läuft ein Regenbogen über sie."
+pt_BR = "LEDs RGB endereçáveis WS2812B (fitas, anéis, barras de 8), controlados por um único pino MOSI. Depois da gravação, um arco-íris percorre os LEDs."
+pl = "Adresowalne diody RGB WS2812B (taśmy, pierścienie, listwy po 8), sterowane jednym pinem MOSI. Po wgraniu przebiega po nich tęcza."
+zh_CN = "WS2812B 可寻址 RGB 灯珠（灯带、灯环、8 灯条），只用一个 MOSI 引脚控制。烧录后，彩虹会在灯珠上流动。"

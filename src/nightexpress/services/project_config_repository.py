@@ -13,6 +13,8 @@ from tomlkit.exceptions import TOMLKitError
 
 from nightexpress.i18n import _
 from nightexpress.models.entities import BuildProfile, ProjectConfig, UploadMethod
+from nightexpress.models.entities.project import WorkspacePackage
+from nightexpress.services.cargo_workspace import WorkspaceError, discover
 from nightexpress.services.file_service import FileService
 
 METADATA_SCHEMA = 1
@@ -59,15 +61,30 @@ class ProjectConfigRepository:
                 _("Cargo.toml містить помилку: {error}").format(error=exc)
             ) from exc
 
-    def read(self, project_dir: Path) -> ProjectConfig:
+    def workspace(self, project_dir: Path) -> tuple[Path | None, tuple[WorkspacePackage, ...]]:
+        self._load(project_dir)
+        try:
+            return discover(project_dir)
+        except WorkspaceError as exc:
+            raise ProjectConfigError(str(exc)) from exc
+
+    def read(self, project_dir: Path, package_path: Path | None = None) -> ProjectConfig:
+        project_dir = project_dir.resolve()
+        root, packages = self.workspace(project_dir)
+        if packages:
+            selected = next(
+                (p for p in packages if p.path == (package_path or project_dir).resolve()), None
+            )
+            if package_path is not None and selected is None:
+                raise ProjectConfigError(_("Вибраний пакет більше не входить до workspace."))
+            if selected is None:
+                selected = min(packages, key=lambda p: (not p.binary, not p.default, p.name))
+            project_dir = selected.path
         doc = self._load(project_dir)
         package = doc.get("package")
         if not isinstance(package, dict) or not isinstance(package.get("name"), str):
             raise NotCargoProjectError(
-                _(
-                    "Cargo.toml не описує пакет ([package] з полем name). "
-                    "Workspace-проєкти поки не підтримуються."
-                )
+                _("Cargo.toml не описує пакет ([package] з полем name) або Cargo workspace.")
             )
         name = str(package["name"])
         metadata = package.get("metadata")
@@ -106,6 +123,8 @@ class ProjectConfigRepository:
             board_id=board,
             upload_method=method,
             build_profile=BuildProfile.RELEASE,
+            workspace_root=root,
+            workspace_packages=packages,
         )
 
     def write_metadata(self, project_dir: Path, board_id: str, upload_method: UploadMethod) -> None:

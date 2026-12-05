@@ -12,7 +12,8 @@ import pytest
 from nightexpress.controllers.terminal_controller import TerminalController
 from nightexpress.models.entities import ProjectConfig, UploadMethod
 from nightexpress.models.state import ProjectModel
-from nightexpress.views.main_window import BUILD_TAB, TERMINAL_TAB, MainWindow
+from nightexpress.views.bottom_panel_view import BUILD_TAB, TERMINAL_TAB
+from nightexpress.views.main_window import MainWindow
 from nightexpress.views.panels.terminal_panel import TerminalView, terminal_theme, xterm_installed
 
 pytestmark = [
@@ -94,7 +95,7 @@ def test_terminal_tab_runs_a_shell_in_the_project(qtbot, dispose, tmp_path: Path
     )
     assert not controller.session.running  # nothing is started until the tab is shown
 
-    window.bottom_tabs.setCurrentIndex(TERMINAL_TAB)
+    window.bottom_panel.tabs.setCurrentIndex(TERMINAL_TAB)
     qtbot.waitUntil(lambda: controller.session.running, timeout=5000)
     view._bridge.input("echo dir=$(pwd)\r")
     wait_screen(qtbot, view, f"dir={project.resolve()}")
@@ -109,8 +110,8 @@ def test_terminal_tab_runs_a_shell_in_the_project(qtbot, dispose, tmp_path: Path
     qtbot.waitUntil(lambda: controller.session.running, timeout=5000)
 
     # Another tab and back: the same shell keeps running.
-    window.bottom_tabs.setCurrentIndex(BUILD_TAB)
-    window.bottom_tabs.setCurrentIndex(TERMINAL_TAB)
+    window.bottom_panel.tabs.setCurrentIndex(BUILD_TAB)
+    window.bottom_panel.tabs.setCurrentIndex(TERMINAL_TAB)
     assert controller.session.running
 
     project_model.close_project()

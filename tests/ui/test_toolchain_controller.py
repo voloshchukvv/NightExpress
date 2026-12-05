@@ -52,7 +52,7 @@ def test_check_runs_in_background_and_updates_views(qtbot, dispose) -> None:
         controller.check()  # a second request while checking is ignored
     assert probe.calls == 1
     assert model.is_ready and not model.checking
-    assert window.tools_status.text() == "Rust: готовий"
+    assert window.status_bar.tools_status.text() == "Rust: готовий"
     assert window.welcome.home.environment.header.text() == "Середовище готове"
     assert "probe-rs" in window.welcome.settings.tools.text()
     assert window.settings_dialog.application.tools.text() == window.welcome.settings.tools.text()
@@ -157,7 +157,7 @@ def test_dialog_from_window_checks_again(qtbot, dispose) -> None:
     dialog = controller.dialog
     assert dialog is not None and dialog.isVisible()
     assert dialog.header.text() == "Потрібне налаштування"
-    assert window.tools_status.text() == "Rust: не працює cargo"  # present, but broken
+    assert window.status_bar.tools_status.text() == "Rust: не працює cargo"  # present, but broken
 
     dialog.rows["probe-rs"].help_button.click()
     assert urls == ["https://probe.rs/docs/getting-started/installation/"]
@@ -169,7 +169,7 @@ def test_dialog_from_window_checks_again(qtbot, dispose) -> None:
     assert probe.calls == 2
 
     with qtbot.waitSignal(controller.finished, timeout=5000):
-        window.tools_status.clicked.emit()  # the same dialog comes back and checks again
+        window.status_bar.tools_status.clicked.emit()  # the same dialog comes back and checks again
     assert controller.dialog is dialog and probe.calls == 3
 
 
@@ -189,5 +189,5 @@ def test_crashed_check_does_not_stay_checking(qtbot, dispose) -> None:
     with qtbot.waitSignal(controller.finished, timeout=5000):
         controller.check()
     assert not model.checking
-    assert window.tools_status.text() == "Rust: перевірка не вдалася"
+    assert window.status_bar.tools_status.text() == "Rust: перевірка не вдалася"
     assert model.statuses == OK  # what was known before stays on screen

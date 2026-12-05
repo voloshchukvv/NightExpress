@@ -22,6 +22,7 @@ from tomlkit.exceptions import TOMLKitError
 
 from nightexpress.i18n import _
 from nightexpress.models.entities import BoardDefinition, ChipDefinition, UploadMethod
+from nightexpress.services.cargo_workspace import nearest_file
 from nightexpress.services.file_service import FileService, FileServiceError
 from nightexpress.services.project_config_repository import (
     ProjectConfigError,
@@ -79,7 +80,8 @@ class MigrationPlan:
 
     @property
     def target_changed(self) -> bool:
-        return any(change.relative == CARGO_CONFIG for change in self.changes)
+        # The project's own .cargo/config.toml or a workspace's above it (../.cargo/config.toml).
+        return any(change.relative.parts[-2:] == CARGO_CONFIG.parts for change in self.changes)
 
 
 class BoardMigration:
@@ -102,8 +104,14 @@ class BoardMigration:
         old: tuple[BoardDefinition, ChipDefinition] | None,
         new: tuple[BoardDefinition, ChipDefinition],
         upload_method: UploadMethod | None = None,
+        workspace_root: Path | None = None,
     ) -> MigrationPlan:
-        """What moving the project to ``new`` takes. ``old`` is None for an unknown board."""
+        """What moving the project to ``new`` takes. ``old`` is None for an unknown board.
+
+        In a workspace, ``.cargo/config.toml`` and ``rust-toolchain.toml`` are the ones Cargo
+        and rustup use for the member: its own, or the nearest above it up to
+        ``workspace_root``. Only where there is none is a new config made, in the member.
+        """
         board, chip = new
         old_chip = old[1] if old else None
         method = (
@@ -112,10 +120,16 @@ class BoardMigration:
             else board.default_upload_method
         )
         notes: list[str] = []
+        config = nearest_file(project_dir, CARGO_CONFIG, workspace_root)
+        toolchain = nearest_file(project_dir, RUST_TOOLCHAIN, workspace_root)
         try:
             texts = {
-                CARGO_CONFIG: self._cargo_config(project_dir, project_name, old_chip, new),
-                RUST_TOOLCHAIN: self._rust_toolchain(project_dir, old_chip, chip),
+                config: self._cargo_config(
+                    project_dir.joinpath(*config.parts), project_name, old_chip, new
+                ),
+                toolchain: self._rust_toolchain(
+                    project_dir.joinpath(*toolchain.parts), old_chip, chip
+                ),
                 CARGO_TOML: self._cargo_toml(project_dir, old_chip, new, method, notes),
             }
         except FileServiceError as exc:
@@ -140,14 +154,14 @@ class BoardMigration:
 
     def _cargo_config(
         self,
-        project_dir: Path,
+        path: Path,
         project_name: str,
         old_chip: ChipDefinition | None,
         new: tuple[BoardDefinition, ChipDefinition],
     ) -> str:
         board, chip = new
         triple = chip.target_triple
-        text = self._read(project_dir.joinpath(*CARGO_CONFIG.parts))
+        text = self._read(path)
         if text is None:
             # The same file a new project gets.
             try:
@@ -179,9 +193,9 @@ class BoardMigration:
         return tomlkit.dumps(doc)
 
     def _rust_toolchain(
-        self, project_dir: Path, old_chip: ChipDefinition | None, chip: ChipDefinition
+        self, path: Path, old_chip: ChipDefinition | None, chip: ChipDefinition
     ) -> str | None:
-        text = self._read(project_dir.joinpath(*RUST_TOOLCHAIN.parts))
+        text = self._read(path)
         if text is None:
             return None  # optional: without it rustup's default toolchain is used
         triple = chip.target_triple
@@ -232,15 +246,31 @@ class BoardMigration:
                     "залежностях вкажіть самостійно."
                 ).format(crate=HAL_CRATE, feature=feature)
             )
-        elif feature not in features:
-            index = next(
-                (i for i, f in enumerate(features) if _CHIP_FEATURE_RE.match(str(f))), None
-            )
-            if index is None:
-                features.insert(0, feature)
-            else:
-                features[index] = feature
-            text = tomlkit.dumps(doc)
+        else:
+            changed = False
+            if feature not in features:
+                index = next(
+                    (i for i, f in enumerate(features) if _CHIP_FEATURE_RE.match(str(f))), None
+                )
+                if index is None:
+                    features.insert(0, feature)
+                else:
+                    features[index] = feature
+                changed = True
+            # The extra features of the old chip ("single-bank") go, the new chip's come.
+            old_extra = old_chip.embassy_extra_features if old_chip is not None else ()
+            for extra in old_extra:
+                if extra not in chip.embassy_extra_features and extra in features:
+                    features.remove(extra)
+                    changed = True
+            at = list(features).index(feature) + 1
+            for extra in chip.embassy_extra_features:
+                if extra not in features:
+                    features.insert(at, extra)
+                    at += 1
+                    changed = True
+            if changed:
+                text = tomlkit.dumps(doc)
         try:
             return self._config.with_metadata(text, board.id, method)
         except ProjectConfigError as exc:
@@ -315,6 +345,16 @@ def _changed_names(old: BoardDefinition, new: BoardDefinition) -> dict[str, str]
         ("UART TX", "UART", old.uart and old.uart.tx_pin, new.uart and new.uart.tx_pin),
         ("UART RX", "UART", old.uart and old.uart.rx_pin, new.uart and new.uart.rx_pin),
         ("UART", "UART", old.uart and old.uart.peripheral, new.uart and new.uart.peripheral),
+        # The buses of the modules ("Add module"): sensors on I2C, a display on SPI.
+        ("I2C SCL", "I2C", old.i2c and old.i2c.scl_pin, new.i2c and new.i2c.scl_pin),
+        ("I2C SDA", "I2C", old.i2c and old.i2c.sda_pin, new.i2c and new.i2c.sda_pin),
+        ("I2C", "I2C", old.i2c and old.i2c.peripheral, new.i2c and new.i2c.peripheral),
+        ("SPI SCK", "SPI", old.spi and old.spi.sck_pin, new.spi and new.spi.sck_pin),
+        ("SPI MOSI", "SPI", old.spi and old.spi.mosi_pin, new.spi and new.spi.mosi_pin),
+        ("CS", "SPI", old.spi and old.spi.cs_pin, new.spi and new.spi.cs_pin),
+        ("DC", "SPI", old.spi and old.spi.dc_pin, new.spi and new.spi.dc_pin),
+        ("RESET", "SPI", old.spi and old.spi.rst_pin, new.spi and new.spi.rst_pin),
+        ("SPI", "SPI", old.spi and old.spi.peripheral, new.spi and new.spi.peripheral),
     ]
     names: dict[str, str] = {}
     for role, genitive, old_name, new_name in roles:

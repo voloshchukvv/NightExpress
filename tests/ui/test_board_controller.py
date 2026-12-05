@@ -15,8 +15,9 @@ from nightexpress.services.board_catalog import BoardCatalog
 from nightexpress.services.board_migration import BoardMigration
 from nightexpress.services.project_config_repository import ProjectConfigRepository
 from nightexpress.services.project_generator import ProjectGenerator, make_context
+from nightexpress.views.bottom_panel_view import PROBLEMS_TAB
 from nightexpress.views.editor.monaco_editor import monaco_installed
-from nightexpress.views.main_window import PROBLEMS_TAB, MainWindow
+from nightexpress.views.main_window import MainWindow
 
 pytestmark = [
     pytest.mark.ui,
@@ -116,12 +117,14 @@ def test_change_board_from_the_menu(env: Env) -> None:
     assert env.window.toolbar.target_combo.currentText() == "thumbv7em-none-eabihf"
     assert '"stm32f411ce"' in env.cargo_toml
     # The open tab shows the rewritten file, and it is not "unsaved".
-    assert '"stm32f411ce"' in env.projects._saved[cargo] and not env.project.dirty_files
+    assert (
+        '"stm32f411ce"' in env.projects.documents.saved_text(cargo) and not env.project.dirty_files
+    )
 
     main = env.project_dir / "src" / "main.rs"
     hints = env.build.diagnostics
     assert hints and all(d.level is DiagnosticLevel.WARNING and d.file == main for d in hints)
-    assert env.window.bottom_tabs.currentIndex() == PROBLEMS_TAB
+    assert env.window.bottom_panel.tabs.currentIndex() == PROBLEMS_TAB
     log = "\n".join(env.build.log)
     assert "an earlier build" not in log and "Плату змінено" in log
     assert f"--> src/main.rs:{hints[0].line}:{hints[0].column}" in log
@@ -156,10 +159,10 @@ def test_unsaved_files_are_saved_first(env: Env) -> None:
 def test_refused_while_busy_or_for_the_same_board(env: Env) -> None:
     env.busy = True
     assert not env.controller.change_board(NEW_BOARD.id)
-    assert "зупиніть" in env.window.activity_status.text()
+    assert "зупиніть" in env.window.status_bar.activity_status.text()
     env.busy = False
     assert not env.controller.change_board(OLD_BOARD.id)
-    assert "вже плата проєкту" in env.window.activity_status.text()
+    assert "вже плата проєкту" in env.window.status_bar.activity_status.text()
     assert env.confirmations == []
 
 
@@ -189,3 +192,23 @@ def test_action_needs_a_project(env: Env) -> None:
     env.projects.close_project()
     assert not action.isEnabled()
     assert not env.controller.change_board(NEW_BOARD.id)
+
+
+def test_in_a_workspace_the_hints_open_from_the_root(env: Env, tmp_path: Path) -> None:
+    """The log's "--> file:line:col" links are opened relative to the workspace root, so the
+    hints must be written relative to it too (demo/src/main.rs, not src/main.rs)."""
+    assert env.projects.close_project()
+    root = tmp_path / "ws"
+    root.mkdir()
+    (root / "Cargo.toml").write_text('[workspace]\nmembers = ["demo"]\n')
+    member = env.project_dir.rename(root / "demo")
+    (member / ".cargo").rename(root / ".cargo")
+    env.window.ask_workspace_package = lambda root, packages, current=None: root / "demo"
+    assert env.projects.open_project(root)
+    env.window.actions_by_name["change_board"].trigger()
+
+    log = "\n".join(env.build.log)
+    hint = env.build.diagnostics[0]
+    assert f"--> demo/src/main.rs:{hint.line}:{hint.column}" in log
+    assert not (member / ".cargo").exists()  # the workspace's config changed, none was added
+    assert "thumbv7em-none-eabihf" in (root / ".cargo/config.toml").read_text()

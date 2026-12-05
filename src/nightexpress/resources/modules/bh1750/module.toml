@@ -1,0 +1,35 @@
+# A module the "Add module" dialog can add to a project. The snippets are Jinja2:
+# p (the name of the peripherals from embassy_stm32::init), bus, scl, sda (the chosen pins) and
+# i2c (this module's device on the shared bus, e.g. RefCellDevice::new(&i2c1)).
+id = "bh1750"
+name = "BH1750 (GY-302)"
+module = "bh1750"   # the driver becomes src/bh1750.rs, used through `mod bh1750;`
+bus = "i2c"
+
+# Module pin -> board pin, in the order of the GY-302 header. ADDR stays free (0x23).
+wiring = [["VCC", "3.3V"], ["GND", "GND"], ["SCL", "{scl}"], ["SDA", "{sda}"]]
+
+init = """
+// BH1750 light sensor on {{ bus }} (added by "Add module").
+let mut light = bh1750::Bh1750::new({{ i2c }});
+match light.init() {
+    Ok(address) => defmt::info!("BH1750 found at {=u8:#x}", address),
+    Err(_) => defmt::error!("BH1750 does not answer at 0x23/0x5C: check the wires and 3.3 V"),
+}
+"""
+
+loop = """
+if let Ok(decilux) = light.read_decilux() {
+    defmt::info!("BH1750: {}.{} lx", decilux / 10, decilux % 10);
+}
+"""
+
+[description]
+uk = "Датчик освітленості в люксах (модуль GY-302 з BH1750): від темряви до сонячного дня. Значення йдуть у вкладку RTT."
+en = "Light sensor in lux (the GY-302 module with a BH1750): from darkness to a sunny day. The values go to the RTT tab."
+es = "Sensor de luz en lux (el módulo GY-302 con BH1750): de la oscuridad a un día soleado. Los valores van a la pestaña RTT."
+fr = "Capteur de lumière en lux (le module GY-302 avec un BH1750) : de l’obscurité au plein soleil. Les valeurs vont dans l’onglet RTT."
+de = "Lichtsensor in Lux (das Modul GY-302 mit BH1750): von Dunkelheit bis Sonnenschein. Die Werte erscheinen in der Registerkarte RTT."
+pt_BR = "Sensor de luz em lux (o módulo GY-302 com BH1750): da escuridão a um dia de sol. Os valores vão para a aba RTT."
+pl = "Czujnik natężenia światła w luksach (moduł GY-302 z BH1750): od ciemności po słoneczny dzień. Wartości trafiają na kartę RTT."
+zh_CN = "以勒克斯为单位的光照传感器（带 BH1750 的 GY-302 模块）：从黑暗到晴天都能测。数值会显示在 RTT 标签页中。"

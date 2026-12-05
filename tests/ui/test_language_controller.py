@@ -61,6 +61,7 @@ def test_picking_a_language_switches_the_window_at_once(
     in_dialog.language_combo.setCurrentIndex(index)
     in_dialog.language_combo.activated.emit(index)  # the user picked English
 
+    qtbot.waitUntil(lambda: controller.choice == "en")  # once the list has closed
     assert settings_store.language() == "en" and controller.choice == "en"
     assert i18n.current() == "en" and qt_languages == ["en"] and switched == ["en"]
     assert on_welcome.language_combo.currentData() == "en"  # the other copy follows

@@ -3,6 +3,7 @@
 Usage: python fake_probe_rs.py <scenario> <probe-rs args...>
 Scenarios: one, two, none, wrong_chip, verify_fail, busy, not_responding, slow
 `attach` prints a few defmt lines and keeps running until it is stopped, as probe-rs does.
+`dap-server` serves a debug session (fake_dap_server.py).
 """
 
 import sys
@@ -20,6 +21,12 @@ def fail(message: str) -> None:
     sys.stderr.write(f"Error: {message}\n")
     sys.exit(1)
 
+
+if command == "dap-server":  # a debug session over stdin/stdout: see fake_dap_server.py
+    import fake_dap_server
+
+    fake_dap_server.main(scenario)
+    sys.exit(0)
 
 if command == "list":
     if scenario == "none":

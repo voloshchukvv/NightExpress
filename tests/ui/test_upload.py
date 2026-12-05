@@ -28,7 +28,8 @@ from nightexpress.services.cargo_service import CargoService
 from nightexpress.services.dfu_util import DfuService
 from nightexpress.services.probe_rs import ProbeRsErrorKind, ProbeRsService
 from nightexpress.services.rtt_service import RttService
-from nightexpress.views.main_window import FLASH_TAB, MainWindow
+from nightexpress.views.bottom_panel_view import FLASH_TAB
+from nightexpress.views.main_window import MainWindow
 
 pytestmark = pytest.mark.ui
 
@@ -140,7 +141,7 @@ def test_single_device_is_selected_automatically(qtbot, dispose, settings_store)
     env.refresh()
     assert env.ports.selected == STLINK
     assert env.window.toolbar.connection_button.text() == "ST-Link підключено"
-    assert env.window.connection_status.text() == "ST-Link"
+    assert env.window.status_bar.connection_status.text() == "ST-Link"
     assert env.window.target_view.probe.text() == "ST-Link"
     assert env.window.target_view.shown_method is UploadMethod.PROBE_RS
     assert env.window.target_view.method_note.text() == ""  # a device is selected
@@ -374,10 +375,10 @@ def test_build_and_flash_success(upload_env: UploadEnv) -> None:
     assert "--verify --reset --disable-progressbars" in log
     assert upload_env.upload.summary is not None and upload_env.upload.summary.success
     assert upload_env.upload.summary.message.startswith("Прошивку завершено й перевірено (")
-    assert upload_env.window.bottom_tabs.currentIndex() == FLASH_TAB
+    assert upload_env.window.bottom_panel.tabs.currentIndex() == FLASH_TAB
     assert "Прошивку завершено" in upload_env.window.flash_panel.plain_text()
     assert upload_env.window.toolbar.upload_button.isEnabled()
-    status = upload_env.window.activity_status
+    status = upload_env.window.status_bar.activity_status
     assert status.text().startswith("Прошито за ") and status.property("state") == "ok"
     target = upload_env.window.target_view
     assert target.flash_usage.value.text().startswith("1\u202f064 / 32\u202f768 байт")
@@ -540,7 +541,7 @@ def test_build_and_flash_in_english(qtbot, dispose, tmp_path: Path) -> None:
     assert not re.search(r"[А-Яа-яІіЇїЄєҐґ]", log), log
     assert env.upload.summary is not None
     assert env.upload.summary.message.startswith("Flashing finished and verified (")
-    assert env.window.activity_status.text().startswith("Flashed in ")
+    assert env.window.status_bar.activity_status.text().startswith("Flashed in ")
     assert env.window.toolbar.upload_button.text() == "Build and flash"
     target = env.window.target_view
     assert target.flash_usage.value.text().startswith("1,064 / 32,768 bytes (3%)")
@@ -560,17 +561,17 @@ def test_results_on_screen_follow_a_change_of_the_language(upload_env: UploadEnv
 
     assert upload_env.run() is OperationState.SUCCEEDED
     window = upload_env.window
-    assert window.activity_status.text().startswith("Прошито за ")
+    assert window.status_bar.activity_status.text().startswith("Прошито за ")
     try:
         switch_language("en", qt_translation, [window])
-        assert window.activity_status.text().startswith("Flashed in ")
+        assert window.status_bar.activity_status.text().startswith("Flashed in ")
         target = window.target_view
         assert re.fullmatch(r"at \d\d:\d\d · 1,064 bytes · ST-Link", target.last_upload.text())
         assert target.flash_usage.value.text().startswith("1,064 / 32,768 bytes (3%)")
         assert [t for t in shown_texts(window) if CYRILLIC.search(t)] == []
     finally:
         switch_language(i18n.SOURCE_LANGUAGE, qt_translation, [window])
-    assert window.activity_status.text().startswith("Прошито за ")
+    assert window.status_bar.activity_status.text().startswith("Прошито за ")
     assert target.flash_usage.value.text().startswith("1\u202f064 / 32\u202f768 байт")
 
 
@@ -581,7 +582,7 @@ def test_rtt_attaches_after_flashing_and_steps_aside_for_the_next_flash(
     qtbot, dispose, tmp_path: Path, monkeypatch
 ) -> None:
     from nightexpress.controllers import rtt_controller
-    from nightexpress.views.main_window import RTT_TAB
+    from nightexpress.views.bottom_panel_view import RTT_TAB
 
     monkeypatch.setattr(rtt_controller, "has_rtt", lambda _elf: True)  # a defmt program
     env = UploadEnv(qtbot, dispose, tmp_path, with_rtt=True)
@@ -590,7 +591,7 @@ def test_rtt_attaches_after_flashing_and_steps_aside_for_the_next_flash(
     assert env.rtt is not None
     qtbot.waitUntil(lambda: "tick 2" in panel.output.plain_text(), timeout=10_000)
     assert env.rtt.is_attached and panel.connect_button.isChecked()
-    assert env.window.bottom_tabs.currentIndex() == RTT_TAB
+    assert env.window.bottom_panel.tabs.currentIndex() == RTT_TAB
     assert panel.status.text().startswith("Підключено: STM32F103C6 через STLink V2")
     log = panel.output.plain_text()
     assert "--rtt-channel-mode no-block-skip" in log  # the program never hangs after we go

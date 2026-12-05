@@ -76,6 +76,47 @@
             ]
           ]
         }
+      ],
+      "spi": [
+        {
+          "peripheral": "SPI1",
+          "sck": [
+            "PA5",
+            "PB3"
+          ],
+          "mosi": [
+            "PA7",
+            "PB5"
+          ],
+          "pairs": [
+            [
+              "PA5",
+              "PA7"
+            ],
+            [
+              "PB3",
+              "PB5"
+            ]
+          ],
+          "miso": [
+            "PA6",
+            "PB4"
+          ],
+          "groups": [
+            [
+              "PA4",
+              "PA5",
+              "PA6",
+              "PA7"
+            ],
+            [
+              "PA15",
+              "PB3",
+              "PB4",
+              "PB5"
+            ]
+          ]
+        }
       ]
     },
     "STM32F103C8": {
@@ -161,6 +202,59 @@
             "PB11"
           ]
         }
+      ],
+      "spi": [
+        {
+          "peripheral": "SPI1",
+          "sck": [
+            "PA5",
+            "PB3"
+          ],
+          "mosi": [
+            "PA7",
+            "PB5"
+          ],
+          "pairs": [
+            [
+              "PA5",
+              "PA7"
+            ],
+            [
+              "PB3",
+              "PB5"
+            ]
+          ],
+          "miso": [
+            "PA6",
+            "PB4"
+          ],
+          "groups": [
+            [
+              "PA4",
+              "PA5",
+              "PA6",
+              "PA7"
+            ],
+            [
+              "PA15",
+              "PB3",
+              "PB4",
+              "PB5"
+            ]
+          ]
+        },
+        {
+          "peripheral": "SPI2",
+          "sck": [
+            "PB13"
+          ],
+          "mosi": [
+            "PB15"
+          ],
+          "miso": [
+            "PB14"
+          ]
+        }
       ]
     },
     "STM32F411CE": {
@@ -244,6 +338,74 @@
           "sda": [
             "PB4",
             "PB8"
+          ]
+        }
+      ],
+      "spi": [
+        {
+          "peripheral": "SPI1",
+          "sck": [
+            "PA5",
+            "PB3"
+          ],
+          "mosi": [
+            "PA7",
+            "PB5"
+          ],
+          "miso": [
+            "PA6",
+            "PB4"
+          ]
+        },
+        {
+          "peripheral": "SPI2",
+          "sck": [
+            "PB10",
+            "PB13"
+          ],
+          "mosi": [
+            "PB15"
+          ],
+          "miso": [
+            "PB14"
+          ]
+        },
+        {
+          "peripheral": "SPI3",
+          "sck": [
+            "PB12",
+            "PB3"
+          ],
+          "mosi": [
+            "PB5"
+          ],
+          "miso": [
+            "PB4"
+          ]
+        },
+        {
+          "peripheral": "SPI4",
+          "sck": [
+            "PB13"
+          ],
+          "mosi": [
+            "PA1"
+          ],
+          "miso": [
+            "PA11"
+          ]
+        },
+        {
+          "peripheral": "SPI5",
+          "sck": [
+            "PB0"
+          ],
+          "mosi": [
+            "PA10",
+            "PB8"
+          ],
+          "miso": [
+            "PA12"
           ]
         }
       ]
@@ -350,6 +512,53 @@
             "PC9"
           ]
         }
+      ],
+      "spi": [
+        {
+          "peripheral": "SPI1",
+          "sck": [
+            "PA5",
+            "PB3"
+          ],
+          "mosi": [
+            "PA7",
+            "PB5"
+          ],
+          "miso": [
+            "PA6",
+            "PB4"
+          ]
+        },
+        {
+          "peripheral": "SPI2",
+          "sck": [
+            "PB10",
+            "PB13"
+          ],
+          "mosi": [
+            "PB15",
+            "PC3"
+          ],
+          "miso": [
+            "PB14",
+            "PC2"
+          ]
+        },
+        {
+          "peripheral": "SPI3",
+          "sck": [
+            "PB3",
+            "PC10"
+          ],
+          "mosi": [
+            "PB5",
+            "PC12"
+          ],
+          "miso": [
+            "PB4",
+            "PC11"
+          ]
+        }
       ]
     },
     "STM32F401CC": {
@@ -430,6 +639,48 @@
             "PA8"
           ],
           "sda": [
+            "PB4"
+          ]
+        }
+      ],
+      "spi": [
+        {
+          "peripheral": "SPI1",
+          "sck": [
+            "PA5",
+            "PB3"
+          ],
+          "mosi": [
+            "PA7",
+            "PB5"
+          ],
+          "miso": [
+            "PA6",
+            "PB4"
+          ]
+        },
+        {
+          "peripheral": "SPI2",
+          "sck": [
+            "PB10",
+            "PB13"
+          ],
+          "mosi": [
+            "PB15"
+          ],
+          "miso": [
+            "PB14"
+          ]
+        },
+        {
+          "peripheral": "SPI3",
+          "sck": [
+            "PB3"
+          ],
+          "mosi": [
+            "PB5"
+          ],
+          "miso": [
             "PB4"
           ]
         }
@@ -538,6 +789,59 @@
             "PB11"
           ]
         }
+      ],
+      "spi": [
+        {
+          "peripheral": "SPI1",
+          "sck": [
+            "PA5",
+            "PB3"
+          ],
+          "mosi": [
+            "PA7",
+            "PB5"
+          ],
+          "pairs": [
+            [
+              "PA5",
+              "PA7"
+            ],
+            [
+              "PB3",
+              "PB5"
+            ]
+          ],
+          "miso": [
+            "PA6",
+            "PB4"
+          ],
+          "groups": [
+            [
+              "PA4",
+              "PA5",
+              "PA6",
+              "PA7"
+            ],
+            [
+              "PA15",
+              "PB3",
+              "PB4",
+              "PB5"
+            ]
+          ]
+        },
+        {
+          "peripheral": "SPI2",
+          "sck": [
+            "PB13"
+          ],
+          "mosi": [
+            "PB15"
+          ],
+          "miso": [
+            "PB14"
+          ]
+        }
       ]
     },
     "STM32F411RE": {
@@ -642,6 +946,80 @@
             "PB4",
             "PB8",
             "PC9"
+          ]
+        }
+      ],
+      "spi": [
+        {
+          "peripheral": "SPI1",
+          "sck": [
+            "PA5",
+            "PB3"
+          ],
+          "mosi": [
+            "PA7",
+            "PB5"
+          ],
+          "miso": [
+            "PA6",
+            "PB4"
+          ]
+        },
+        {
+          "peripheral": "SPI2",
+          "sck": [
+            "PB10",
+            "PB13",
+            "PC7"
+          ],
+          "mosi": [
+            "PB15",
+            "PC3"
+          ],
+          "miso": [
+            "PB14",
+            "PC2"
+          ]
+        },
+        {
+          "peripheral": "SPI3",
+          "sck": [
+            "PB12",
+            "PB3",
+            "PC10"
+          ],
+          "mosi": [
+            "PB5",
+            "PC12"
+          ],
+          "miso": [
+            "PB4",
+            "PC11"
+          ]
+        },
+        {
+          "peripheral": "SPI4",
+          "sck": [
+            "PB13"
+          ],
+          "mosi": [
+            "PA1"
+          ],
+          "miso": [
+            "PA11"
+          ]
+        },
+        {
+          "peripheral": "SPI5",
+          "sck": [
+            "PB0"
+          ],
+          "mosi": [
+            "PA10",
+            "PB8"
+          ],
+          "miso": [
+            "PA12"
           ]
         }
       ]
@@ -749,6 +1127,210 @@
             "PC9"
           ]
         }
+      ],
+      "spi": [
+        {
+          "peripheral": "SPI1",
+          "sck": [
+            "PA5",
+            "PB3"
+          ],
+          "mosi": [
+            "PA7",
+            "PB5"
+          ],
+          "miso": [
+            "PA6",
+            "PB4"
+          ]
+        },
+        {
+          "peripheral": "SPI2",
+          "sck": [
+            "PA9",
+            "PB10",
+            "PB13",
+            "PC7"
+          ],
+          "mosi": [
+            "PB15",
+            "PC1",
+            "PC3"
+          ],
+          "miso": [
+            "PB14",
+            "PC2"
+          ]
+        },
+        {
+          "peripheral": "SPI3",
+          "sck": [
+            "PB3",
+            "PC10"
+          ],
+          "mosi": [
+            "PB0",
+            "PB2",
+            "PB5",
+            "PC1",
+            "PC12"
+          ],
+          "miso": [
+            "PB4",
+            "PC11"
+          ]
+        }
+      ]
+    },
+    "STM32F405RG": {
+      "gpio": [
+        "PA0",
+        "PA1",
+        "PA2",
+        "PA3",
+        "PA4",
+        "PA5",
+        "PA6",
+        "PA7",
+        "PA8",
+        "PA9",
+        "PA10",
+        "PA11",
+        "PA12",
+        "PA13",
+        "PA14",
+        "PA15",
+        "PB0",
+        "PB1",
+        "PB2",
+        "PB3",
+        "PB4",
+        "PB5",
+        "PB6",
+        "PB7",
+        "PB8",
+        "PB9",
+        "PB10",
+        "PB11",
+        "PB12",
+        "PB13",
+        "PB14",
+        "PB15",
+        "PC0",
+        "PC1",
+        "PC2",
+        "PC3",
+        "PC4",
+        "PC5",
+        "PC6",
+        "PC7",
+        "PC8",
+        "PC9",
+        "PC10",
+        "PC11",
+        "PC12",
+        "PC13",
+        "PC14",
+        "PC15",
+        "PD2",
+        "PH0",
+        "PH1"
+      ],
+      "adc": {
+        "PA0": "ADC1_IN0",
+        "PA1": "ADC1_IN1",
+        "PA2": "ADC1_IN2",
+        "PA3": "ADC1_IN3",
+        "PA4": "ADC1_IN4",
+        "PA5": "ADC1_IN5",
+        "PA6": "ADC1_IN6",
+        "PA7": "ADC1_IN7",
+        "PB0": "ADC1_IN8",
+        "PB1": "ADC1_IN9",
+        "PC0": "ADC1_IN10",
+        "PC1": "ADC1_IN11",
+        "PC2": "ADC1_IN12",
+        "PC3": "ADC1_IN13",
+        "PC4": "ADC1_IN14",
+        "PC5": "ADC1_IN15"
+      },
+      "i2c": [
+        {
+          "peripheral": "I2C1",
+          "scl": [
+            "PB6",
+            "PB8"
+          ],
+          "sda": [
+            "PB7",
+            "PB9"
+          ]
+        },
+        {
+          "peripheral": "I2C2",
+          "scl": [
+            "PB10"
+          ],
+          "sda": [
+            "PB11"
+          ]
+        },
+        {
+          "peripheral": "I2C3",
+          "scl": [
+            "PA8"
+          ],
+          "sda": [
+            "PC9"
+          ]
+        }
+      ],
+      "spi": [
+        {
+          "peripheral": "SPI1",
+          "sck": [
+            "PA5",
+            "PB3"
+          ],
+          "mosi": [
+            "PA7",
+            "PB5"
+          ],
+          "miso": [
+            "PA6",
+            "PB4"
+          ]
+        },
+        {
+          "peripheral": "SPI2",
+          "sck": [
+            "PB10",
+            "PB13"
+          ],
+          "mosi": [
+            "PB15",
+            "PC3"
+          ],
+          "miso": [
+            "PB14",
+            "PC2"
+          ]
+        },
+        {
+          "peripheral": "SPI3",
+          "sck": [
+            "PB3",
+            "PC10"
+          ],
+          "mosi": [
+            "PB5",
+            "PC12"
+          ],
+          "miso": [
+            "PB4",
+            "PC11"
+          ]
+        }
       ]
     },
     "STM32L476RG": {
@@ -853,6 +1435,4673 @@
           ],
           "sda": [
             "PC1"
+          ]
+        }
+      ],
+      "spi": [
+        {
+          "peripheral": "SPI1",
+          "sck": [
+            "PA5",
+            "PB3"
+          ],
+          "mosi": [
+            "PA7",
+            "PB5"
+          ],
+          "miso": [
+            "PA6",
+            "PB4"
+          ]
+        },
+        {
+          "peripheral": "SPI2",
+          "sck": [
+            "PB10",
+            "PB13"
+          ],
+          "mosi": [
+            "PB15",
+            "PC3"
+          ],
+          "miso": [
+            "PB14",
+            "PC2"
+          ]
+        },
+        {
+          "peripheral": "SPI3",
+          "sck": [
+            "PB3",
+            "PC10"
+          ],
+          "mosi": [
+            "PB5",
+            "PC12"
+          ],
+          "miso": [
+            "PB4",
+            "PC11"
+          ]
+        }
+      ]
+    },
+    "STM32F103CB": {
+      "gpio": [
+        "PA0",
+        "PA1",
+        "PA2",
+        "PA3",
+        "PA4",
+        "PA5",
+        "PA6",
+        "PA7",
+        "PA8",
+        "PA9",
+        "PA10",
+        "PA11",
+        "PA12",
+        "PA13",
+        "PA14",
+        "PA15",
+        "PB0",
+        "PB1",
+        "PB2",
+        "PB3",
+        "PB4",
+        "PB5",
+        "PB6",
+        "PB7",
+        "PB8",
+        "PB9",
+        "PB10",
+        "PB11",
+        "PB12",
+        "PB13",
+        "PB14",
+        "PB15",
+        "PC13",
+        "PC14",
+        "PC15",
+        "PD0",
+        "PD1"
+      ],
+      "adc": {
+        "PA0": "ADC1_IN0",
+        "PA1": "ADC1_IN1",
+        "PA2": "ADC1_IN2",
+        "PA3": "ADC1_IN3",
+        "PA4": "ADC1_IN4",
+        "PA5": "ADC1_IN5",
+        "PA6": "ADC1_IN6",
+        "PA7": "ADC1_IN7",
+        "PB0": "ADC1_IN8",
+        "PB1": "ADC1_IN9"
+      },
+      "i2c": [
+        {
+          "peripheral": "I2C1",
+          "scl": [
+            "PB6",
+            "PB8"
+          ],
+          "sda": [
+            "PB7",
+            "PB9"
+          ],
+          "pairs": [
+            [
+              "PB6",
+              "PB7"
+            ],
+            [
+              "PB8",
+              "PB9"
+            ]
+          ]
+        },
+        {
+          "peripheral": "I2C2",
+          "scl": [
+            "PB10"
+          ],
+          "sda": [
+            "PB11"
+          ]
+        }
+      ],
+      "spi": [
+        {
+          "peripheral": "SPI1",
+          "sck": [
+            "PA5",
+            "PB3"
+          ],
+          "mosi": [
+            "PA7",
+            "PB5"
+          ],
+          "pairs": [
+            [
+              "PA5",
+              "PA7"
+            ],
+            [
+              "PB3",
+              "PB5"
+            ]
+          ],
+          "miso": [
+            "PA6",
+            "PB4"
+          ],
+          "groups": [
+            [
+              "PA4",
+              "PA5",
+              "PA6",
+              "PA7"
+            ],
+            [
+              "PA15",
+              "PB3",
+              "PB4",
+              "PB5"
+            ]
+          ]
+        },
+        {
+          "peripheral": "SPI2",
+          "sck": [
+            "PB13"
+          ],
+          "mosi": [
+            "PB15"
+          ],
+          "miso": [
+            "PB14"
+          ]
+        }
+      ]
+    },
+    "STM32F407VE": {
+      "gpio": [
+        "PA0",
+        "PA1",
+        "PA2",
+        "PA3",
+        "PA4",
+        "PA5",
+        "PA6",
+        "PA7",
+        "PA8",
+        "PA9",
+        "PA10",
+        "PA11",
+        "PA12",
+        "PA13",
+        "PA14",
+        "PA15",
+        "PB0",
+        "PB1",
+        "PB2",
+        "PB3",
+        "PB4",
+        "PB5",
+        "PB6",
+        "PB7",
+        "PB8",
+        "PB9",
+        "PB10",
+        "PB11",
+        "PB12",
+        "PB13",
+        "PB14",
+        "PB15",
+        "PC0",
+        "PC1",
+        "PC2",
+        "PC3",
+        "PC4",
+        "PC5",
+        "PC6",
+        "PC7",
+        "PC8",
+        "PC9",
+        "PC10",
+        "PC11",
+        "PC12",
+        "PC13",
+        "PC14",
+        "PC15",
+        "PD0",
+        "PD1",
+        "PD2",
+        "PD3",
+        "PD4",
+        "PD5",
+        "PD6",
+        "PD7",
+        "PD8",
+        "PD9",
+        "PD10",
+        "PD11",
+        "PD12",
+        "PD13",
+        "PD14",
+        "PD15",
+        "PE0",
+        "PE1",
+        "PE2",
+        "PE3",
+        "PE4",
+        "PE5",
+        "PE6",
+        "PE7",
+        "PE8",
+        "PE9",
+        "PE10",
+        "PE11",
+        "PE12",
+        "PE13",
+        "PE14",
+        "PE15",
+        "PH0",
+        "PH1"
+      ],
+      "adc": {
+        "PA0": "ADC1_IN0",
+        "PA1": "ADC1_IN1",
+        "PA2": "ADC1_IN2",
+        "PA3": "ADC1_IN3",
+        "PA4": "ADC1_IN4",
+        "PA5": "ADC1_IN5",
+        "PA6": "ADC1_IN6",
+        "PA7": "ADC1_IN7",
+        "PB0": "ADC1_IN8",
+        "PB1": "ADC1_IN9",
+        "PC0": "ADC1_IN10",
+        "PC1": "ADC1_IN11",
+        "PC2": "ADC1_IN12",
+        "PC3": "ADC1_IN13",
+        "PC4": "ADC1_IN14",
+        "PC5": "ADC1_IN15"
+      },
+      "i2c": [
+        {
+          "peripheral": "I2C1",
+          "scl": [
+            "PB6",
+            "PB8"
+          ],
+          "sda": [
+            "PB7",
+            "PB9"
+          ]
+        },
+        {
+          "peripheral": "I2C2",
+          "scl": [
+            "PB10"
+          ],
+          "sda": [
+            "PB11"
+          ]
+        },
+        {
+          "peripheral": "I2C3",
+          "scl": [
+            "PA8"
+          ],
+          "sda": [
+            "PC9"
+          ]
+        }
+      ],
+      "spi": [
+        {
+          "peripheral": "SPI1",
+          "sck": [
+            "PA5",
+            "PB3"
+          ],
+          "mosi": [
+            "PA7",
+            "PB5"
+          ],
+          "miso": [
+            "PA6",
+            "PB4"
+          ]
+        },
+        {
+          "peripheral": "SPI2",
+          "sck": [
+            "PB10",
+            "PB13"
+          ],
+          "mosi": [
+            "PB15",
+            "PC3"
+          ],
+          "miso": [
+            "PB14",
+            "PC2"
+          ]
+        },
+        {
+          "peripheral": "SPI3",
+          "sck": [
+            "PB3",
+            "PC10"
+          ],
+          "mosi": [
+            "PB5",
+            "PC12"
+          ],
+          "miso": [
+            "PB4",
+            "PC11"
+          ]
+        }
+      ]
+    },
+    "STM32F407ZG": {
+      "gpio": [
+        "PA0",
+        "PA1",
+        "PA2",
+        "PA3",
+        "PA4",
+        "PA5",
+        "PA6",
+        "PA7",
+        "PA8",
+        "PA9",
+        "PA10",
+        "PA11",
+        "PA12",
+        "PA13",
+        "PA14",
+        "PA15",
+        "PB0",
+        "PB1",
+        "PB2",
+        "PB3",
+        "PB4",
+        "PB5",
+        "PB6",
+        "PB7",
+        "PB8",
+        "PB9",
+        "PB10",
+        "PB11",
+        "PB12",
+        "PB13",
+        "PB14",
+        "PB15",
+        "PC0",
+        "PC1",
+        "PC2",
+        "PC3",
+        "PC4",
+        "PC5",
+        "PC6",
+        "PC7",
+        "PC8",
+        "PC9",
+        "PC10",
+        "PC11",
+        "PC12",
+        "PC13",
+        "PC14",
+        "PC15",
+        "PD0",
+        "PD1",
+        "PD2",
+        "PD3",
+        "PD4",
+        "PD5",
+        "PD6",
+        "PD7",
+        "PD8",
+        "PD9",
+        "PD10",
+        "PD11",
+        "PD12",
+        "PD13",
+        "PD14",
+        "PD15",
+        "PE0",
+        "PE1",
+        "PE2",
+        "PE3",
+        "PE4",
+        "PE5",
+        "PE6",
+        "PE7",
+        "PE8",
+        "PE9",
+        "PE10",
+        "PE11",
+        "PE12",
+        "PE13",
+        "PE14",
+        "PE15",
+        "PF0",
+        "PF1",
+        "PF2",
+        "PF3",
+        "PF4",
+        "PF5",
+        "PF6",
+        "PF7",
+        "PF8",
+        "PF9",
+        "PF10",
+        "PF11",
+        "PF12",
+        "PF13",
+        "PF14",
+        "PF15",
+        "PG0",
+        "PG1",
+        "PG2",
+        "PG3",
+        "PG4",
+        "PG5",
+        "PG6",
+        "PG7",
+        "PG8",
+        "PG9",
+        "PG10",
+        "PG11",
+        "PG12",
+        "PG13",
+        "PG14",
+        "PG15",
+        "PH0",
+        "PH1"
+      ],
+      "adc": {
+        "PA0": "ADC1_IN0",
+        "PA1": "ADC1_IN1",
+        "PA2": "ADC1_IN2",
+        "PA3": "ADC1_IN3",
+        "PA4": "ADC1_IN4",
+        "PA5": "ADC1_IN5",
+        "PA6": "ADC1_IN6",
+        "PA7": "ADC1_IN7",
+        "PB0": "ADC1_IN8",
+        "PB1": "ADC1_IN9",
+        "PC0": "ADC1_IN10",
+        "PC1": "ADC1_IN11",
+        "PC2": "ADC1_IN12",
+        "PC3": "ADC1_IN13",
+        "PC4": "ADC1_IN14",
+        "PC5": "ADC1_IN15",
+        "PF10": "ADC3_IN8",
+        "PF3": "ADC3_IN9",
+        "PF4": "ADC3_IN14",
+        "PF5": "ADC3_IN15",
+        "PF6": "ADC3_IN4",
+        "PF7": "ADC3_IN5",
+        "PF8": "ADC3_IN6",
+        "PF9": "ADC3_IN7"
+      },
+      "i2c": [
+        {
+          "peripheral": "I2C1",
+          "scl": [
+            "PB6",
+            "PB8"
+          ],
+          "sda": [
+            "PB7",
+            "PB9"
+          ]
+        },
+        {
+          "peripheral": "I2C2",
+          "scl": [
+            "PB10",
+            "PF1"
+          ],
+          "sda": [
+            "PB11",
+            "PF0"
+          ]
+        },
+        {
+          "peripheral": "I2C3",
+          "scl": [
+            "PA8"
+          ],
+          "sda": [
+            "PC9"
+          ]
+        }
+      ],
+      "spi": [
+        {
+          "peripheral": "SPI1",
+          "sck": [
+            "PA5",
+            "PB3"
+          ],
+          "mosi": [
+            "PA7",
+            "PB5"
+          ],
+          "miso": [
+            "PA6",
+            "PB4"
+          ]
+        },
+        {
+          "peripheral": "SPI2",
+          "sck": [
+            "PB10",
+            "PB13"
+          ],
+          "mosi": [
+            "PB15",
+            "PC3"
+          ],
+          "miso": [
+            "PB14",
+            "PC2"
+          ]
+        },
+        {
+          "peripheral": "SPI3",
+          "sck": [
+            "PB3",
+            "PC10"
+          ],
+          "mosi": [
+            "PB5",
+            "PC12"
+          ],
+          "miso": [
+            "PB4",
+            "PC11"
+          ]
+        }
+      ]
+    },
+    "STM32F412RE": {
+      "gpio": [
+        "PA0",
+        "PA1",
+        "PA2",
+        "PA3",
+        "PA4",
+        "PA5",
+        "PA6",
+        "PA7",
+        "PA8",
+        "PA9",
+        "PA10",
+        "PA11",
+        "PA12",
+        "PA13",
+        "PA14",
+        "PA15",
+        "PB0",
+        "PB1",
+        "PB2",
+        "PB3",
+        "PB4",
+        "PB5",
+        "PB6",
+        "PB7",
+        "PB8",
+        "PB9",
+        "PB10",
+        "PB12",
+        "PB13",
+        "PB14",
+        "PB15",
+        "PC0",
+        "PC1",
+        "PC2",
+        "PC3",
+        "PC4",
+        "PC5",
+        "PC6",
+        "PC7",
+        "PC8",
+        "PC9",
+        "PC10",
+        "PC11",
+        "PC12",
+        "PC13",
+        "PC14",
+        "PC15",
+        "PD2",
+        "PH0",
+        "PH1"
+      ],
+      "adc": {
+        "PA0": "ADC1_IN0",
+        "PA1": "ADC1_IN1",
+        "PA2": "ADC1_IN2",
+        "PA3": "ADC1_IN3",
+        "PA4": "ADC1_IN4",
+        "PA5": "ADC1_IN5",
+        "PA6": "ADC1_IN6",
+        "PA7": "ADC1_IN7",
+        "PB0": "ADC1_IN8",
+        "PB1": "ADC1_IN9",
+        "PC0": "ADC1_IN10",
+        "PC1": "ADC1_IN11",
+        "PC2": "ADC1_IN12",
+        "PC3": "ADC1_IN13",
+        "PC4": "ADC1_IN14",
+        "PC5": "ADC1_IN15"
+      },
+      "i2c": [
+        {
+          "peripheral": "I2C1",
+          "scl": [
+            "PB6",
+            "PB8"
+          ],
+          "sda": [
+            "PB7",
+            "PB9"
+          ]
+        },
+        {
+          "peripheral": "I2C2",
+          "scl": [
+            "PB10"
+          ],
+          "sda": [
+            "PB3",
+            "PB9"
+          ]
+        },
+        {
+          "peripheral": "I2C3",
+          "scl": [
+            "PA8"
+          ],
+          "sda": [
+            "PB4",
+            "PB8",
+            "PC9"
+          ]
+        }
+      ],
+      "spi": [
+        {
+          "peripheral": "SPI1",
+          "sck": [
+            "PA5",
+            "PB3"
+          ],
+          "mosi": [
+            "PA7",
+            "PB5"
+          ],
+          "miso": [
+            "PA6",
+            "PB4"
+          ]
+        },
+        {
+          "peripheral": "SPI2",
+          "sck": [
+            "PB10",
+            "PB13",
+            "PC7"
+          ],
+          "mosi": [
+            "PB15",
+            "PC3"
+          ],
+          "miso": [
+            "PB14",
+            "PC2"
+          ]
+        },
+        {
+          "peripheral": "SPI3",
+          "sck": [
+            "PB12",
+            "PB3",
+            "PC10"
+          ],
+          "mosi": [
+            "PB5",
+            "PC12"
+          ],
+          "miso": [
+            "PB4",
+            "PC11"
+          ]
+        },
+        {
+          "peripheral": "SPI4",
+          "sck": [
+            "PB13"
+          ],
+          "mosi": [
+            "PA1"
+          ],
+          "miso": [
+            "PA11"
+          ]
+        },
+        {
+          "peripheral": "SPI5",
+          "sck": [
+            "PB0"
+          ],
+          "mosi": [
+            "PA10",
+            "PB8"
+          ],
+          "miso": [
+            "PA12"
+          ]
+        }
+      ]
+    },
+    "STM32F429IG": {
+      "gpio": [
+        "PA0",
+        "PA1",
+        "PA2",
+        "PA3",
+        "PA4",
+        "PA5",
+        "PA6",
+        "PA7",
+        "PA8",
+        "PA9",
+        "PA10",
+        "PA11",
+        "PA12",
+        "PA13",
+        "PA14",
+        "PA15",
+        "PB0",
+        "PB1",
+        "PB2",
+        "PB3",
+        "PB4",
+        "PB5",
+        "PB6",
+        "PB7",
+        "PB8",
+        "PB9",
+        "PB10",
+        "PB11",
+        "PB12",
+        "PB13",
+        "PB14",
+        "PB15",
+        "PC0",
+        "PC1",
+        "PC2",
+        "PC3",
+        "PC4",
+        "PC5",
+        "PC6",
+        "PC7",
+        "PC8",
+        "PC9",
+        "PC10",
+        "PC11",
+        "PC12",
+        "PC13",
+        "PC14",
+        "PC15",
+        "PD0",
+        "PD1",
+        "PD2",
+        "PD3",
+        "PD4",
+        "PD5",
+        "PD6",
+        "PD7",
+        "PD8",
+        "PD9",
+        "PD10",
+        "PD11",
+        "PD12",
+        "PD13",
+        "PD14",
+        "PD15",
+        "PE0",
+        "PE1",
+        "PE2",
+        "PE3",
+        "PE4",
+        "PE5",
+        "PE6",
+        "PE7",
+        "PE8",
+        "PE9",
+        "PE10",
+        "PE11",
+        "PE12",
+        "PE13",
+        "PE14",
+        "PE15",
+        "PF0",
+        "PF1",
+        "PF2",
+        "PF3",
+        "PF4",
+        "PF5",
+        "PF6",
+        "PF7",
+        "PF8",
+        "PF9",
+        "PF10",
+        "PF11",
+        "PF12",
+        "PF13",
+        "PF14",
+        "PF15",
+        "PG0",
+        "PG1",
+        "PG2",
+        "PG3",
+        "PG4",
+        "PG5",
+        "PG6",
+        "PG7",
+        "PG8",
+        "PG9",
+        "PG10",
+        "PG11",
+        "PG12",
+        "PG13",
+        "PG14",
+        "PG15",
+        "PH0",
+        "PH1",
+        "PH2",
+        "PH3",
+        "PH4",
+        "PH5",
+        "PH6",
+        "PH7",
+        "PH8",
+        "PH9",
+        "PH10",
+        "PH11",
+        "PH12",
+        "PH13",
+        "PH14",
+        "PH15",
+        "PI0",
+        "PI1",
+        "PI2",
+        "PI3",
+        "PI4",
+        "PI5",
+        "PI6",
+        "PI7",
+        "PI8",
+        "PI9",
+        "PI10",
+        "PI11"
+      ],
+      "adc": {
+        "PA0": "ADC1_IN0",
+        "PA1": "ADC1_IN1",
+        "PA2": "ADC1_IN2",
+        "PA3": "ADC1_IN3",
+        "PA4": "ADC1_IN4",
+        "PA5": "ADC1_IN5",
+        "PA6": "ADC1_IN6",
+        "PA7": "ADC1_IN7",
+        "PB0": "ADC1_IN8",
+        "PB1": "ADC1_IN9",
+        "PC0": "ADC1_IN10",
+        "PC1": "ADC1_IN11",
+        "PC2": "ADC1_IN12",
+        "PC3": "ADC1_IN13",
+        "PC4": "ADC1_IN14",
+        "PC5": "ADC1_IN15",
+        "PF10": "ADC3_IN8",
+        "PF3": "ADC3_IN9",
+        "PF4": "ADC3_IN14",
+        "PF5": "ADC3_IN15",
+        "PF6": "ADC3_IN4",
+        "PF7": "ADC3_IN5",
+        "PF8": "ADC3_IN6",
+        "PF9": "ADC3_IN7"
+      },
+      "i2c": [
+        {
+          "peripheral": "I2C1",
+          "scl": [
+            "PB6",
+            "PB8"
+          ],
+          "sda": [
+            "PB7",
+            "PB9"
+          ]
+        },
+        {
+          "peripheral": "I2C2",
+          "scl": [
+            "PB10",
+            "PF1",
+            "PH4"
+          ],
+          "sda": [
+            "PB11",
+            "PF0",
+            "PH5"
+          ]
+        },
+        {
+          "peripheral": "I2C3",
+          "scl": [
+            "PA8",
+            "PH7"
+          ],
+          "sda": [
+            "PC9",
+            "PH8"
+          ]
+        }
+      ],
+      "spi": [
+        {
+          "peripheral": "SPI1",
+          "sck": [
+            "PA5",
+            "PB3"
+          ],
+          "mosi": [
+            "PA7",
+            "PB5"
+          ],
+          "miso": [
+            "PA6",
+            "PB4"
+          ]
+        },
+        {
+          "peripheral": "SPI2",
+          "sck": [
+            "PB10",
+            "PB13",
+            "PD3",
+            "PI1"
+          ],
+          "mosi": [
+            "PB15",
+            "PC3",
+            "PI3"
+          ],
+          "miso": [
+            "PB14",
+            "PC2",
+            "PI2"
+          ]
+        },
+        {
+          "peripheral": "SPI3",
+          "sck": [
+            "PB3",
+            "PC10"
+          ],
+          "mosi": [
+            "PB5",
+            "PC12",
+            "PD6"
+          ],
+          "miso": [
+            "PB4",
+            "PC11"
+          ]
+        },
+        {
+          "peripheral": "SPI4",
+          "sck": [
+            "PE12",
+            "PE2"
+          ],
+          "mosi": [
+            "PE14",
+            "PE6"
+          ],
+          "miso": [
+            "PE13",
+            "PE5"
+          ]
+        },
+        {
+          "peripheral": "SPI5",
+          "sck": [
+            "PF7",
+            "PH6"
+          ],
+          "mosi": [
+            "PF11",
+            "PF9"
+          ],
+          "miso": [
+            "PF8",
+            "PH7"
+          ]
+        },
+        {
+          "peripheral": "SPI6",
+          "sck": [
+            "PG13"
+          ],
+          "mosi": [
+            "PG14"
+          ],
+          "miso": [
+            "PG12"
+          ]
+        }
+      ]
+    },
+    "STM32C011F6": {
+      "gpio": [
+        "PA0",
+        "PA1",
+        "PA2",
+        "PA3",
+        "PA4",
+        "PA5",
+        "PA6",
+        "PA7",
+        "PA8",
+        "PA9",
+        "PA10",
+        "PA11",
+        "PA12",
+        "PA13",
+        "PA14",
+        "PB6",
+        "PB7",
+        "PC14",
+        "PC15",
+        "PF2"
+      ],
+      "adc": {
+        "PA0": "ADC1_IN0",
+        "PA1": "ADC1_IN1",
+        "PA11": "ADC1_IN11",
+        "PA12": "ADC1_IN12",
+        "PA13": "ADC1_IN13",
+        "PA14": "ADC1_IN14",
+        "PA2": "ADC1_IN2",
+        "PA3": "ADC1_IN3",
+        "PA4": "ADC1_IN4",
+        "PA5": "ADC1_IN5",
+        "PA6": "ADC1_IN6",
+        "PA7": "ADC1_IN7",
+        "PA8": "ADC1_IN8"
+      },
+      "i2c": [
+        {
+          "peripheral": "I2C1",
+          "scl": [
+            "PA9",
+            "PB6",
+            "PB7"
+          ],
+          "sda": [
+            "PA10",
+            "PB7",
+            "PC14"
+          ]
+        }
+      ],
+      "spi": [
+        {
+          "peripheral": "SPI1",
+          "sck": [
+            "PA1",
+            "PA5",
+            "PB6"
+          ],
+          "mosi": [
+            "PA12",
+            "PA2",
+            "PA7",
+            "PB6"
+          ],
+          "miso": [
+            "PA11",
+            "PA6",
+            "PB6"
+          ]
+        }
+      ]
+    },
+    "STM32G030F6": {
+      "gpio": [
+        "PA0",
+        "PA1",
+        "PA2",
+        "PA3",
+        "PA4",
+        "PA5",
+        "PA6",
+        "PA7",
+        "PA8",
+        "PA9",
+        "PA10",
+        "PA11",
+        "PA12",
+        "PA13",
+        "PA14",
+        "PA15",
+        "PB0",
+        "PB1",
+        "PB2",
+        "PB3",
+        "PB4",
+        "PB5",
+        "PB6",
+        "PB7",
+        "PB8",
+        "PB9",
+        "PC14",
+        "PC15"
+      ],
+      "adc": {
+        "PA0": "ADC1_IN0",
+        "PA1": "ADC1_IN1",
+        "PA11": "ADC1_IN15",
+        "PA12": "ADC1_IN16",
+        "PA13": "ADC1_IN17",
+        "PA14": "ADC1_IN18",
+        "PA2": "ADC1_IN2",
+        "PA3": "ADC1_IN3",
+        "PA4": "ADC1_IN4",
+        "PA5": "ADC1_IN5",
+        "PA6": "ADC1_IN6",
+        "PA7": "ADC1_IN7",
+        "PB0": "ADC1_IN8",
+        "PB1": "ADC1_IN9",
+        "PB2": "ADC1_IN10",
+        "PB7": "ADC1_IN11"
+      },
+      "i2c": [
+        {
+          "peripheral": "I2C1",
+          "scl": [
+            "PA9",
+            "PB6",
+            "PB8"
+          ],
+          "sda": [
+            "PA10",
+            "PB7",
+            "PB9"
+          ]
+        },
+        {
+          "peripheral": "I2C2",
+          "scl": [
+            "PA11"
+          ],
+          "sda": [
+            "PA12"
+          ]
+        }
+      ],
+      "spi": [
+        {
+          "peripheral": "SPI1",
+          "sck": [
+            "PA1",
+            "PA5",
+            "PB3"
+          ],
+          "mosi": [
+            "PA12",
+            "PA2",
+            "PA7",
+            "PB5"
+          ],
+          "miso": [
+            "PA11",
+            "PA6",
+            "PB4"
+          ]
+        },
+        {
+          "peripheral": "SPI2",
+          "sck": [
+            "PA0",
+            "PB8"
+          ],
+          "mosi": [
+            "PA10",
+            "PA4",
+            "PB7"
+          ],
+          "miso": [
+            "PA3",
+            "PA9",
+            "PB2",
+            "PB6"
+          ]
+        }
+      ]
+    },
+    "STM32G031F6": {
+      "gpio": [
+        "PA0",
+        "PA1",
+        "PA2",
+        "PA3",
+        "PA4",
+        "PA5",
+        "PA6",
+        "PA7",
+        "PA8",
+        "PA9",
+        "PA10",
+        "PA11",
+        "PA12",
+        "PA13",
+        "PA14",
+        "PA15",
+        "PB0",
+        "PB1",
+        "PB2",
+        "PB3",
+        "PB4",
+        "PB5",
+        "PB6",
+        "PB7",
+        "PB8",
+        "PB9",
+        "PC14",
+        "PC15",
+        "PF2"
+      ],
+      "adc": {
+        "PA0": "ADC1_IN0",
+        "PA1": "ADC1_IN1",
+        "PA11": "ADC1_IN15",
+        "PA12": "ADC1_IN16",
+        "PA13": "ADC1_IN17",
+        "PA14": "ADC1_IN18",
+        "PA2": "ADC1_IN2",
+        "PA3": "ADC1_IN3",
+        "PA4": "ADC1_IN4",
+        "PA5": "ADC1_IN5",
+        "PA6": "ADC1_IN6",
+        "PA7": "ADC1_IN7",
+        "PB0": "ADC1_IN8",
+        "PB1": "ADC1_IN9",
+        "PB2": "ADC1_IN10",
+        "PB7": "ADC1_IN11"
+      },
+      "i2c": [
+        {
+          "peripheral": "I2C1",
+          "scl": [
+            "PA9",
+            "PB6",
+            "PB8"
+          ],
+          "sda": [
+            "PA10",
+            "PB7",
+            "PB9"
+          ]
+        },
+        {
+          "peripheral": "I2C2",
+          "scl": [
+            "PA11"
+          ],
+          "sda": [
+            "PA12"
+          ]
+        }
+      ],
+      "spi": [
+        {
+          "peripheral": "SPI1",
+          "sck": [
+            "PA1",
+            "PA5",
+            "PB3"
+          ],
+          "mosi": [
+            "PA12",
+            "PA2",
+            "PA7",
+            "PB5"
+          ],
+          "miso": [
+            "PA11",
+            "PA6",
+            "PB4"
+          ]
+        },
+        {
+          "peripheral": "SPI2",
+          "sck": [
+            "PA0",
+            "PB8"
+          ],
+          "mosi": [
+            "PA10",
+            "PA4",
+            "PB7"
+          ],
+          "miso": [
+            "PA3",
+            "PA9",
+            "PB2",
+            "PB6"
+          ]
+        }
+      ]
+    },
+    "STM32G031F8": {
+      "gpio": [
+        "PA0",
+        "PA1",
+        "PA2",
+        "PA3",
+        "PA4",
+        "PA5",
+        "PA6",
+        "PA7",
+        "PA8",
+        "PA9",
+        "PA10",
+        "PA11",
+        "PA12",
+        "PA13",
+        "PA14",
+        "PA15",
+        "PB0",
+        "PB1",
+        "PB2",
+        "PB3",
+        "PB4",
+        "PB5",
+        "PB6",
+        "PB7",
+        "PB8",
+        "PB9",
+        "PC14",
+        "PC15",
+        "PF2"
+      ],
+      "adc": {
+        "PA0": "ADC1_IN0",
+        "PA1": "ADC1_IN1",
+        "PA11": "ADC1_IN15",
+        "PA12": "ADC1_IN16",
+        "PA13": "ADC1_IN17",
+        "PA14": "ADC1_IN18",
+        "PA2": "ADC1_IN2",
+        "PA3": "ADC1_IN3",
+        "PA4": "ADC1_IN4",
+        "PA5": "ADC1_IN5",
+        "PA6": "ADC1_IN6",
+        "PA7": "ADC1_IN7",
+        "PB0": "ADC1_IN8",
+        "PB1": "ADC1_IN9",
+        "PB2": "ADC1_IN10",
+        "PB7": "ADC1_IN11"
+      },
+      "i2c": [
+        {
+          "peripheral": "I2C1",
+          "scl": [
+            "PA9",
+            "PB6",
+            "PB8"
+          ],
+          "sda": [
+            "PA10",
+            "PB7",
+            "PB9"
+          ]
+        },
+        {
+          "peripheral": "I2C2",
+          "scl": [
+            "PA11"
+          ],
+          "sda": [
+            "PA12"
+          ]
+        }
+      ],
+      "spi": [
+        {
+          "peripheral": "SPI1",
+          "sck": [
+            "PA1",
+            "PA5",
+            "PB3"
+          ],
+          "mosi": [
+            "PA12",
+            "PA2",
+            "PA7",
+            "PB5"
+          ],
+          "miso": [
+            "PA11",
+            "PA6",
+            "PB4"
+          ]
+        },
+        {
+          "peripheral": "SPI2",
+          "sck": [
+            "PA0",
+            "PB8"
+          ],
+          "mosi": [
+            "PA10",
+            "PA4",
+            "PB7"
+          ],
+          "miso": [
+            "PA3",
+            "PA9",
+            "PB2",
+            "PB6"
+          ]
+        }
+      ]
+    },
+    "STM32G0B1CB": {
+      "gpio": [
+        "PA0",
+        "PA1",
+        "PA2",
+        "PA3",
+        "PA4",
+        "PA5",
+        "PA6",
+        "PA7",
+        "PA8",
+        "PA9",
+        "PA10",
+        "PA11",
+        "PA12",
+        "PA13",
+        "PA14",
+        "PA15",
+        "PB0",
+        "PB1",
+        "PB2",
+        "PB3",
+        "PB4",
+        "PB5",
+        "PB6",
+        "PB7",
+        "PB8",
+        "PB9",
+        "PB10",
+        "PB11",
+        "PB12",
+        "PB13",
+        "PB14",
+        "PB15",
+        "PC6",
+        "PC7",
+        "PC13",
+        "PC14",
+        "PC15",
+        "PD0",
+        "PD1",
+        "PD2",
+        "PD3",
+        "PF0",
+        "PF1",
+        "PF2"
+      ],
+      "adc": {
+        "PA0": "ADC1_IN0",
+        "PA1": "ADC1_IN1",
+        "PA2": "ADC1_IN2",
+        "PA3": "ADC1_IN3",
+        "PA4": "ADC1_IN4",
+        "PA5": "ADC1_IN5",
+        "PA6": "ADC1_IN6",
+        "PA7": "ADC1_IN7",
+        "PB0": "ADC1_IN8",
+        "PB1": "ADC1_IN9",
+        "PB10": "ADC1_IN11",
+        "PB11": "ADC1_IN15",
+        "PB12": "ADC1_IN16",
+        "PB2": "ADC1_IN10"
+      },
+      "i2c": [
+        {
+          "peripheral": "I2C1",
+          "scl": [
+            "PA9",
+            "PB6",
+            "PB8"
+          ],
+          "sda": [
+            "PA10",
+            "PB7",
+            "PB9"
+          ]
+        },
+        {
+          "peripheral": "I2C2",
+          "scl": [
+            "PA11",
+            "PA7",
+            "PA9",
+            "PB10",
+            "PB13",
+            "PB3"
+          ],
+          "sda": [
+            "PA10",
+            "PA12",
+            "PA6",
+            "PB11",
+            "PB14",
+            "PB4"
+          ]
+        },
+        {
+          "peripheral": "I2C3",
+          "scl": [
+            "PA7",
+            "PB3"
+          ],
+          "sda": [
+            "PA6",
+            "PB4"
+          ]
+        }
+      ],
+      "spi": [
+        {
+          "peripheral": "SPI1",
+          "sck": [
+            "PA1",
+            "PA5",
+            "PB3"
+          ],
+          "mosi": [
+            "PA12",
+            "PA2",
+            "PA7",
+            "PB5"
+          ],
+          "miso": [
+            "PA11",
+            "PA6",
+            "PB4"
+          ]
+        },
+        {
+          "peripheral": "SPI2",
+          "sck": [
+            "PA0",
+            "PB10",
+            "PB13",
+            "PB8",
+            "PD1"
+          ],
+          "mosi": [
+            "PA10",
+            "PA4",
+            "PB11",
+            "PB15",
+            "PB7"
+          ],
+          "miso": [
+            "PA3",
+            "PA9",
+            "PB14",
+            "PB2",
+            "PB6",
+            "PD3"
+          ]
+        },
+        {
+          "peripheral": "SPI3",
+          "sck": [
+            "PB3"
+          ],
+          "mosi": [
+            "PB5"
+          ],
+          "miso": [
+            "PB4"
+          ]
+        }
+      ]
+    },
+    "STM32G431CB": {
+      "gpio": [
+        "PA0",
+        "PA1",
+        "PA2",
+        "PA3",
+        "PA4",
+        "PA5",
+        "PA6",
+        "PA7",
+        "PA8",
+        "PA9",
+        "PA10",
+        "PA11",
+        "PA12",
+        "PA13",
+        "PA14",
+        "PA15",
+        "PB0",
+        "PB1",
+        "PB2",
+        "PB3",
+        "PB4",
+        "PB5",
+        "PB6",
+        "PB7",
+        "PB8",
+        "PB9",
+        "PB10",
+        "PB11",
+        "PB12",
+        "PB13",
+        "PB14",
+        "PB15",
+        "PC4",
+        "PC6",
+        "PC10",
+        "PC11",
+        "PC13",
+        "PC14",
+        "PC15",
+        "PF0",
+        "PF1",
+        "PG10"
+      ],
+      "adc": {
+        "PA0": "ADC1_IN1",
+        "PA1": "ADC1_IN2",
+        "PA2": "ADC1_IN3",
+        "PA3": "ADC1_IN4",
+        "PB0": "ADC1_IN15",
+        "PB1": "ADC1_IN12",
+        "PB11": "ADC1_IN14",
+        "PB12": "ADC1_IN11",
+        "PB14": "ADC1_IN5",
+        "PF0": "ADC1_IN10",
+        "PA4": "ADC2_IN17",
+        "PA5": "ADC2_IN13",
+        "PA6": "ADC2_IN3",
+        "PA7": "ADC2_IN4",
+        "PB15": "ADC2_IN15",
+        "PB2": "ADC2_IN12",
+        "PC4": "ADC2_IN5",
+        "PF1": "ADC2_IN10"
+      },
+      "i2c": [
+        {
+          "peripheral": "I2C1",
+          "scl": [
+            "PA13",
+            "PA15",
+            "PB8"
+          ],
+          "sda": [
+            "PA14",
+            "PB7",
+            "PB9"
+          ]
+        },
+        {
+          "peripheral": "I2C2",
+          "scl": [
+            "PA9",
+            "PC4"
+          ],
+          "sda": [
+            "PA8",
+            "PF0"
+          ]
+        },
+        {
+          "peripheral": "I2C3",
+          "scl": [
+            "PA8"
+          ],
+          "sda": [
+            "PB5",
+            "PC11"
+          ]
+        }
+      ],
+      "spi": [
+        {
+          "peripheral": "SPI1",
+          "sck": [
+            "PA5",
+            "PB3"
+          ],
+          "mosi": [
+            "PA7",
+            "PB5"
+          ],
+          "miso": [
+            "PA6",
+            "PB4"
+          ]
+        },
+        {
+          "peripheral": "SPI2",
+          "sck": [
+            "PB13",
+            "PF1"
+          ],
+          "mosi": [
+            "PA11",
+            "PB15"
+          ],
+          "miso": [
+            "PA10",
+            "PB14"
+          ]
+        },
+        {
+          "peripheral": "SPI3",
+          "sck": [
+            "PB3",
+            "PC10"
+          ],
+          "mosi": [
+            "PB5"
+          ],
+          "miso": [
+            "PB4",
+            "PC11"
+          ]
+        }
+      ]
+    },
+    "STM32G474CB": {
+      "gpio": [
+        "PA0",
+        "PA1",
+        "PA2",
+        "PA3",
+        "PA4",
+        "PA5",
+        "PA6",
+        "PA7",
+        "PA8",
+        "PA9",
+        "PA10",
+        "PA11",
+        "PA12",
+        "PA13",
+        "PA14",
+        "PA15",
+        "PB0",
+        "PB1",
+        "PB2",
+        "PB3",
+        "PB4",
+        "PB5",
+        "PB6",
+        "PB7",
+        "PB8",
+        "PB9",
+        "PB10",
+        "PB11",
+        "PB12",
+        "PB13",
+        "PB14",
+        "PB15",
+        "PC4",
+        "PC6",
+        "PC10",
+        "PC11",
+        "PC13",
+        "PC14",
+        "PC15",
+        "PF0",
+        "PF1",
+        "PG10"
+      ],
+      "adc": {
+        "PA0": "ADC1_IN1",
+        "PA1": "ADC1_IN2",
+        "PA2": "ADC1_IN3",
+        "PA3": "ADC1_IN4",
+        "PB0": "ADC1_IN15",
+        "PB1": "ADC1_IN12",
+        "PB11": "ADC1_IN14",
+        "PB12": "ADC1_IN11",
+        "PB14": "ADC1_IN5",
+        "PF0": "ADC1_IN10",
+        "PA4": "ADC2_IN17",
+        "PA5": "ADC2_IN13",
+        "PA6": "ADC2_IN3",
+        "PA7": "ADC2_IN4",
+        "PB15": "ADC2_IN15",
+        "PB2": "ADC2_IN12",
+        "PC4": "ADC2_IN5",
+        "PF1": "ADC2_IN10",
+        "PB13": "ADC3_IN5",
+        "PA8": "ADC5_IN1",
+        "PA9": "ADC5_IN2"
+      },
+      "i2c": [
+        {
+          "peripheral": "I2C1",
+          "scl": [
+            "PA13",
+            "PA15",
+            "PB8"
+          ],
+          "sda": [
+            "PA14",
+            "PB7",
+            "PB9"
+          ]
+        },
+        {
+          "peripheral": "I2C2",
+          "scl": [
+            "PA9",
+            "PC4"
+          ],
+          "sda": [
+            "PA8",
+            "PF0"
+          ]
+        },
+        {
+          "peripheral": "I2C3",
+          "scl": [
+            "PA8"
+          ],
+          "sda": [
+            "PB5",
+            "PC11"
+          ]
+        },
+        {
+          "peripheral": "I2C4",
+          "scl": [
+            "PA13",
+            "PC6"
+          ],
+          "sda": [
+            "PB7"
+          ]
+        }
+      ],
+      "spi": [
+        {
+          "peripheral": "SPI1",
+          "sck": [
+            "PA5",
+            "PB3"
+          ],
+          "mosi": [
+            "PA7",
+            "PB5"
+          ],
+          "miso": [
+            "PA6",
+            "PB4"
+          ]
+        },
+        {
+          "peripheral": "SPI2",
+          "sck": [
+            "PB13",
+            "PF1"
+          ],
+          "mosi": [
+            "PA11",
+            "PB15"
+          ],
+          "miso": [
+            "PA10",
+            "PB14"
+          ]
+        },
+        {
+          "peripheral": "SPI3",
+          "sck": [
+            "PB3",
+            "PC10"
+          ],
+          "mosi": [
+            "PB5"
+          ],
+          "miso": [
+            "PB4",
+            "PC11"
+          ]
+        }
+      ]
+    },
+    "STM32G474CE": {
+      "gpio": [
+        "PA0",
+        "PA1",
+        "PA2",
+        "PA3",
+        "PA4",
+        "PA5",
+        "PA6",
+        "PA7",
+        "PA8",
+        "PA9",
+        "PA10",
+        "PA11",
+        "PA12",
+        "PA13",
+        "PA14",
+        "PA15",
+        "PB0",
+        "PB1",
+        "PB2",
+        "PB3",
+        "PB4",
+        "PB5",
+        "PB6",
+        "PB7",
+        "PB8",
+        "PB9",
+        "PB10",
+        "PB11",
+        "PB12",
+        "PB13",
+        "PB14",
+        "PB15",
+        "PC4",
+        "PC6",
+        "PC10",
+        "PC11",
+        "PC13",
+        "PC14",
+        "PC15",
+        "PF0",
+        "PF1",
+        "PG10"
+      ],
+      "adc": {
+        "PA0": "ADC1_IN1",
+        "PA1": "ADC1_IN2",
+        "PA2": "ADC1_IN3",
+        "PA3": "ADC1_IN4",
+        "PB0": "ADC1_IN15",
+        "PB1": "ADC1_IN12",
+        "PB11": "ADC1_IN14",
+        "PB12": "ADC1_IN11",
+        "PB14": "ADC1_IN5",
+        "PF0": "ADC1_IN10",
+        "PA4": "ADC2_IN17",
+        "PA5": "ADC2_IN13",
+        "PA6": "ADC2_IN3",
+        "PA7": "ADC2_IN4",
+        "PB15": "ADC2_IN15",
+        "PB2": "ADC2_IN12",
+        "PC4": "ADC2_IN5",
+        "PF1": "ADC2_IN10",
+        "PB13": "ADC3_IN5",
+        "PA8": "ADC5_IN1",
+        "PA9": "ADC5_IN2"
+      },
+      "i2c": [
+        {
+          "peripheral": "I2C1",
+          "scl": [
+            "PA13",
+            "PA15",
+            "PB8"
+          ],
+          "sda": [
+            "PA14",
+            "PB7",
+            "PB9"
+          ]
+        },
+        {
+          "peripheral": "I2C2",
+          "scl": [
+            "PA9",
+            "PC4"
+          ],
+          "sda": [
+            "PA8",
+            "PF0"
+          ]
+        },
+        {
+          "peripheral": "I2C3",
+          "scl": [
+            "PA8"
+          ],
+          "sda": [
+            "PB5",
+            "PC11"
+          ]
+        },
+        {
+          "peripheral": "I2C4",
+          "scl": [
+            "PA13",
+            "PC6"
+          ],
+          "sda": [
+            "PB7"
+          ]
+        }
+      ],
+      "spi": [
+        {
+          "peripheral": "SPI1",
+          "sck": [
+            "PA5",
+            "PB3"
+          ],
+          "mosi": [
+            "PA7",
+            "PB5"
+          ],
+          "miso": [
+            "PA6",
+            "PB4"
+          ]
+        },
+        {
+          "peripheral": "SPI2",
+          "sck": [
+            "PB13",
+            "PF1"
+          ],
+          "mosi": [
+            "PA11",
+            "PB15"
+          ],
+          "miso": [
+            "PA10",
+            "PB14"
+          ]
+        },
+        {
+          "peripheral": "SPI3",
+          "sck": [
+            "PB3",
+            "PC10"
+          ],
+          "mosi": [
+            "PB5"
+          ],
+          "miso": [
+            "PB4",
+            "PC11"
+          ]
+        }
+      ]
+    },
+    "STM32G473VE": {
+      "gpio": [
+        "PA0",
+        "PA1",
+        "PA2",
+        "PA3",
+        "PA4",
+        "PA5",
+        "PA6",
+        "PA7",
+        "PA8",
+        "PA9",
+        "PA10",
+        "PA11",
+        "PA12",
+        "PA13",
+        "PA14",
+        "PA15",
+        "PB0",
+        "PB1",
+        "PB2",
+        "PB3",
+        "PB4",
+        "PB5",
+        "PB6",
+        "PB7",
+        "PB8",
+        "PB9",
+        "PB10",
+        "PB11",
+        "PB12",
+        "PB13",
+        "PB14",
+        "PB15",
+        "PC0",
+        "PC1",
+        "PC2",
+        "PC3",
+        "PC4",
+        "PC5",
+        "PC6",
+        "PC7",
+        "PC8",
+        "PC9",
+        "PC10",
+        "PC11",
+        "PC12",
+        "PC13",
+        "PC14",
+        "PC15",
+        "PD0",
+        "PD1",
+        "PD2",
+        "PD3",
+        "PD4",
+        "PD5",
+        "PD6",
+        "PD7",
+        "PD8",
+        "PD9",
+        "PD10",
+        "PD11",
+        "PD12",
+        "PD13",
+        "PD14",
+        "PD15",
+        "PE0",
+        "PE1",
+        "PE2",
+        "PE3",
+        "PE4",
+        "PE5",
+        "PE6",
+        "PE7",
+        "PE8",
+        "PE9",
+        "PE10",
+        "PE11",
+        "PE12",
+        "PE13",
+        "PE14",
+        "PE15",
+        "PF0",
+        "PF1",
+        "PF2",
+        "PF9",
+        "PF10",
+        "PG10"
+      ],
+      "adc": {
+        "PA0": "ADC1_IN1",
+        "PA1": "ADC1_IN2",
+        "PA2": "ADC1_IN3",
+        "PA3": "ADC1_IN4",
+        "PB0": "ADC1_IN15",
+        "PB1": "ADC1_IN12",
+        "PB11": "ADC1_IN14",
+        "PB12": "ADC1_IN11",
+        "PB14": "ADC1_IN5",
+        "PC0": "ADC1_IN6",
+        "PC1": "ADC1_IN7",
+        "PC2": "ADC1_IN8",
+        "PC3": "ADC1_IN9",
+        "PF0": "ADC1_IN10",
+        "PA4": "ADC2_IN17",
+        "PA5": "ADC2_IN13",
+        "PA6": "ADC2_IN3",
+        "PA7": "ADC2_IN4",
+        "PB15": "ADC2_IN15",
+        "PB2": "ADC2_IN12",
+        "PC4": "ADC2_IN5",
+        "PC5": "ADC2_IN11",
+        "PF1": "ADC2_IN10",
+        "PB13": "ADC3_IN5",
+        "PD10": "ADC3_IN7",
+        "PD11": "ADC3_IN8",
+        "PD12": "ADC3_IN9",
+        "PD13": "ADC3_IN10",
+        "PD14": "ADC3_IN11",
+        "PE10": "ADC3_IN14",
+        "PE11": "ADC3_IN15",
+        "PE12": "ADC3_IN16",
+        "PE13": "ADC3_IN3",
+        "PE7": "ADC3_IN4",
+        "PE8": "ADC3_IN6",
+        "PE9": "ADC3_IN2",
+        "PD8": "ADC4_IN12",
+        "PD9": "ADC4_IN13",
+        "PE14": "ADC4_IN1",
+        "PE15": "ADC4_IN2",
+        "PA8": "ADC5_IN1",
+        "PA9": "ADC5_IN2"
+      },
+      "i2c": [
+        {
+          "peripheral": "I2C1",
+          "scl": [
+            "PA13",
+            "PA15",
+            "PB8"
+          ],
+          "sda": [
+            "PA14",
+            "PB7",
+            "PB9"
+          ]
+        },
+        {
+          "peripheral": "I2C2",
+          "scl": [
+            "PA9",
+            "PC4"
+          ],
+          "sda": [
+            "PA8",
+            "PF0"
+          ]
+        },
+        {
+          "peripheral": "I2C3",
+          "scl": [
+            "PA8",
+            "PC8"
+          ],
+          "sda": [
+            "PB5",
+            "PC11",
+            "PC9"
+          ]
+        },
+        {
+          "peripheral": "I2C4",
+          "scl": [
+            "PA13",
+            "PC6"
+          ],
+          "sda": [
+            "PB7",
+            "PC7"
+          ]
+        }
+      ],
+      "spi": [
+        {
+          "peripheral": "SPI1",
+          "sck": [
+            "PA5",
+            "PB3"
+          ],
+          "mosi": [
+            "PA7",
+            "PB5"
+          ],
+          "miso": [
+            "PA6",
+            "PB4"
+          ]
+        },
+        {
+          "peripheral": "SPI2",
+          "sck": [
+            "PB13",
+            "PF1",
+            "PF10",
+            "PF9"
+          ],
+          "mosi": [
+            "PA11",
+            "PB15"
+          ],
+          "miso": [
+            "PA10",
+            "PB14"
+          ]
+        },
+        {
+          "peripheral": "SPI3",
+          "sck": [
+            "PB3",
+            "PC10"
+          ],
+          "mosi": [
+            "PB5",
+            "PC12"
+          ],
+          "miso": [
+            "PB4",
+            "PC11"
+          ]
+        },
+        {
+          "peripheral": "SPI4",
+          "sck": [
+            "PE12",
+            "PE2"
+          ],
+          "mosi": [
+            "PE14",
+            "PE6"
+          ],
+          "miso": [
+            "PE13",
+            "PE5"
+          ]
+        }
+      ]
+    },
+    "STM32G491VE": {
+      "gpio": [
+        "PA0",
+        "PA1",
+        "PA2",
+        "PA3",
+        "PA4",
+        "PA5",
+        "PA6",
+        "PA7",
+        "PA8",
+        "PA9",
+        "PA10",
+        "PA11",
+        "PA12",
+        "PA13",
+        "PA14",
+        "PA15",
+        "PB0",
+        "PB1",
+        "PB2",
+        "PB3",
+        "PB4",
+        "PB5",
+        "PB6",
+        "PB7",
+        "PB8",
+        "PB9",
+        "PB10",
+        "PB11",
+        "PB12",
+        "PB13",
+        "PB14",
+        "PB15",
+        "PC0",
+        "PC1",
+        "PC2",
+        "PC3",
+        "PC4",
+        "PC5",
+        "PC6",
+        "PC7",
+        "PC8",
+        "PC9",
+        "PC10",
+        "PC11",
+        "PC12",
+        "PC13",
+        "PC14",
+        "PC15",
+        "PD0",
+        "PD1",
+        "PD2",
+        "PD3",
+        "PD4",
+        "PD5",
+        "PD6",
+        "PD7",
+        "PD8",
+        "PD9",
+        "PD10",
+        "PD11",
+        "PD12",
+        "PD13",
+        "PD14",
+        "PD15",
+        "PE0",
+        "PE1",
+        "PE2",
+        "PE3",
+        "PE4",
+        "PE5",
+        "PE6",
+        "PE7",
+        "PE8",
+        "PE9",
+        "PE10",
+        "PE11",
+        "PE12",
+        "PE13",
+        "PE14",
+        "PE15",
+        "PF0",
+        "PF1",
+        "PF2",
+        "PF9",
+        "PF10",
+        "PG10"
+      ],
+      "adc": {
+        "PA0": "ADC1_IN1",
+        "PA1": "ADC1_IN2",
+        "PA2": "ADC1_IN3",
+        "PA3": "ADC1_IN4",
+        "PB0": "ADC1_IN15",
+        "PB1": "ADC1_IN12",
+        "PB11": "ADC1_IN14",
+        "PB12": "ADC1_IN11",
+        "PB14": "ADC1_IN5",
+        "PC0": "ADC1_IN6",
+        "PC1": "ADC1_IN7",
+        "PC2": "ADC1_IN8",
+        "PC3": "ADC1_IN9",
+        "PF0": "ADC1_IN10",
+        "PA4": "ADC2_IN17",
+        "PA5": "ADC2_IN13",
+        "PA6": "ADC2_IN3",
+        "PA7": "ADC2_IN4",
+        "PB15": "ADC2_IN15",
+        "PB2": "ADC2_IN12",
+        "PC4": "ADC2_IN5",
+        "PC5": "ADC2_IN11",
+        "PF1": "ADC2_IN10",
+        "PB13": "ADC3_IN5",
+        "PD10": "ADC3_IN7",
+        "PD11": "ADC3_IN8",
+        "PD12": "ADC3_IN9",
+        "PD13": "ADC3_IN10",
+        "PD14": "ADC3_IN11",
+        "PE10": "ADC3_IN14",
+        "PE11": "ADC3_IN15",
+        "PE12": "ADC3_IN16",
+        "PE13": "ADC3_IN3",
+        "PE7": "ADC3_IN4",
+        "PE8": "ADC3_IN6",
+        "PE9": "ADC3_IN2"
+      },
+      "i2c": [
+        {
+          "peripheral": "I2C1",
+          "scl": [
+            "PA13",
+            "PA15",
+            "PB8"
+          ],
+          "sda": [
+            "PA14",
+            "PB7",
+            "PB9"
+          ]
+        },
+        {
+          "peripheral": "I2C2",
+          "scl": [
+            "PA9",
+            "PC4"
+          ],
+          "sda": [
+            "PA8",
+            "PF0"
+          ]
+        },
+        {
+          "peripheral": "I2C3",
+          "scl": [
+            "PA8",
+            "PC8"
+          ],
+          "sda": [
+            "PB5",
+            "PC11",
+            "PC9"
+          ]
+        }
+      ],
+      "spi": [
+        {
+          "peripheral": "SPI1",
+          "sck": [
+            "PA5",
+            "PB3"
+          ],
+          "mosi": [
+            "PA7",
+            "PB5"
+          ],
+          "miso": [
+            "PA6",
+            "PB4"
+          ]
+        },
+        {
+          "peripheral": "SPI2",
+          "sck": [
+            "PB13",
+            "PF1",
+            "PF10",
+            "PF9"
+          ],
+          "mosi": [
+            "PA11",
+            "PB15"
+          ],
+          "miso": [
+            "PA10",
+            "PB14"
+          ]
+        },
+        {
+          "peripheral": "SPI3",
+          "sck": [
+            "PB3",
+            "PC10"
+          ],
+          "mosi": [
+            "PB5",
+            "PC12"
+          ],
+          "miso": [
+            "PB4",
+            "PC11"
+          ]
+        }
+      ]
+    },
+    "STM32WB55CG": {
+      "gpio": [
+        "PA0",
+        "PA1",
+        "PA2",
+        "PA3",
+        "PA4",
+        "PA5",
+        "PA6",
+        "PA7",
+        "PA8",
+        "PA9",
+        "PA10",
+        "PA11",
+        "PA12",
+        "PA13",
+        "PA14",
+        "PA15",
+        "PB0",
+        "PB1",
+        "PB2",
+        "PB3",
+        "PB4",
+        "PB5",
+        "PB6",
+        "PB7",
+        "PB8",
+        "PB9",
+        "PC14",
+        "PC15",
+        "PE4",
+        "PH3"
+      ],
+      "adc": {
+        "PA0": "ADC1_IN5",
+        "PA1": "ADC1_IN6",
+        "PA2": "ADC1_IN7",
+        "PA3": "ADC1_IN8",
+        "PA4": "ADC1_IN9",
+        "PA5": "ADC1_IN10",
+        "PA6": "ADC1_IN11",
+        "PA7": "ADC1_IN12",
+        "PA8": "ADC1_IN15",
+        "PA9": "ADC1_IN16"
+      },
+      "i2c": [
+        {
+          "peripheral": "I2C1",
+          "scl": [
+            "PA9",
+            "PB6",
+            "PB8"
+          ],
+          "sda": [
+            "PA10",
+            "PB7",
+            "PB9"
+          ]
+        },
+        {
+          "peripheral": "I2C3",
+          "scl": [
+            "PA7"
+          ],
+          "sda": [
+            "PB4"
+          ]
+        }
+      ],
+      "spi": [
+        {
+          "peripheral": "SPI1",
+          "sck": [
+            "PA1",
+            "PA5",
+            "PB3"
+          ],
+          "mosi": [
+            "PA12",
+            "PA7",
+            "PB5"
+          ],
+          "miso": [
+            "PA11",
+            "PA6",
+            "PB4"
+          ]
+        }
+      ]
+    },
+    "STM32H503CB": {
+      "gpio": [
+        "PA0",
+        "PA1",
+        "PA2",
+        "PA3",
+        "PA4",
+        "PA5",
+        "PA6",
+        "PA7",
+        "PA8",
+        "PA9",
+        "PA10",
+        "PA11",
+        "PA12",
+        "PA13",
+        "PA14",
+        "PA15",
+        "PB0",
+        "PB1",
+        "PB2",
+        "PB3",
+        "PB4",
+        "PB5",
+        "PB6",
+        "PB7",
+        "PB8",
+        "PB10",
+        "PB12",
+        "PB13",
+        "PB14",
+        "PB15",
+        "PC13",
+        "PC14",
+        "PC15",
+        "PH0",
+        "PH1"
+      ],
+      "adc": {},
+      "i2c": [
+        {
+          "peripheral": "I2C1",
+          "scl": [
+            "PB6",
+            "PB8"
+          ],
+          "sda": [
+            "PB10",
+            "PB5",
+            "PB7"
+          ]
+        },
+        {
+          "peripheral": "I2C2",
+          "scl": [
+            "PB10",
+            "PB3",
+            "PB5"
+          ],
+          "sda": [
+            "PB13",
+            "PB3",
+            "PB4",
+            "PB8"
+          ]
+        }
+      ],
+      "spi": [
+        {
+          "peripheral": "SPI1",
+          "sck": [
+            "PA2",
+            "PA5",
+            "PA8",
+            "PB3"
+          ],
+          "mosi": [
+            "PA4",
+            "PA7",
+            "PB5"
+          ],
+          "miso": [
+            "PA0",
+            "PA3",
+            "PA6",
+            "PA9",
+            "PB4"
+          ]
+        },
+        {
+          "peripheral": "SPI2",
+          "sck": [
+            "PA12",
+            "PA5",
+            "PA9",
+            "PB10",
+            "PB13",
+            "PB2"
+          ],
+          "mosi": [
+            "PA8",
+            "PB1",
+            "PB15"
+          ],
+          "miso": [
+            "PA15",
+            "PA7",
+            "PB14",
+            "PB5"
+          ]
+        },
+        {
+          "peripheral": "SPI3",
+          "sck": [
+            "PA1",
+            "PA15",
+            "PB3",
+            "PB7"
+          ],
+          "mosi": [
+            "PA3",
+            "PA5",
+            "PA9",
+            "PB2",
+            "PB5"
+          ],
+          "miso": [
+            "PA2",
+            "PA4",
+            "PB15",
+            "PB4"
+          ]
+        }
+      ]
+    },
+    "STM32H523CC": {
+      "gpio": [
+        "PA0",
+        "PA1",
+        "PA2",
+        "PA3",
+        "PA4",
+        "PA5",
+        "PA6",
+        "PA7",
+        "PA8",
+        "PA9",
+        "PA10",
+        "PA11",
+        "PA12",
+        "PA13",
+        "PA14",
+        "PA15",
+        "PB0",
+        "PB1",
+        "PB2",
+        "PB3",
+        "PB4",
+        "PB5",
+        "PB6",
+        "PB7",
+        "PB8",
+        "PB10",
+        "PB12",
+        "PB13",
+        "PB14",
+        "PB15",
+        "PC13",
+        "PC14",
+        "PC15",
+        "PH0",
+        "PH1"
+      ],
+      "adc": {},
+      "i2c": [
+        {
+          "peripheral": "I2C1",
+          "scl": [
+            "PB6",
+            "PB8"
+          ],
+          "sda": [
+            "PB7"
+          ]
+        },
+        {
+          "peripheral": "I2C2",
+          "scl": [
+            "PB10"
+          ],
+          "sda": [
+            "PB12",
+            "PB3"
+          ]
+        },
+        {
+          "peripheral": "I2C3",
+          "scl": [
+            "PA8"
+          ],
+          "sda": [
+            "PB4"
+          ]
+        }
+      ],
+      "spi": [
+        {
+          "peripheral": "SPI1",
+          "sck": [
+            "PA5",
+            "PB3"
+          ],
+          "mosi": [
+            "PA7",
+            "PB15",
+            "PB5"
+          ],
+          "miso": [
+            "PA6",
+            "PB4"
+          ]
+        },
+        {
+          "peripheral": "SPI2",
+          "sck": [
+            "PA12",
+            "PA9",
+            "PB10",
+            "PB13",
+            "PB2"
+          ],
+          "mosi": [
+            "PB15"
+          ],
+          "miso": [
+            "PB14"
+          ]
+        },
+        {
+          "peripheral": "SPI3",
+          "sck": [
+            "PB1",
+            "PB3"
+          ],
+          "mosi": [
+            "PA3",
+            "PA4",
+            "PB2",
+            "PB5"
+          ],
+          "miso": [
+            "PB0",
+            "PB4"
+          ]
+        },
+        {
+          "peripheral": "SPI4",
+          "sck": [
+            "PA0"
+          ],
+          "mosi": [
+            "PA8"
+          ],
+          "miso": [
+            "PB7"
+          ]
+        }
+      ]
+    },
+    "STM32H523CE": {
+      "gpio": [
+        "PA0",
+        "PA1",
+        "PA2",
+        "PA3",
+        "PA4",
+        "PA5",
+        "PA6",
+        "PA7",
+        "PA8",
+        "PA9",
+        "PA10",
+        "PA11",
+        "PA12",
+        "PA13",
+        "PA14",
+        "PA15",
+        "PB0",
+        "PB1",
+        "PB2",
+        "PB3",
+        "PB4",
+        "PB5",
+        "PB6",
+        "PB7",
+        "PB8",
+        "PB10",
+        "PB12",
+        "PB13",
+        "PB14",
+        "PB15",
+        "PC13",
+        "PC14",
+        "PC15",
+        "PH0",
+        "PH1"
+      ],
+      "adc": {},
+      "i2c": [
+        {
+          "peripheral": "I2C1",
+          "scl": [
+            "PB6",
+            "PB8"
+          ],
+          "sda": [
+            "PB7"
+          ]
+        },
+        {
+          "peripheral": "I2C2",
+          "scl": [
+            "PB10"
+          ],
+          "sda": [
+            "PB12",
+            "PB3"
+          ]
+        },
+        {
+          "peripheral": "I2C3",
+          "scl": [
+            "PA8"
+          ],
+          "sda": [
+            "PB4"
+          ]
+        }
+      ],
+      "spi": [
+        {
+          "peripheral": "SPI1",
+          "sck": [
+            "PA5",
+            "PB3"
+          ],
+          "mosi": [
+            "PA7",
+            "PB15",
+            "PB5"
+          ],
+          "miso": [
+            "PA6",
+            "PB4"
+          ]
+        },
+        {
+          "peripheral": "SPI2",
+          "sck": [
+            "PA12",
+            "PA9",
+            "PB10",
+            "PB13",
+            "PB2"
+          ],
+          "mosi": [
+            "PB15"
+          ],
+          "miso": [
+            "PB14"
+          ]
+        },
+        {
+          "peripheral": "SPI3",
+          "sck": [
+            "PB1",
+            "PB3"
+          ],
+          "mosi": [
+            "PA3",
+            "PA4",
+            "PB2",
+            "PB5"
+          ],
+          "miso": [
+            "PB0",
+            "PB4"
+          ]
+        },
+        {
+          "peripheral": "SPI4",
+          "sck": [
+            "PA0"
+          ],
+          "mosi": [
+            "PA8"
+          ],
+          "miso": [
+            "PB7"
+          ]
+        }
+      ]
+    },
+    "STM32H562RG": {
+      "gpio": [
+        "PA0",
+        "PA1",
+        "PA2",
+        "PA3",
+        "PA4",
+        "PA5",
+        "PA6",
+        "PA7",
+        "PA8",
+        "PA9",
+        "PA10",
+        "PA11",
+        "PA12",
+        "PA13",
+        "PA14",
+        "PA15",
+        "PB0",
+        "PB1",
+        "PB2",
+        "PB3",
+        "PB4",
+        "PB5",
+        "PB6",
+        "PB7",
+        "PB8",
+        "PB9",
+        "PB10",
+        "PB11",
+        "PB12",
+        "PB13",
+        "PB14",
+        "PB15",
+        "PC0",
+        "PC1",
+        "PC2",
+        "PC3",
+        "PC4",
+        "PC5",
+        "PC6",
+        "PC7",
+        "PC8",
+        "PC9",
+        "PC10",
+        "PC11",
+        "PC12",
+        "PC13",
+        "PC14",
+        "PC15",
+        "PD2",
+        "PD11",
+        "PD12",
+        "PE0",
+        "PH0",
+        "PH1"
+      ],
+      "adc": {},
+      "i2c": [
+        {
+          "peripheral": "I2C1",
+          "scl": [
+            "PB6",
+            "PB8"
+          ],
+          "sda": [
+            "PB7",
+            "PB9"
+          ]
+        },
+        {
+          "peripheral": "I2C2",
+          "scl": [
+            "PB10"
+          ],
+          "sda": [
+            "PB11",
+            "PB12",
+            "PB3"
+          ]
+        },
+        {
+          "peripheral": "I2C3",
+          "scl": [
+            "PA8"
+          ],
+          "sda": [
+            "PC9"
+          ]
+        },
+        {
+          "peripheral": "I2C4",
+          "scl": [
+            "PB6",
+            "PB8",
+            "PD12"
+          ],
+          "sda": [
+            "PB7",
+            "PB9"
+          ]
+        }
+      ],
+      "spi": [
+        {
+          "peripheral": "SPI1",
+          "sck": [
+            "PA5",
+            "PB3"
+          ],
+          "mosi": [
+            "PA7",
+            "PB5"
+          ],
+          "miso": [
+            "PA6",
+            "PB4"
+          ]
+        },
+        {
+          "peripheral": "SPI2",
+          "sck": [
+            "PA12",
+            "PA9",
+            "PB10",
+            "PB13"
+          ],
+          "mosi": [
+            "PB15",
+            "PC1",
+            "PC3"
+          ],
+          "miso": [
+            "PB14",
+            "PC2"
+          ]
+        },
+        {
+          "peripheral": "SPI3",
+          "sck": [
+            "PB3",
+            "PC10"
+          ],
+          "mosi": [
+            "PB2",
+            "PB5",
+            "PC12"
+          ],
+          "miso": [
+            "PB4",
+            "PC11"
+          ]
+        },
+        {
+          "peripheral": "SPI6",
+          "sck": [
+            "PA5",
+            "PB3",
+            "PC12"
+          ],
+          "mosi": [
+            "PA7",
+            "PB5"
+          ],
+          "miso": [
+            "PA6",
+            "PB4"
+          ]
+        }
+      ]
+    },
+    "STM32H562VG": {
+      "gpio": [
+        "PA0",
+        "PA1",
+        "PA2",
+        "PA3",
+        "PA4",
+        "PA5",
+        "PA6",
+        "PA7",
+        "PA8",
+        "PA9",
+        "PA10",
+        "PA11",
+        "PA12",
+        "PA13",
+        "PA14",
+        "PA15",
+        "PB0",
+        "PB1",
+        "PB2",
+        "PB3",
+        "PB4",
+        "PB5",
+        "PB6",
+        "PB7",
+        "PB8",
+        "PB9",
+        "PB10",
+        "PB12",
+        "PB13",
+        "PB14",
+        "PB15",
+        "PC0",
+        "PC1",
+        "PC2",
+        "PC3",
+        "PC4",
+        "PC5",
+        "PC6",
+        "PC7",
+        "PC8",
+        "PC9",
+        "PC10",
+        "PC11",
+        "PC12",
+        "PC13",
+        "PC14",
+        "PC15",
+        "PD0",
+        "PD1",
+        "PD2",
+        "PD3",
+        "PD4",
+        "PD5",
+        "PD6",
+        "PD7",
+        "PD8",
+        "PD9",
+        "PD10",
+        "PD11",
+        "PD12",
+        "PD13",
+        "PD14",
+        "PD15",
+        "PE0",
+        "PE2",
+        "PE3",
+        "PE4",
+        "PE5",
+        "PE6",
+        "PE7",
+        "PE8",
+        "PE9",
+        "PE10",
+        "PE11",
+        "PE12",
+        "PE13",
+        "PE14",
+        "PE15",
+        "PH0",
+        "PH1"
+      ],
+      "adc": {},
+      "i2c": [
+        {
+          "peripheral": "I2C1",
+          "scl": [
+            "PB6",
+            "PB8"
+          ],
+          "sda": [
+            "PB7",
+            "PB9"
+          ]
+        },
+        {
+          "peripheral": "I2C2",
+          "scl": [
+            "PB10"
+          ],
+          "sda": [
+            "PB12",
+            "PB3"
+          ]
+        },
+        {
+          "peripheral": "I2C3",
+          "scl": [
+            "PA8"
+          ],
+          "sda": [
+            "PC9"
+          ]
+        },
+        {
+          "peripheral": "I2C4",
+          "scl": [
+            "PB6",
+            "PB8",
+            "PD12"
+          ],
+          "sda": [
+            "PB7",
+            "PB9",
+            "PD13"
+          ]
+        }
+      ],
+      "spi": [
+        {
+          "peripheral": "SPI1",
+          "sck": [
+            "PA5",
+            "PB3"
+          ],
+          "mosi": [
+            "PA7",
+            "PB5",
+            "PD7"
+          ],
+          "miso": [
+            "PA6",
+            "PB4"
+          ]
+        },
+        {
+          "peripheral": "SPI2",
+          "sck": [
+            "PA12",
+            "PA9",
+            "PB10",
+            "PB13",
+            "PD3"
+          ],
+          "mosi": [
+            "PB15",
+            "PC1",
+            "PC3"
+          ],
+          "miso": [
+            "PB14",
+            "PC2"
+          ]
+        },
+        {
+          "peripheral": "SPI3",
+          "sck": [
+            "PB3",
+            "PC10"
+          ],
+          "mosi": [
+            "PB2",
+            "PB5",
+            "PC12",
+            "PD6"
+          ],
+          "miso": [
+            "PB4",
+            "PC11"
+          ]
+        },
+        {
+          "peripheral": "SPI4",
+          "sck": [
+            "PE12",
+            "PE2"
+          ],
+          "mosi": [
+            "PE14",
+            "PE6"
+          ],
+          "miso": [
+            "PE13",
+            "PE5"
+          ]
+        },
+        {
+          "peripheral": "SPI6",
+          "sck": [
+            "PA5",
+            "PB3",
+            "PC12"
+          ],
+          "mosi": [
+            "PA7",
+            "PB5"
+          ],
+          "miso": [
+            "PA6",
+            "PB4"
+          ]
+        }
+      ]
+    },
+    "STM32U585CI": {
+      "gpio": [
+        "PA0",
+        "PA1",
+        "PA2",
+        "PA3",
+        "PA4",
+        "PA5",
+        "PA6",
+        "PA7",
+        "PA8",
+        "PA9",
+        "PA10",
+        "PA11",
+        "PA12",
+        "PA13",
+        "PA14",
+        "PA15",
+        "PB0",
+        "PB1",
+        "PB2",
+        "PB3",
+        "PB4",
+        "PB5",
+        "PB6",
+        "PB7",
+        "PB8",
+        "PB9",
+        "PB10",
+        "PB12",
+        "PB13",
+        "PB14",
+        "PB15",
+        "PC13",
+        "PC14",
+        "PC15",
+        "PH0",
+        "PH1",
+        "PH3"
+      ],
+      "adc": {
+        "PA0": "ADC1_IN5",
+        "PA1": "ADC1_IN6",
+        "PA2": "ADC1_IN7",
+        "PA3": "ADC1_IN8",
+        "PA4": "ADC1_IN9",
+        "PA5": "ADC1_IN10",
+        "PA6": "ADC1_IN11",
+        "PA7": "ADC1_IN12",
+        "PB0": "ADC1_IN15",
+        "PB1": "ADC1_IN16",
+        "PB2": "ADC1_IN17"
+      },
+      "i2c": [
+        {
+          "peripheral": "I2C1",
+          "scl": [
+            "PB6",
+            "PB8"
+          ],
+          "sda": [
+            "PB3",
+            "PB7",
+            "PB9"
+          ]
+        },
+        {
+          "peripheral": "I2C2",
+          "scl": [
+            "PB10",
+            "PB13"
+          ],
+          "sda": [
+            "PB14"
+          ]
+        },
+        {
+          "peripheral": "I2C3",
+          "scl": [
+            "PA7"
+          ],
+          "sda": [
+            "PB4"
+          ]
+        },
+        {
+          "peripheral": "I2C4",
+          "scl": [
+            "PB10",
+            "PB6"
+          ],
+          "sda": [
+            "PB7"
+          ]
+        }
+      ],
+      "spi": [
+        {
+          "peripheral": "SPI1",
+          "sck": [
+            "PA1",
+            "PA5",
+            "PB3"
+          ],
+          "mosi": [
+            "PA12",
+            "PA7",
+            "PB5"
+          ],
+          "miso": [
+            "PA11",
+            "PA6",
+            "PB4"
+          ]
+        },
+        {
+          "peripheral": "SPI2",
+          "sck": [
+            "PA9",
+            "PB10",
+            "PB13"
+          ],
+          "mosi": [
+            "PB15"
+          ],
+          "miso": [
+            "PB14"
+          ]
+        },
+        {
+          "peripheral": "SPI3",
+          "sck": [
+            "PB3"
+          ],
+          "mosi": [
+            "PB5"
+          ],
+          "miso": [
+            "PB4"
+          ]
+        }
+      ]
+    },
+    "STM32WBA65CI": {
+      "gpio": [
+        "PA1",
+        "PA2",
+        "PA5",
+        "PA6",
+        "PA7",
+        "PA8",
+        "PA9",
+        "PA10",
+        "PA11",
+        "PA12",
+        "PA13",
+        "PA14",
+        "PA15",
+        "PB0",
+        "PB1",
+        "PB2",
+        "PB3",
+        "PB4",
+        "PB8",
+        "PB12",
+        "PB14",
+        "PB15",
+        "PC13",
+        "PC14",
+        "PC15",
+        "PD6",
+        "PD7",
+        "PD8",
+        "PD9",
+        "PH3"
+      ],
+      "adc": {
+        "PA1": "ADC4_IN8",
+        "PA2": "ADC4_IN7",
+        "PA5": "ADC4_IN4",
+        "PA6": "ADC4_IN3",
+        "PA7": "ADC4_IN2",
+        "PA8": "ADC4_IN1"
+      },
+      "i2c": [
+        {
+          "peripheral": "I2C1",
+          "scl": [
+            "PA15",
+            "PB2"
+          ],
+          "sda": [
+            "PB1",
+            "PB3"
+          ]
+        },
+        {
+          "peripheral": "I2C3",
+          "scl": [
+            "PA6",
+            "PB2"
+          ],
+          "sda": [
+            "PA7",
+            "PB1"
+          ]
+        }
+      ],
+      "spi": [
+        {
+          "peripheral": "SPI1",
+          "sck": [
+            "PB4"
+          ],
+          "mosi": [
+            "PA15"
+          ],
+          "miso": [
+            "PB3"
+          ]
+        },
+        {
+          "peripheral": "SPI3",
+          "sck": [
+            "PA7"
+          ],
+          "mosi": [
+            "PB8"
+          ],
+          "miso": [
+            "PA1"
+          ]
+        }
+      ]
+    },
+    "STM32H743VG": {
+      "gpio": [
+        "PA0",
+        "PA1",
+        "PA2",
+        "PA3",
+        "PA4",
+        "PA5",
+        "PA6",
+        "PA7",
+        "PA8",
+        "PA9",
+        "PA10",
+        "PA11",
+        "PA12",
+        "PA13",
+        "PA14",
+        "PA15",
+        "PB0",
+        "PB1",
+        "PB2",
+        "PB3",
+        "PB4",
+        "PB5",
+        "PB6",
+        "PB7",
+        "PB8",
+        "PB9",
+        "PB10",
+        "PB11",
+        "PB12",
+        "PB13",
+        "PB14",
+        "PB15",
+        "PC0",
+        "PC1",
+        "PC2",
+        "PC3",
+        "PC4",
+        "PC5",
+        "PC6",
+        "PC7",
+        "PC8",
+        "PC9",
+        "PC10",
+        "PC11",
+        "PC12",
+        "PC13",
+        "PC14",
+        "PC15",
+        "PD0",
+        "PD1",
+        "PD2",
+        "PD3",
+        "PD4",
+        "PD5",
+        "PD6",
+        "PD7",
+        "PD8",
+        "PD9",
+        "PD10",
+        "PD11",
+        "PD12",
+        "PD13",
+        "PD14",
+        "PD15",
+        "PE0",
+        "PE1",
+        "PE2",
+        "PE3",
+        "PE4",
+        "PE5",
+        "PE6",
+        "PE7",
+        "PE8",
+        "PE9",
+        "PE10",
+        "PE11",
+        "PE12",
+        "PE13",
+        "PE14",
+        "PE15",
+        "PH0",
+        "PH1"
+      ],
+      "adc": {},
+      "i2c": [
+        {
+          "peripheral": "I2C1",
+          "scl": [
+            "PB6",
+            "PB8"
+          ],
+          "sda": [
+            "PB7",
+            "PB9"
+          ]
+        },
+        {
+          "peripheral": "I2C2",
+          "scl": [
+            "PB10"
+          ],
+          "sda": [
+            "PB11"
+          ]
+        },
+        {
+          "peripheral": "I2C3",
+          "scl": [
+            "PA8"
+          ],
+          "sda": [
+            "PC9"
+          ]
+        },
+        {
+          "peripheral": "I2C4",
+          "scl": [
+            "PB6",
+            "PB8",
+            "PD12"
+          ],
+          "sda": [
+            "PB7",
+            "PB9",
+            "PD13"
+          ]
+        }
+      ],
+      "spi": [
+        {
+          "peripheral": "SPI1",
+          "sck": [
+            "PA5",
+            "PB3"
+          ],
+          "mosi": [
+            "PA7",
+            "PB5",
+            "PD7"
+          ],
+          "miso": [
+            "PA6",
+            "PB4"
+          ]
+        },
+        {
+          "peripheral": "SPI2",
+          "sck": [
+            "PA12",
+            "PA9",
+            "PB10",
+            "PB13",
+            "PD3"
+          ],
+          "mosi": [
+            "PB15",
+            "PC1",
+            "PC3"
+          ],
+          "miso": [
+            "PB14",
+            "PC2"
+          ]
+        },
+        {
+          "peripheral": "SPI3",
+          "sck": [
+            "PB3",
+            "PC10"
+          ],
+          "mosi": [
+            "PB2",
+            "PB5",
+            "PC12",
+            "PD6"
+          ],
+          "miso": [
+            "PB4",
+            "PC11"
+          ]
+        },
+        {
+          "peripheral": "SPI4",
+          "sck": [
+            "PE12",
+            "PE2"
+          ],
+          "mosi": [
+            "PE14",
+            "PE6"
+          ],
+          "miso": [
+            "PE13",
+            "PE5"
+          ]
+        },
+        {
+          "peripheral": "SPI6",
+          "sck": [
+            "PA5",
+            "PB3"
+          ],
+          "mosi": [
+            "PA7",
+            "PB5"
+          ],
+          "miso": [
+            "PA6",
+            "PB4"
+          ]
+        }
+      ]
+    },
+    "STM32H743VI": {
+      "gpio": [
+        "PA0",
+        "PA1",
+        "PA2",
+        "PA3",
+        "PA4",
+        "PA5",
+        "PA6",
+        "PA7",
+        "PA8",
+        "PA9",
+        "PA10",
+        "PA11",
+        "PA12",
+        "PA13",
+        "PA14",
+        "PA15",
+        "PB0",
+        "PB1",
+        "PB2",
+        "PB3",
+        "PB4",
+        "PB5",
+        "PB6",
+        "PB7",
+        "PB8",
+        "PB9",
+        "PB10",
+        "PB11",
+        "PB12",
+        "PB13",
+        "PB14",
+        "PB15",
+        "PC0",
+        "PC1",
+        "PC2",
+        "PC3",
+        "PC4",
+        "PC5",
+        "PC6",
+        "PC7",
+        "PC8",
+        "PC9",
+        "PC10",
+        "PC11",
+        "PC12",
+        "PC13",
+        "PC14",
+        "PC15",
+        "PD0",
+        "PD1",
+        "PD2",
+        "PD3",
+        "PD4",
+        "PD5",
+        "PD6",
+        "PD7",
+        "PD8",
+        "PD9",
+        "PD10",
+        "PD11",
+        "PD12",
+        "PD13",
+        "PD14",
+        "PD15",
+        "PE0",
+        "PE1",
+        "PE2",
+        "PE3",
+        "PE4",
+        "PE5",
+        "PE6",
+        "PE7",
+        "PE8",
+        "PE9",
+        "PE10",
+        "PE11",
+        "PE12",
+        "PE13",
+        "PE14",
+        "PE15",
+        "PH0",
+        "PH1"
+      ],
+      "adc": {},
+      "i2c": [
+        {
+          "peripheral": "I2C1",
+          "scl": [
+            "PB6",
+            "PB8"
+          ],
+          "sda": [
+            "PB7",
+            "PB9"
+          ]
+        },
+        {
+          "peripheral": "I2C2",
+          "scl": [
+            "PB10"
+          ],
+          "sda": [
+            "PB11"
+          ]
+        },
+        {
+          "peripheral": "I2C3",
+          "scl": [
+            "PA8"
+          ],
+          "sda": [
+            "PC9"
+          ]
+        },
+        {
+          "peripheral": "I2C4",
+          "scl": [
+            "PB6",
+            "PB8",
+            "PD12"
+          ],
+          "sda": [
+            "PB7",
+            "PB9",
+            "PD13"
+          ]
+        }
+      ],
+      "spi": [
+        {
+          "peripheral": "SPI1",
+          "sck": [
+            "PA5",
+            "PB3"
+          ],
+          "mosi": [
+            "PA7",
+            "PB5",
+            "PD7"
+          ],
+          "miso": [
+            "PA6",
+            "PB4"
+          ]
+        },
+        {
+          "peripheral": "SPI2",
+          "sck": [
+            "PA12",
+            "PA9",
+            "PB10",
+            "PB13",
+            "PD3"
+          ],
+          "mosi": [
+            "PB15",
+            "PC1",
+            "PC3"
+          ],
+          "miso": [
+            "PB14",
+            "PC2"
+          ]
+        },
+        {
+          "peripheral": "SPI3",
+          "sck": [
+            "PB3",
+            "PC10"
+          ],
+          "mosi": [
+            "PB2",
+            "PB5",
+            "PC12",
+            "PD6"
+          ],
+          "miso": [
+            "PB4",
+            "PC11"
+          ]
+        },
+        {
+          "peripheral": "SPI4",
+          "sck": [
+            "PE12",
+            "PE2"
+          ],
+          "mosi": [
+            "PE14",
+            "PE6"
+          ],
+          "miso": [
+            "PE13",
+            "PE5"
+          ]
+        },
+        {
+          "peripheral": "SPI6",
+          "sck": [
+            "PA5",
+            "PB3"
+          ],
+          "mosi": [
+            "PA7",
+            "PB5"
+          ],
+          "miso": [
+            "PA6",
+            "PB4"
+          ]
+        }
+      ]
+    },
+    "STM32H743II": {
+      "gpio": [
+        "PA0",
+        "PA1",
+        "PA2",
+        "PA3",
+        "PA4",
+        "PA5",
+        "PA6",
+        "PA7",
+        "PA8",
+        "PA9",
+        "PA10",
+        "PA11",
+        "PA12",
+        "PA13",
+        "PA14",
+        "PA15",
+        "PB0",
+        "PB1",
+        "PB2",
+        "PB3",
+        "PB4",
+        "PB5",
+        "PB6",
+        "PB7",
+        "PB8",
+        "PB9",
+        "PB10",
+        "PB11",
+        "PB12",
+        "PB13",
+        "PB14",
+        "PB15",
+        "PC0",
+        "PC1",
+        "PC2",
+        "PC3",
+        "PC4",
+        "PC5",
+        "PC6",
+        "PC7",
+        "PC8",
+        "PC9",
+        "PC10",
+        "PC11",
+        "PC12",
+        "PC13",
+        "PC14",
+        "PC15",
+        "PD0",
+        "PD1",
+        "PD2",
+        "PD3",
+        "PD4",
+        "PD5",
+        "PD6",
+        "PD7",
+        "PD8",
+        "PD9",
+        "PD10",
+        "PD11",
+        "PD12",
+        "PD13",
+        "PD14",
+        "PD15",
+        "PE0",
+        "PE1",
+        "PE2",
+        "PE3",
+        "PE4",
+        "PE5",
+        "PE6",
+        "PE7",
+        "PE8",
+        "PE9",
+        "PE10",
+        "PE11",
+        "PE12",
+        "PE13",
+        "PE14",
+        "PE15",
+        "PF0",
+        "PF1",
+        "PF2",
+        "PF3",
+        "PF4",
+        "PF5",
+        "PF6",
+        "PF7",
+        "PF8",
+        "PF9",
+        "PF10",
+        "PF11",
+        "PF12",
+        "PF13",
+        "PF14",
+        "PF15",
+        "PG0",
+        "PG1",
+        "PG2",
+        "PG3",
+        "PG4",
+        "PG5",
+        "PG6",
+        "PG7",
+        "PG8",
+        "PG9",
+        "PG10",
+        "PG11",
+        "PG12",
+        "PG13",
+        "PG14",
+        "PG15",
+        "PH0",
+        "PH1",
+        "PH2",
+        "PH3",
+        "PH4",
+        "PH5",
+        "PH6",
+        "PH7",
+        "PH8",
+        "PH9",
+        "PH10",
+        "PH11",
+        "PH12",
+        "PH13",
+        "PH14",
+        "PH15",
+        "PI0",
+        "PI1",
+        "PI2",
+        "PI3",
+        "PI4",
+        "PI5",
+        "PI6",
+        "PI7",
+        "PI8",
+        "PI9",
+        "PI10",
+        "PI11"
+      ],
+      "adc": {},
+      "i2c": [
+        {
+          "peripheral": "I2C1",
+          "scl": [
+            "PB6",
+            "PB8"
+          ],
+          "sda": [
+            "PB7",
+            "PB9"
+          ]
+        },
+        {
+          "peripheral": "I2C2",
+          "scl": [
+            "PB10",
+            "PF1",
+            "PH4"
+          ],
+          "sda": [
+            "PB11",
+            "PF0",
+            "PH5"
+          ]
+        },
+        {
+          "peripheral": "I2C3",
+          "scl": [
+            "PA8",
+            "PH7"
+          ],
+          "sda": [
+            "PC9",
+            "PH8"
+          ]
+        },
+        {
+          "peripheral": "I2C4",
+          "scl": [
+            "PB6",
+            "PB8",
+            "PD12",
+            "PF14",
+            "PH11"
+          ],
+          "sda": [
+            "PB7",
+            "PB9",
+            "PD13",
+            "PF15",
+            "PH12"
+          ]
+        }
+      ],
+      "spi": [
+        {
+          "peripheral": "SPI1",
+          "sck": [
+            "PA5",
+            "PB3",
+            "PG11"
+          ],
+          "mosi": [
+            "PA7",
+            "PB5",
+            "PD7"
+          ],
+          "miso": [
+            "PA6",
+            "PB4",
+            "PG9"
+          ]
+        },
+        {
+          "peripheral": "SPI2",
+          "sck": [
+            "PA12",
+            "PA9",
+            "PB10",
+            "PB13",
+            "PD3",
+            "PI1"
+          ],
+          "mosi": [
+            "PB15",
+            "PC1",
+            "PC3",
+            "PI3"
+          ],
+          "miso": [
+            "PB14",
+            "PC2",
+            "PI2"
+          ]
+        },
+        {
+          "peripheral": "SPI3",
+          "sck": [
+            "PB3",
+            "PC10"
+          ],
+          "mosi": [
+            "PB2",
+            "PB5",
+            "PC12",
+            "PD6"
+          ],
+          "miso": [
+            "PB4",
+            "PC11"
+          ]
+        },
+        {
+          "peripheral": "SPI4",
+          "sck": [
+            "PE12",
+            "PE2"
+          ],
+          "mosi": [
+            "PE14",
+            "PE6"
+          ],
+          "miso": [
+            "PE13",
+            "PE5"
+          ]
+        },
+        {
+          "peripheral": "SPI5",
+          "sck": [
+            "PF7",
+            "PH6"
+          ],
+          "mosi": [
+            "PF11",
+            "PF9"
+          ],
+          "miso": [
+            "PF8",
+            "PH7"
+          ]
+        },
+        {
+          "peripheral": "SPI6",
+          "sck": [
+            "PA5",
+            "PB3",
+            "PG13"
+          ],
+          "mosi": [
+            "PA7",
+            "PB5",
+            "PG14"
+          ],
+          "miso": [
+            "PA6",
+            "PB4",
+            "PG12"
+          ]
+        }
+      ]
+    },
+    "STM32H7R3Z8": {
+      "gpio": [
+        "PA0",
+        "PA1",
+        "PA2",
+        "PA3",
+        "PA4",
+        "PA5",
+        "PA6",
+        "PA7",
+        "PA8",
+        "PA9",
+        "PA10",
+        "PA11",
+        "PA12",
+        "PA13",
+        "PA14",
+        "PA15",
+        "PB0",
+        "PB1",
+        "PB2",
+        "PB3",
+        "PB4",
+        "PB5",
+        "PB6",
+        "PB7",
+        "PB8",
+        "PB9",
+        "PB10",
+        "PB11",
+        "PB12",
+        "PB13",
+        "PB14",
+        "PB15",
+        "PC0",
+        "PC1",
+        "PC2",
+        "PC3",
+        "PC4",
+        "PC5",
+        "PC6",
+        "PC7",
+        "PC8",
+        "PC9",
+        "PC10",
+        "PC11",
+        "PC12",
+        "PC13",
+        "PC14",
+        "PC15",
+        "PD0",
+        "PD1",
+        "PD2",
+        "PD3",
+        "PD4",
+        "PD5",
+        "PD6",
+        "PD7",
+        "PD8",
+        "PD9",
+        "PD10",
+        "PD11",
+        "PD12",
+        "PD13",
+        "PD14",
+        "PD15",
+        "PE0",
+        "PE1",
+        "PE2",
+        "PE3",
+        "PE4",
+        "PE5",
+        "PE6",
+        "PH0",
+        "PH1",
+        "PM0",
+        "PM1",
+        "PM2",
+        "PM3",
+        "PM5",
+        "PM6",
+        "PM8",
+        "PM9",
+        "PM11",
+        "PM12",
+        "PM13",
+        "PM14",
+        "PO0",
+        "PO1",
+        "PO2",
+        "PO4",
+        "PO5",
+        "PP0",
+        "PP1",
+        "PP2",
+        "PP3",
+        "PP4",
+        "PP5",
+        "PP6",
+        "PP7"
+      ],
+      "adc": {},
+      "i2c": [
+        {
+          "peripheral": "I2C1",
+          "scl": [
+            "PB6",
+            "PB8"
+          ],
+          "sda": [
+            "PB7",
+            "PB9"
+          ]
+        },
+        {
+          "peripheral": "I2C2",
+          "scl": [
+            "PB10"
+          ],
+          "sda": [
+            "PB11"
+          ]
+        },
+        {
+          "peripheral": "I2C3",
+          "scl": [
+            "PA8"
+          ],
+          "sda": [
+            "PA9",
+            "PC9"
+          ]
+        }
+      ],
+      "spi": [
+        {
+          "peripheral": "SPI1",
+          "sck": [
+            "PA5",
+            "PB0",
+            "PB3"
+          ],
+          "mosi": [
+            "PA7",
+            "PB5",
+            "PD7"
+          ],
+          "miso": [
+            "PA6",
+            "PB4"
+          ]
+        },
+        {
+          "peripheral": "SPI2",
+          "sck": [
+            "PA12",
+            "PA9",
+            "PB10",
+            "PB13",
+            "PD3"
+          ],
+          "mosi": [
+            "PB15",
+            "PC1",
+            "PC3"
+          ],
+          "miso": [
+            "PB14",
+            "PC2"
+          ]
+        },
+        {
+          "peripheral": "SPI3",
+          "sck": [
+            "PB3",
+            "PC10"
+          ],
+          "mosi": [
+            "PB2",
+            "PB5",
+            "PC12",
+            "PD6"
+          ],
+          "miso": [
+            "PB4",
+            "PC11"
+          ]
+        },
+        {
+          "peripheral": "SPI4",
+          "sck": [
+            "PE2"
+          ],
+          "mosi": [
+            "PE6"
+          ],
+          "miso": [
+            "PE5"
+          ]
+        },
+        {
+          "peripheral": "SPI5",
+          "sck": [
+            "PM11"
+          ],
+          "mosi": [
+            "PM13"
+          ],
+          "miso": [
+            "PM14"
+          ]
+        },
+        {
+          "peripheral": "SPI6",
+          "sck": [
+            "PA5",
+            "PB3",
+            "PC12"
+          ],
+          "mosi": [
+            "PA7",
+            "PB5"
+          ],
+          "miso": [
+            "PA6",
+            "PB4"
           ]
         }
       ]

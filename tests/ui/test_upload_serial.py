@@ -27,8 +27,9 @@ from nightexpress.services.elf_tools import elf_to_bin
 from nightexpress.services.probe_rs import ProbeRsService
 from nightexpress.services.serial_bootloader import BootloaderError, BootloaderErrorKind
 from nightexpress.services.serial_flash_service import SerialFlashService
+from nightexpress.views.bottom_panel_view import FLASH_TAB
 from nightexpress.views.dialogs.boot_mode_dialog import BootModeDialog
-from nightexpress.views.main_window import FLASH_TAB, MainWindow
+from nightexpress.views.main_window import MainWindow
 
 FIXTURES = Path(__file__).resolve().parents[1] / "fixtures"
 sys.path.insert(0, str(FIXTURES))
@@ -138,7 +139,7 @@ def test_uart_upload_success(qtbot, dispose, tmp_path, settings_store) -> None:
     assert "поверніть BOOT0 = 0 і натисніть Reset" in env.log()
     assert "Програму запущено" not in env.log()  # GO alone may not start it on the F1
     assert env.upload.summary.message.startswith("Прошивку завершено й перевірено (")
-    assert env.window.bottom_tabs.currentIndex() == FLASH_TAB
+    assert env.window.bottom_panel.tabs.currentIndex() == FLASH_TAB
 
 
 def test_dialog_cancel_and_dont_show_again(qtbot, dispose, tmp_path, settings_store) -> None:

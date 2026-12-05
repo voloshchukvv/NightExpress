@@ -1,0 +1,44 @@
+# A module the "Add module" dialog can add to a project. The snippets are Jinja2:
+# p (the name of the peripherals from embassy_stm32::init), bus, scl, sda (the chosen pins) and
+# i2c (this module's device on the shared bus, e.g. RefCellDevice::new(&i2c1)).
+id = "lcd1602"
+name = "LCD1602 / LCD2004 I2C"
+module = "lcd1602"   # the driver becomes src/lcd1602.rs, used through `mod lcd1602;`
+bus = "i2c"
+kind = "display"
+
+# Module pin -> board pin, in the order of the backpack's header. The display needs 5 V.
+wiring = [["GND", "GND"], ["VCC", "5V"], ["SDA", "{sda}"], ["SCL", "{scl}"]]
+
+init = """
+// LCD1602 with an I2C backpack on {{ bus }} (added by "Add module"). A 20×4 display (LCD2004): lcd1602::Lcd::new(…, 20, 4).
+let mut lcd = lcd1602::Lcd::new({{ i2c }}, 16, 2);
+// The set-up needs pauses of a few ms: busy-wait, with the core clock embassy set.
+let cycles_per_ms = embassy_stm32::rcc::clocks(&{{ p }}.RCC).sys.to_hertz().map_or(8_000_000, |hz| hz.0) / 1000;
+let mut lcd_count: i32 = 0;
+match lcd.init(|ms| cortex_m::asm::delay(ms * cycles_per_ms)) {
+    Ok(address) => {
+        let _ = lcd.print("NightExpress");
+        defmt::info!("LCD found at {=u8:#x}; no letters: turn the contrast screw on the back", address);
+    }
+    Err(_) => defmt::error!("LCD does not answer at 0x27/0x3F: check the wires and 5 V"),
+}
+"""
+
+loop = """
+// The LCD: a counter on the second row.
+lcd_count = lcd_count.wrapping_add(1);
+let _ = lcd.set_cursor(0, 1);
+let _ = lcd.print("Count: ");
+let _ = lcd.print_number(lcd_count);
+"""
+
+[description]
+uk = "Символьний дисплей 16×2 (LCD1602) або 20×4 (LCD2004) з платкою I2C (PCF8574) ззаду. Після прошивання на ньому з'являться напис і лічильник."
+en = "Character display, 16×2 (LCD1602) or 20×4 (LCD2004), with an I2C backpack (PCF8574) on the back. After flashing, it shows a title and a counter."
+es = "Pantalla de caracteres de 16×2 (LCD1602) o 20×4 (LCD2004) con adaptador I2C (PCF8574) detrás. Tras grabar el firmware, muestra un título y un contador."
+fr = "Afficheur de caractères 16×2 (LCD1602) ou 20×4 (LCD2004) avec un adaptateur I2C (PCF8574) au dos. Après le flashage, il affiche un titre et un compteur."
+de = "Zeichendisplay mit 16×2 (LCD1602) oder 20×4 (LCD2004) und I2C-Adapter (PCF8574) auf der Rückseite. Nach dem Flashen zeigt es einen Titel und einen Zähler."
+pt_BR = "Display de caracteres 16×2 (LCD1602) ou 20×4 (LCD2004) com adaptador I2C (PCF8574) atrás. Depois da gravação, ele mostra um título e um contador."
+pl = "Wyświetlacz znakowy 16×2 (LCD1602) lub 20×4 (LCD2004) z konwerterem I2C (PCF8574) z tyłu. Po wgraniu pokazuje tytuł i licznik."
+zh_CN = "字符显示屏，16×2（LCD1602）或 20×4（LCD2004），背面带 I2C 转接板（PCF8574）。烧录后，会显示标题和计数器。"

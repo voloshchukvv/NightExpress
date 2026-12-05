@@ -127,6 +127,25 @@ def toast_fill(strip: str, theme: Theme | None = None) -> str:
     )
 
 
+# Debugger marks in the code editor: key -> (Monaco colour id a theme may set in
+# [editor.colors], the token it is derived from otherwise, alpha appended to that token).
+DEBUG_COLORS = {
+    "breakpoint": ("debugIcon.breakpointForeground", "error", ""),
+    "breakpoint_unverified": ("debugIcon.breakpointUnverifiedForeground", "text_muted", ""),
+    "execution_arrow": ("debugIcon.breakpointCurrentStackframeForeground", "warning", ""),
+    "execution_line": ("editor.stackFrameHighlightBackground", "warning", "40"),
+}
+
+
+def debug_colors(theme: Theme | None = None) -> dict[str, str]:
+    """Colours of breakpoints and of the line the debugger stopped on, by ``DEBUG_COLORS`` key."""
+    theme = theme or current()
+    return {
+        key: theme.editor_colors.get(monaco_id) or theme.color(token) + alpha
+        for key, (monaco_id, token, alpha) in DEBUG_COLORS.items()
+    }
+
+
 _icon_directory: tempfile.TemporaryDirectory[str] | None = None
 
 
@@ -177,6 +196,9 @@ _STYLE_SHEET = """
         background: {SURFACE}; border-right: 1px solid {BORDER};
     }}
     QToolButton#headerHome {{ background: transparent; border: none; }}
+    QFrame#boardCard {{
+        background: {SURFACE}; border: 1px solid {BORDER}; border-radius: 8px;
+    }}
     QLabel#appTitle {{ font-size: 19px; font-weight: 700; color: {TEXT}; }}
     QMenuBar {{ background: transparent; color: {TEXT}; font-size: 15px; }}
     QMenuBar::item {{ padding: 6px 12px; border-radius: 6px; background: transparent; }}
@@ -404,6 +426,9 @@ _STYLE_SHEET = """
         padding: 4px; font-size: 15px; outline: none;
     }}
     QListWidget::item {{ padding: 5px 8px; border-radius: 4px; }}
+    QTextBrowser#helpText {{
+        background: {SURFACE}; border: 1px solid {BORDER}; border-radius: 6px; padding: 6px 10px;
+    }}
     QListWidget::item:hover {{ background: {SURFACE_ALT}; }}
     QListWidget::item:selected {{ background: {SELECTION}; color: {TEXT}; }}
     QListWidget#previewFiles::item {{ padding: 2px 8px; color: {TEXT_MUTED}; }}

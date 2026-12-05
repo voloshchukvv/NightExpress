@@ -1,0 +1,42 @@
+# A module the "Add module" dialog can add to a project. The snippets are Jinja2:
+# p (the name of the peripherals from embassy_stm32::init), bus, scl, sda (the chosen pins) and
+# i2c (this module's device on the shared bus, e.g. RefCellDevice::new(&i2c1)).
+id = "sht3x"
+name = "SHT30 / SHT31 / SHT35"
+module = "sht3x"   # the driver becomes src/sht3x.rs, used through `mod sht3x;`
+bus = "i2c"
+
+# Module pin -> board pin. ADR open or at GND: 0x44; ALR (the alert output) stays free.
+wiring = [["VIN", "3.3V"], ["GND", "GND"], ["SCL", "{scl}"], ["SDA", "{sda}"]]
+
+init = """
+// SHT3x on {{ bus }} (added by "Add module").
+let mut sht = sht3x::Sht3x::new({{ i2c }});
+// The set-up needs pauses of a few ms: busy-wait, with the core clock embassy set.
+let cycles_per_ms = embassy_stm32::rcc::clocks(&{{ p }}.RCC).sys.to_hertz().map_or(8_000_000, |hz| hz.0) / 1000;
+match sht.init(|ms| cortex_m::asm::delay(ms * cycles_per_ms)) {
+    Ok(address) => defmt::info!("SHT3x found at {=u8:#x}", address),
+    Err(_) => defmt::error!("SHT3x does not answer at 0x44/0x45: check the wires and 3.3 V"),
+}
+"""
+
+loop = """
+// The chip measures twice a second; in between there is nothing new to read.
+if let Ok(r) = sht.read() {
+    defmt::info!(
+        "SHT3x: {}.{} C | {}.{} %",
+        r.temperature_centi_c / 100, (r.temperature_centi_c % 100).abs() / 10,
+        r.humidity_centi_percent / 100, r.humidity_centi_percent % 100 / 10,
+    );
+}
+"""
+
+[description]
+uk = "Точний термометр і гігрометр Sensirion (SHT30, SHT31, SHT35; модулі GY-SHT31-D). Температура й вологість ідуть у вкладку RTT."
+en = "Accurate Sensirion thermometer and hygrometer (SHT30, SHT31, SHT35; GY-SHT31-D modules). Temperature and humidity go to the RTT tab."
+es = "Termómetro e higrómetro precisos de Sensirion (SHT30, SHT31, SHT35; módulos GY-SHT31-D). La temperatura y la humedad van a la pestaña RTT."
+fr = "Thermomètre et hygromètre Sensirion précis (SHT30, SHT31, SHT35 ; modules GY-SHT31-D). La température et l’humidité vont dans l’onglet RTT."
+de = "Genaues Thermometer und Hygrometer von Sensirion (SHT30, SHT31, SHT35; Module GY-SHT31-D). Temperatur und Luftfeuchtigkeit erscheinen in der Registerkarte RTT."
+pt_BR = "Termômetro e higrômetro precisos da Sensirion (SHT30, SHT31, SHT35; módulos GY-SHT31-D). A temperatura e a umidade vão para a aba RTT."
+pl = "Dokładny termometr i higrometr Sensirion (SHT30, SHT31, SHT35; moduły GY-SHT31-D). Temperatura i wilgotność trafiają na kartę RTT."
+zh_CN = "Sensirion 高精度温度计和湿度计（SHT30、SHT31、SHT35；GY-SHT31-D 模块）。温度和湿度会显示在 RTT 标签页中。"

@@ -1,7 +1,7 @@
 # High Contrast: Black background, white text, visible borders: text contrast is at least 7:1.
 
 id = "high_contrast"
-name = { uk = "Висока контрастність", en = "High Contrast", es = "Alto contraste", fr = "Contraste élevé", de = "Hoher Kontrast" }
+name = { uk = "Висока контрастність", en = "High Contrast", es = "Alto contraste", fr = "Contraste élevé", de = "Hoher Kontrast", pt_BR = "Alto contraste", pl = "Wysoki kontrast", zh_CN = "高对比度" }
 dark = true
 
 # Black, red, green, yellow, blue, magenta, cyan, white — normal, then bright.

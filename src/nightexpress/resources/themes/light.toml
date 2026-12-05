@@ -1,7 +1,7 @@
 # Light: Light surfaces, dark text; the teal accent is darkened to stay readable.
 
 id = "light"
-name = { uk = "Світла", en = "Light", es = "Clara", fr = "Clair", de = "Hell" }
+name = { uk = "Світла", en = "Light", es = "Clara", fr = "Clair", de = "Hell", pt_BR = "Claro", pl = "Jasny", zh_CN = "浅色" }
 dark = false
 
 # Black, red, green, yellow, blue, magenta, cyan, white — normal, then bright.

@@ -10,6 +10,7 @@ from pathlib import Path
 
 from nightexpress.i18n import _
 from nightexpress.models.entities.board import UploadMethod
+from nightexpress.system import windows_device_name
 
 
 class BuildProfile(Enum):
@@ -23,23 +24,44 @@ class BuildProfile(Enum):
 
 
 @dataclass(frozen=True)
+class WorkspacePackage:
+    name: str
+    path: Path
+    default: bool = False
+    binary: bool = True
+
+
+@dataclass(frozen=True)
 class ProjectConfig:
     path: Path  # project root (directory with Cargo.toml)
     name: str  # Cargo package name
     board_id: str
     upload_method: UploadMethod
     build_profile: BuildProfile = BuildProfile.RELEASE
+    workspace_root: Path | None = None
+    workspace_packages: tuple[WorkspacePackage, ...] = ()
 
     def __post_init__(self) -> None:
         if not self.name:
             raise ValueError("project name is empty")
 
     @property
+    def root_path(self) -> Path:
+        """The tree/search/session root; ``path`` remains the active package's directory."""
+        return self.workspace_root or self.path
+
+    @property
     def cargo_toml(self) -> Path:
         return self.path / "Cargo.toml"
 
     def elf_path(self, target_triple: str) -> Path:
-        return self.path / "target" / target_triple / self.build_profile.target_dir_name / self.name
+        return (
+            self.root_path
+            / "target"
+            / target_triple
+            / self.build_profile.target_dir_name
+            / self.name
+        )
 
 
 # Names Cargo refuses or that clash with Rust's own crates (user-facing errors in Ukrainian).
@@ -117,6 +139,8 @@ def project_name_error(name: str) -> str | None:
         return _("«{name}» — зарезервоване слово Rust/Cargo, виберіть іншу назву.").format(
             name=name
         )
+    if windows_device_name(name):
+        return _("«{name}» — назва, зарезервована у Windows, виберіть іншу.").format(name=name)
     return None
 
 

@@ -1,0 +1,67 @@
+# A module the "Add module" dialog can add to a project. The snippets are Jinja2:
+# p (the name of the peripherals from embassy_stm32::init), bus (e.g. SPI1) and the chosen pins
+# sck, mosi, cs, dc, rst. A module on SPI creates its bus itself, here in init.
+id = "pcd8544"
+name = "PCD8544 (Nokia 5110) Red Board"
+module = "pcd8544"   # the driver becomes src/pcd8544.rs, used through `mod pcd8544;`
+bus = "spi"
+
+# Module pin -> board pin, in the order printed on the red board. LIGHT to GND: backlight on.
+wiring = [
+    ["RST", "{rst}"],
+    ["CE", "{cs}"],
+    ["DC", "{dc}"],
+    ["DIN", "{mosi}"],
+    ["CLK", "{sck}"],
+    ["VCC", "3.3V"],
+    ["LIGHT", "GND"],
+    ["GND", "GND"],
+]
+
+init = """
+// PCD8544 (Nokia 5110) display on {{ bus }}: CLK = {{ sck }}, DIN = {{ mosi }}, CE = {{ cs }}, DC = {{ dc }}, RST = {{ rst }} (added by "Add module").
+let mut pcd8544 = {
+    use embassy_stm32::gpio::{Level, Output, Speed};
+    let mut config = embassy_stm32::spi::Config::default();
+    config.frequency = embassy_stm32::time::Hertz(4_000_000); // the most the PCD8544 takes
+    pcd8544::Pcd8544::new(
+        embassy_stm32::spi::Spi::new_blocking_txonly({{ p }}.{{ bus }}, {{ p }}.{{ sck }}, {{ p }}.{{ mosi }}, config),
+        Output::new({{ p }}.{{ cs }}, Level::High, Speed::VeryHigh),
+        Output::new({{ p }}.{{ dc }}, Level::Low, Speed::VeryHigh),
+        Output::new({{ p }}.{{ rst }}, Level::High, Speed::Low),
+    )
+};
+// The set-up needs pauses of a few ms: busy-wait, with the core clock embassy set.
+let cycles_per_ms = embassy_stm32::rcc::clocks(&{{ p }}.RCC).sys.to_hertz().map_or(8_000_000, |hz| hz.0) / 1000;
+let mut pcd8544_frame: i32 = 0;
+match pcd8544.init(|ms| cortex_m::asm::delay(ms * cycles_per_ms)) {
+    Ok(()) => {
+        pcd8544.rect(0, 0, pcd8544::WIDTH, pcd8544::HEIGHT, true);
+        pcd8544.draw_text(6, 4, "NightExpress", true, 1);
+        pcd8544.hline(0, 14, pcd8544::WIDTH, true);
+        pcd8544.draw_text(6, 20, "Frame:", true, 1);
+        let _ = pcd8544.flush();
+        // Too pale or too dark: pcd8544.set_contrast(…), 0..=127 (pcd8544::DEFAULT_CONTRAST).
+        defmt::info!("PCD8544: picture sent; an empty screen means a wire, the RST pin or the contrast");
+    }
+    Err(_) => defmt::error!("PCD8544: the SPI bus failed"),
+}
+"""
+
+loop = """
+// The display: a counter that changes on every turn of the loop.
+pcd8544_frame = pcd8544_frame.wrapping_add(1);
+pcd8544.fill_rect(6, 30, 72, 16, false);
+pcd8544.draw_number(6, 30, pcd8544_frame, true, 2);
+let _ = pcd8544.flush();
+"""
+
+[description]
+uk = "Монохромний дисплей 84×48 на SPI (Nokia 5110 на червоній платі з PCD8544). Після прошивання на екрані з'являться рамка, напис і лічильник."
+en = "Monochrome display, 84×48, on SPI (the Nokia 5110 on a red board, with a PCD8544). After flashing, the screen shows a frame, a title and a counter."
+es = "Pantalla monocromática de 84×48 por SPI (la Nokia 5110 en placa roja, con PCD8544). Tras grabar el firmware, la pantalla muestra un marco, un título y un contador."
+fr = "Écran monochrome 84×48 en SPI (le Nokia 5110 sur carte rouge, avec un PCD8544). Après le flashage, l’écran affiche un cadre, un titre et un compteur."
+de = "Monochromes Display mit 84×48 an SPI (das Nokia 5110 auf der roten Platine, mit PCD8544). Nach dem Flashen zeigt der Bildschirm einen Rahmen, einen Titel und einen Zähler."
+pt_BR = "Tela monocromática 84×48 por SPI (a Nokia 5110 na placa vermelha, com PCD8544). Depois da gravação, a tela mostra uma moldura, um título e um contador."
+pl = "Monochromatyczny wyświetlacz 84×48 na SPI (Nokia 5110 na czerwonej płytce, z PCD8544). Po wgraniu ekran pokazuje ramkę, tytuł i licznik."
+zh_CN = "单色显示屏，84×48，SPI 接口（红色底板上的 Nokia 5110，带 PCD8544）。烧录后，屏幕会显示边框、标题和计数器。"

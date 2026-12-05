@@ -1,17 +1,32 @@
-"""User-facing numbers, counts and dates in the language of the interface."""
+"""User-facing numbers, counts, dates, paths and shortcuts: in the language of the interface
+and the way the operating system writes them (see ``nightexpress.system``)."""
 
 from __future__ import annotations
 
 from datetime import date, datetime
-from pathlib import Path
+from pathlib import Path, PurePath, PureWindowsPath
 
 from PySide6.QtCore import QDate, QLocale
+from PySide6.QtGui import QKeySequence
 
-from nightexpress import i18n
-from nightexpress.i18n import _, ngettext
+from nightexpress import i18n, system
+from nightexpress.i18n import N_, _, ngettext
 from nightexpress.models.entities import MemoryUsage
 
 NBSP = "\u202f"  # narrow no-break space as the thousands separator: 32 768
+
+if system.IS_MAC:
+    REVEAL_TEXT = N_("Показати у Finder")
+elif system.IS_WINDOWS:
+    REVEAL_TEXT = N_("Показати у Провіднику")
+else:
+    REVEAL_TEXT = N_("Показати у файловому менеджері")
+
+
+def native_shortcut(sequence: QKeySequence | str) -> str:
+    """Qt's portable notation as the system writes it: "Ctrl+B" is ⌘B on macOS, Ctrl+B elsewhere;
+    "Shift+F11" is ⇧F11 on macOS, Shift+F11 elsewhere."""
+    return QKeySequence(sequence).toString(QKeySequence.SequenceFormat.NativeText)
 
 
 def _locale() -> QLocale:
@@ -74,13 +89,21 @@ def relative_day(moment: datetime | None, today: date | None = None) -> str:
     return _locale().toString(QDate(day.year, day.month, day.day), pattern)
 
 
-def home_relative(path: Path, home: Path | None = None, max_length: int = 48) -> str:
-    """/Users/dev/Projects/Blink -> ~/Projects/Blink; long paths are shortened in the middle."""
-    home = home or Path.home()
-    try:
-        text = "~/" + path.relative_to(home).as_posix()
-    except ValueError:
-        text = path.as_posix()
+def home_relative(
+    path: PurePath, home: PurePath | None = None, max_length: int = 48, os: str = system.CURRENT
+) -> str:
+    """/Users/dev/Projects/Blink -> ~/Projects/Blink; long paths are shortened in the middle.
+
+    Windows has no "~": there the path stays whole, as Explorer writes it (C:\\Users\\dev\\…).
+    """
+    if os == system.WINDOWS:
+        text = str(PureWindowsPath(path))
+    else:
+        home = home or Path.home()
+        try:
+            text = "~/" + path.relative_to(home).as_posix()
+        except ValueError:
+            text = path.as_posix()
     if len(text) <= max_length:
         return text
     keep = max_length - 1

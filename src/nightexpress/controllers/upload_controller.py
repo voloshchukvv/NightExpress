@@ -45,8 +45,9 @@ from nightexpress.services.process_runner import ProcessOutcome
 from nightexpress.services.serial_bootloader import BootloaderError, BootloaderErrorKind
 from nightexpress.services.serial_flash_service import SerialFlashService
 from nightexpress.services.settings_store import SettingsStore
+from nightexpress.views.bottom_panel_view import FLASH_TAB
 from nightexpress.views.formatting import byte_count, decimal
-from nightexpress.views.main_window import FLASH_TAB, MainWindow
+from nightexpress.views.main_window import MainWindow
 from nightexpress.views.toast import ToastKind
 
 # Short status line per failure (the hint with details goes to the log).
@@ -71,6 +72,7 @@ SERIAL_FAILURE_TITLES = {
     BootloaderErrorKind.PROTECTED: N_("Прошивання не вдалося: flash захищена"),
     BootloaderErrorKind.WRONG_CHIP: N_("Прошивання скасовано: підключено інший чип"),
     BootloaderErrorKind.TOO_LARGE: N_("Прошивання скасовано: прошивка завелика"),
+    BootloaderErrorKind.BAD_ADDRESS: N_("Прошивання скасовано: прошивка не для цієї flash"),
     BootloaderErrorKind.VERIFY_FAILED: N_("Прошивання не вдалося: перевірка не пройшла"),
     BootloaderErrorKind.CANCELLED: N_("Прошивання зупинено"),
 }
